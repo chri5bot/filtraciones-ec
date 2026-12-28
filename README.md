@@ -91,7 +91,9 @@ Con la versión local de producción activa y las 26 fichas iniciales, ejecuta `
 
 ## Desplegar cambios
 
-La rama de producción de este repositorio es `main`. El sitio está en el proyecto [filtraciones-ec de Vercel](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec). Las fichas se editan en el panel privado. El archivo `data.json` sirve para inicializar bases nuevas y para el desarrollo sin conexión. Los tres valores posibles de `estado` son `documentada`, `sin_confirmar` y `aclaracion`. Las entradas que ya existían conservan su URL y el panel conserva sus revisiones posteriores. Este paquete no contiene las credenciales, las propuestas privadas ni una copia de la base de producción. Antes de subir cambios a GitHub, ejecuta `npm test` y `npm run build`. Comprueba en Vercel que el despliegue de producción corresponde al commit de `main`. Para un despliegue manual de respaldo, verifica primero el proyecto y el equipo.
+El [proyecto de Vercel](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec) está vinculado a este repositorio privado. Los cambios en `main` se despliegan en producción. Para revisar una versión, compara el commit de [GitHub](https://github.com/jeanmayorga/filtraciones-ec/commits/main/) con el de [Deployments](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec/deployments). Cuando figure como `Ready`, verifica que [la API de salud](https://filtraciones-ec.vercel.app/api/salud) devuelva `ok: true` y `persistencia: true`.
+
+Las fichas se editan en el panel privado. El archivo `data.json` sirve para inicializar bases nuevas y para el desarrollo sin conexión. Los tres valores posibles de `estado` son `documentada`, `sin_confirmar` y `aclaracion`. Las entradas que ya existían conservan su URL y el panel conserva sus revisiones posteriores. Este paquete no contiene las credenciales, las propuestas privadas ni una copia de la base de producción. Antes de subir cambios a GitHub, ejecuta `npm test` y `npm run build`. Para un despliegue manual de respaldo, verifica primero el proyecto y el equipo.
 
 ```sh
 npx vercel link --project filtraciones-ec --scope paul-mayorgas-projects-ab476131
