@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS casos (
+ id text PRIMARY KEY CHECK (id = ficha->>'id'), ficha jsonb NOT NULL, version integer NOT NULL DEFAULT 1, visible boolean NOT NULL DEFAULT true, actualizado timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS aportes (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, url text NOT NULL UNIQUE, caso text, origen text NOT NULL, creado timestamptz NOT NULL DEFAULT now(), revisado boolean NOT NULL DEFAULT false
+);
+CREATE TABLE IF NOT EXISTS limites (clave text PRIMARY KEY, usos int NOT NULL, vence timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS revisiones (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, caso text NOT NULL, anterior jsonb NOT NULL, guardado timestamptz DEFAULT now());
+CREATE OR REPLACE FUNCTION historial() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO revisiones(caso, anterior) VALUES (OLD.id, to_jsonb(OLD)); RETURN NEW; END $$;
+CREATE OR REPLACE TRIGGER cambios BEFORE UPDATE ON casos FOR EACH ROW EXECUTE FUNCTION historial();
+CREATE TABLE IF NOT EXISTS monitor_estado (id smallint PRIMARY KEY CHECK (id=1), resumen jsonb NOT NULL);

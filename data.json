@@ -1,0 +1,1365 @@
+[
+  {
+    "id": "registro-civil-diciembre-2026",
+    "nombre": "Registro Civil",
+    "sector": "Sector público",
+    "fecha": "2026-12-27",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Ciberataque de diciembre y alerta sobre datos biométricos",
+    "datos": [
+      "Huellas",
+      "Rostros",
+      "Identidad"
+    ],
+    "detalle": "Huellas dactilares e imágenes faciales mencionadas en reportes pendientes de verificación",
+    "resumen": "El Registro Civil confirmó un ataque la madrugada del 26 de diciembre. La interrupción afectó la emisión de cédulas y pasaportes. El 28 de diciembre, la institución seguía evaluando el alcance del incidente y recuperando sus sistemas.",
+    "alcance": "El comunicado acredita el ataque y sus efectos en los servicios. Sigue sin verificarse si alguien extrajo datos biométricos o cuántas personas estarían afectadas. No hay evidencia que vincule este incidente con la alerta de mayo.",
+    "accion": "Si te ofrecen reactivar un trámite por mensaje, consulta directamente al Registro Civil. Evita enviar selfies, fotos de tu cédula o códigos de verificación a quien te contacte.",
+    "fuentes": [
+      {
+        "medio": "Registro Civil",
+        "titulo": "Activación de protocolos de emergencia y medidas de atención",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Estado de los trámites y de la investigación al 28 de diciembre",
+        "url": "https://www.primicias.ec/sociedad/ciberataque-registro-civil-tramites-cedulas-firma-electronica-matrimonios-140401/"
+      },
+      {
+        "medio": "Extra",
+        "titulo": "Qué se ha podido verificar sobre la alerta biométrica",
+        "url": "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html"
+      },
+      {
+        "medio": "El Comercio",
+        "titulo": "Diferencia entre el ataque confirmado y la posible exposición de datos",
+        "url": "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-12-26",
+        "hecho": "El ataque afectó el funcionamiento de los sistemas.",
+        "url": "https://www.extra.ec/noticia/tecnologia/hackeo-registro-civil-confirma-robo-datos-biometricos-seria-grave-172109.html"
+      },
+      {
+        "fecha": "2026-12-27",
+        "hecho": "El Registro Civil comunicó las medidas de emergencia.",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-activa-protocolos-de-emergencia-ante-ataque-cibernetico-y-adopta-medidas-para-la-atencion-ciudadana/"
+      },
+      {
+        "fecha": "2026-12-28",
+        "hecho": "La institución informó que sus técnicos trabajaban en recuperar los sistemas y determinar el alcance del ataque.",
+        "url": "https://www.primicias.ec/sociedad/ciberataque-registro-civil-tramites-cedulas-firma-electronica-matrimonios-140401/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Ciberataque",
+      "estado": "confirmado"
+    },
+    "filtracion": "en_investigacion",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Se evalúa si alguien extrajo huellas o imágenes faciales."
+    }
+  },
+  {
+    "id": "nestle-ecuador-2026",
+    "nombre": "Nestlé Ecuador",
+    "sector": "Alimentos",
+    "fecha": "2026-12-11",
+    "estado": "documentada",
+    "riesgo": "medio",
+    "titulo": "Acceso no autorizado a información de postulantes, personal y socios agrícolas",
+    "datos": [
+      "Datos laborales",
+      "Postulaciones",
+      "Socios agrícolas"
+    ],
+    "detalle": "Información personal vinculada a solicitudes de empleo, relaciones laborales y colaboración agrícola. La empresa no detalló los campos afectados en Ecuador",
+    "resumen": "Nestlé confirmó que terceros accedieron sin autorización a información de la compañía. Su filial ecuatoriana incluyó a Ecuador entre los mercados afectados e indicó que el incidente abarcó datos personales de postulantes, colaboradores y socios agrícolas.",
+    "alcance": "La filial informó que notificó a las autoridades locales. El comunicado no cuantifica a las personas afectadas en Ecuador ni precisa qué campos se consultaron. No permite extender el alcance a todos los consumidores del país.",
+    "accion": "Desconfía de ofertas laborales o solicitudes de actualizar tus datos bancarios. Verifica el contacto en el portal oficial de la empresa antes de enviar documentos.",
+    "fuentes": [
+      {
+        "medio": "Nestlé Ecuador",
+        "titulo": "Comunicado local sobre las personas y grupos afectados",
+        "url": "https://www.nestle.com.ec/es/media/news/incidente-ciberseguridad"
+      },
+      {
+        "medio": "Nestlé global",
+        "titulo": "Anuncio internacional del incidente de diciembre",
+        "url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-12-10",
+        "hecho": "El grupo informó de accesos no autorizados a información de la compañía.",
+        "url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026"
+      },
+      {
+        "fecha": "2026-12-11",
+        "hecho": "La filial confirmó el alcance en Ecuador y la notificación a las autoridades.",
+        "url": "https://www.nestle.com.ec/es/media/news/incidente-ciberseguridad"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso no autorizado",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Nestlé mencionó a postulantes, empleados y socios agrícolas en Ecuador, sin publicar un total local."
+    }
+  },
+  {
+    "id": "registro-civil-guayaquil-2026",
+    "nombre": "Corporación Registro Civil de Guayaquil",
+    "sector": "Gobierno local",
+    "fecha": "2026-11-27",
+    "estado": "aclaracion",
+    "riesgo": "",
+    "titulo": "Suspensión de servicios y respuesta de la entidad municipal",
+    "datos": [
+      "Identidad",
+      "Trámites"
+    ],
+    "detalle": "Procedimientos de validación y transferencia de información de identidad en Guayaquil",
+    "resumen": "El Registro Civil nacional dispuso la suspensión de operaciones de la corporación municipal por alertas de seguridad y cuestiones contractuales. La corporación rechazó que se hubiera vulnerado información ciudadana y ratificó la validez de sus trámites.",
+    "alcance": "Los comunicados describen una controversia sobre los controles y el intercambio de información. No documentan la extracción de una base de datos. Se trata de un episodio distinto del ataque nacional de diciembre.",
+    "accion": "Consulta los avisos oficiales de la entidad que emitió tu documento antes de aceptar una oferta de renovación o validación.",
+    "fuentes": [
+      {
+        "medio": "Registro Civil",
+        "titulo": "Anuncio de la suspensión de operaciones en Guayaquil",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-suspende-operaciones-de-la-corporacion-registro-civil-de-guayaquil-ante-graves-alertas-de-seguridad-e-incumplimiento-de-obligaciones-contractuales/"
+      },
+      {
+        "medio": "Alcaldía de Guayaquil",
+        "titulo": "Respuesta de la corporación sobre los datos y la validez de los trámites",
+        "url": "https://guayaquil.gob.ec/registro-civil-validez-tramites-datos/"
+      },
+      {
+        "medio": "Alcaldía de Guayaquil",
+        "titulo": "Convocatoria a una mesa técnica para revisar las observaciones",
+        "url": "https://guayaquil.gob.ec/registro-civil-guayaquil-mesa-tecnica-hoja-ruta-reanudacion-servicios/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-11-27",
+        "hecho": "La entidad nacional comunicó la suspensión.",
+        "url": "https://www.registrocivil.gob.ec/registro-civil-del-ecuador-suspende-operaciones-de-la-corporacion-registro-civil-de-guayaquil-ante-graves-alertas-de-seguridad-e-incumplimiento-de-obligaciones-contractuales/"
+      },
+      {
+        "fecha": "2026-11-27",
+        "hecho": "La corporación municipal descartó una vulneración de los datos.",
+        "url": "https://guayaquil.gob.ec/registro-civil-validez-tramites-datos/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Cierre temporal de oficinas",
+      "estado": "confirmado"
+    },
+    "filtracion": "descartada_por_entidad",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La suspensión de trámites no demuestra que se hayan expuesto datos de quienes usaron el servicio."
+    }
+  },
+  {
+    "id": "iess-prestadores-2026",
+    "nombre": "IESS",
+    "sector": "Seguridad social",
+    "fecha": "2026-10-20",
+    "estado": "documentada",
+    "riesgo": "alto",
+    "titulo": "Divulgación de información interna sobre pagos a prestadores de salud",
+    "datos": [
+      "Pagos",
+      "Prestadores"
+    ],
+    "detalle": "Información confidencial sobre gestiones de pago a prestadores externos de salud",
+    "resumen": "El Instituto Ecuatoriano de Seguridad Social denunció que terceros obtuvieron información interna y la utilizaron para buscar beneficios particulares. La advertencia se dirigió a clínicas, centros de diálisis y otros prestadores externos.",
+    "alcance": "La institución denunció la divulgación y advirtió sobre cobros de intermediarios. Las fuentes no identifican una exposición de historias clínicas ni de la base general de afiliados. La atribución de responsabilidades sigue fuera del alcance de esta ficha.",
+    "accion": "Si gestionas pagos de un prestador, confirma los valores por el canal institucional. El IESS indica que no cobra comisiones para adelantar desembolsos.",
+    "fuentes": [
+      {
+        "medio": "Ecuavisa",
+        "titulo": "Comunicado del IESS sobre entrega de información a terceros",
+        "url": "https://www.ecuavisa.com/ecuador/iess-denuncia-entrega-informacion-confidencial-prestadores-externos-20261020-0058.html"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Advertencia a prestadores frente al cobro de comisiones",
+        "url": "https://www.primicias.ec/sociedad/iess-clinicas-dialisis-prestadores-externos-pagos-estafas-135352/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-10-20",
+        "hecho": "El IESS alertó sobre el uso indebido de información confidencial.",
+        "url": "https://www.ecuavisa.com/ecuador/iess-denuncia-entrega-informacion-confidencial-prestadores-externos-20261020-0058.html"
+      },
+      {
+        "fecha": "2026-10-20",
+        "hecho": "La entidad recordó que gestiona pagos directamente con cada prestador.",
+        "url": "https://www.primicias.ec/sociedad/iess-clinicas-dialisis-prestadores-externos-pagos-estafas-135352/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Uso de información interna",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El IESS se refiere a pagos a prestadores. No hay una cifra de pacientes ni evidencia de exposición de sus historias clínicas."
+    }
+  },
+  {
+    "id": "ecu-911-octubre-2026",
+    "nombre": "ECU 911",
+    "sector": "Emergencias",
+    "fecha": "2026-10-12",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Alerta sobre grabaciones de emergencia y videovigilancia",
+    "datos": [
+      "Audios",
+      "Videovigilancia"
+    ],
+    "detalle": "Grabaciones de llamadas policiales y supuesto acceso a cámaras, según la alerta",
+    "resumen": "Radio Pichincha recogió una alerta sobre una supuesta exposición de audios de emergencias y un presunto acceso a videovigilancia. El reporte se basa en afirmaciones de terceros.",
+    "alcance": "Solo se localizó una cobertura periodística específica del aviso. Al cierre de la revisión no se encontró corroboración oficial o pericial que establezca si los audios son auténticos, si hubo acceso a cámaras o a quién afectó.",
+    "accion": "No reenvíes grabaciones ni pagues a quien ofrezca borrar un supuesto registro de emergencias. Ante una emergencia real sigue utilizando el 911.",
+    "fuentes": [
+      {
+        "medio": "Radio Pichincha",
+        "titulo": "Reporte del 12 de octubre sobre la presunta exposición de audios y cámaras",
+        "url": "https://www.radiopichincha.com/alerta-por-presunta-filtracion-de-datos-y-acceso-a-camaras-del-ecu-911/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-10-12",
+        "hecho": "La emisora publicó la alerta e indicó que estaba pendiente de confirmación oficial.",
+        "url": "https://www.radiopichincha.com/alerta-por-presunta-filtracion-de-datos-y-acceso-a-camaras-del-ecu-911/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso a audios y cámaras",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "No se ha podido verificar la autenticidad de las grabaciones ni identificar a los posibles afectados."
+    }
+  },
+  {
+    "id": "ciencias-forenses-santa-elena-2026",
+    "nombre": "Centro de Ciencias Forenses de Santa Elena",
+    "sector": "Servicios forenses",
+    "fecha": "2026-07-30",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Investigación sobre la presunta entrega de datos de familiares a una funeraria",
+    "datos": [
+      "Familiares",
+      "Contacto"
+    ],
+    "detalle": "Datos personales de familiares de personas fallecidas mencionados en la denuncia",
+    "resumen": "Propietarios de funerarias denunciaron que una empresa habría recibido datos de familiares para ofrecer sus servicios antes de que concluyeran los trámites forenses. Fiscalía y Policía realizaron diligencias en Santa Elena.",
+    "alcance": "Los allanamientos forman parte de una investigación por presunto cohecho. Las diligencias no demuestran por sí solas que funcionarios entregaran los datos ni que exista una lista de personas afectadas.",
+    "accion": "Si una funeraria te contacta de forma inesperada, verifica el trámite directamente con el centro forense antes de compartir documentos o realizar pagos.",
+    "fuentes": [
+      {
+        "medio": "Primicias",
+        "titulo": "Denuncia de entrega de información e investigación en Santa Elena",
+        "url": "https://www.primicias.ec/sucesos/morgue-santa-elena-funerarias-denuncia-cohecho-fiscalia-129213/"
+      },
+      {
+        "medio": "El Comercio",
+        "titulo": "Diligencias en la morgue y una funeraria",
+        "url": "https://www.elcomercio.com/actualidad/seguridad/fiscalia-allana-morgue-funeraria-santa-elena/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-07-29",
+        "hecho": "Las autoridades realizaron allanamientos como parte de la investigación.",
+        "url": "https://www.elcomercio.com/actualidad/seguridad/fiscalia-allana-morgue-funeraria-santa-elena/"
+      },
+      {
+        "fecha": "2026-07-30",
+        "hecho": "Primicias explicó la denuncia que motivó las diligencias.",
+        "url": "https://www.primicias.ec/sucesos/morgue-santa-elena-funerarias-denuncia-cohecho-fiscalia-129213/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Envío de datos a una funeraria",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "No se ha establecido cuántas familias habrían recibido ofertas a partir de información reservada."
+    }
+  },
+  {
+    "id": "cne-padron-2026",
+    "nombre": "Consejo Nacional Electoral (CNE)",
+    "sector": "Sector público",
+    "fecha": "2026-06-06",
+    "estado": "aclaracion",
+    "riesgo": "",
+    "titulo": "Respuesta a un reporte sobre el padrón electoral",
+    "datos": [
+      "Padrón electoral"
+    ],
+    "detalle": "Registros del padrón mencionados en una versión preliminar",
+    "resumen": "Enfoque informó de una alerta que alegaba una extracción del padrón electoral y recogió que el CNE descartó vulneraciones a su plataforma.",
+    "alcance": "Solo se identificó cobertura limitada. No se localizó un informe forense público que demuestre la extracción, confirme registros afectados o valide las cifras que circularon.",
+    "accion": "Confirma tu lugar de votación entrando al portal oficial del CNE. Evita formularios enviados por desconocidos que ofrezcan corregir tus datos.",
+    "fuentes": [
+      {
+        "medio": "Enfoque",
+        "titulo": "Reporte sobre la alerta electoral y la posición atribuida al CNE",
+        "url": "https://enfoquec.com/el-cne-descarta-vulneraciones-en-su-plataforma-tras-reporte-preliminar-de-ciberataque/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-06-06",
+        "hecho": "El medio informó de la alerta y de la negativa de la entidad.",
+        "url": "https://enfoquec.com/el-cne-descarta-vulneraciones-en-su-plataforma-tras-reporte-preliminar-de-ciberataque/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso al padrón electoral",
+      "estado": "descartado_por_entidad"
+    },
+    "filtracion": "descartada_por_entidad",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La cifra difundida en la alerta inicial carece de verificación independiente."
+    }
+  },
+  {
+    "id": "cooperativas-2026",
+    "datos": [
+      "Cédulas",
+      "Biometría",
+      "Nombres"
+    ],
+    "fecha": "2026-05-18",
+    "accion": "Ante un supuesto aviso de tu cooperativa, llama al número que figura en su aplicación o en tus documentos.",
+    "estado": "sin_confirmar",
+    "nombre": "Proveedor de cooperativas",
+    "riesgo": "",
+    "sector": "Sector financiero",
+    "titulo": "Alerta sobre un proveedor compartido",
+    "alcance": "Las fuentes revisadas no acreditan la extracción ni identifican a clientes afectados. Se conserva una sola alerta sobre el proveedor.",
+    "detalle": "Cédula · Biometría · Nombres",
+    "fuentes": [
+      {
+        "url": "https://www.ecuavisa.com/ecuador/superintendencia-investiga-filtracion-datos-11-cooperativas-20260518-0071.html",
+        "medio": "Ecuavisa",
+        "titulo": "Investigación y respuesta del proveedor de cooperativas"
+      },
+      {
+        "url": "https://www.elcomercio.com/actualidad/ecuador/ciberataques-ecuador-filtracion-datos-cooperativas/",
+        "medio": "El Comercio",
+        "titulo": "Alcance de la alerta y falta de verificación independiente"
+      },
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/",
+        "medio": "Primicias",
+        "titulo": "Cómo actuar frente a mensajes sobre una posible filtración"
+      }
+    ],
+    "resumen": "Ecuavisa informó que la Superintendencia de Protección de Datos Personales (SPDP) pidió documentos por una alerta que mencionaba a 11 cooperativas. El proveedor, VimaSistem, negó que hubiera evidencia de una extracción desde sus sistemas.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://www.ecuavisa.com/ecuador/superintendencia-investiga-filtracion-datos-11-cooperativas-20260518-0071.html",
+        "fecha": "2026-05-18",
+        "hecho": "Ecuavisa publicó la respuesta del proveedor y las gestiones anunciadas por la SPDP."
+      }
+    ],
+    "incidente": {
+      "tipo": "Acceso al proveedor",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La alerta menciona a 11 cooperativas. Se desconoce si se expusieron datos de sus socios."
+    }
+  },
+  {
+    "id": "banco-de-machala-2026",
+    "nombre": "Banco de Machala",
+    "sector": "Sector financiero",
+    "fecha": "2026-05-06",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Solicitud de información de la autoridad de protección de datos",
+    "datos": [
+      "Datos de usuarios"
+    ],
+    "detalle": "Información de usuarios mencionada en una alerta sin categorías verificadas",
+    "resumen": "La Superintendencia de Protección de Datos Personales (SPDP) indicó que pidió información al Banco de Machala tras un reporte difundido en medios digitales. Ecuavisa también recogió la alerta.",
+    "alcance": "El requerimiento buscaba determinar si existió una vulneración. No se encontró una resolución pública que confirme extracción de datos bancarios, saldos o tarjetas.",
+    "accion": "Si alguien se presenta como asesor del banco, no compartas claves ni códigos de un solo uso. Comprueba la solicitud desde la aplicación o por el teléfono que aparece en tu tarjeta.",
+    "fuentes": [
+      {
+        "medio": "La Hora",
+        "titulo": "Entrevista con la Intendencia de Control sobre los seis requerimientos de la SPDP",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      },
+      {
+        "medio": "Ecuavisa",
+        "titulo": "Contexto de los reportes sobre entidades financieras y académicas",
+        "url": "https://www.ecuavisa.com/seguridad/crecen-denuncias-filtraciones-datos-entidades-publicas-empresas-privadas-20260506-0055.html"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-05-06",
+        "hecho": "La SPDP explicó que había solicitado justificación técnica sobre la alerta.",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso a sistemas del banco",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El pedido de información de la SPDP no identifica a clientes afectados."
+    }
+  },
+  {
+    "id": "cacpe-pastaza-2026",
+    "nombre": "CACPE Pastaza",
+    "sector": "Sector financiero",
+    "fecha": "2026-05-06",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Revisión de documentos atribuidos a la cooperativa",
+    "datos": [
+      "Documentos"
+    ],
+    "detalle": "Documentos de autenticidad cuestionada, sin datos de socios verificados",
+    "resumen": "La SPDP incluyó a la Cooperativa de Ahorro y Crédito CACPE Pastaza en sus consultas sobre posibles vulneraciones. La cooperativa rechazó la autenticidad de archivos y enlaces que circulaban con su nombre.",
+    "alcance": "La respuesta de CACPE Pastaza cuestiona la atribución del material. No se encontró una resolución que acredite acceso a información financiera de los socios. No hay evidencia pública suficiente para unir esta alerta a la del proveedor de cooperativas del 18 de mayo.",
+    "accion": "Consulta los canales oficiales de CACPE Pastaza. No abras archivos que prometan mostrar una lista de socios o verificar el estado de tu cuenta.",
+    "fuentes": [
+      {
+        "medio": "La Hora",
+        "titulo": "Entrevista con la Intendencia de Control sobre los seis requerimientos de la SPDP",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      },
+      {
+        "medio": "CACPE Pastaza",
+        "titulo": "Comunicado de la cooperativa que rechaza la autenticidad de los documentos",
+        "url": "https://es.linkedin.com/posts/cacpe-pastaza-cooperativa-de-ahorro-y-cr%C3%A9dito_cacpe-pastaza-ltda-informa-que-tras-las-activity-7457984047261048832-ZpLV"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-05-06",
+        "hecho": "La SPDP informó de su pedido de información a la cooperativa.",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso a documentos",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La cooperativa negó la autenticidad de los documentos que se le atribuyeron."
+    }
+  },
+  {
+    "id": "mercado-mayorista-ambato-2026",
+    "nombre": "Mercado Mayorista de Ambato",
+    "sector": "Gobierno local",
+    "fecha": "2026-05-06",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Consulta de la SPDP sobre una posible exposición",
+    "datos": [
+      "Sin especificar"
+    ],
+    "detalle": "La autoridad no detalló las categorías de información ni los grupos que podrían estar afectados",
+    "resumen": "El Mercado Mayorista de Ambato figura entre las entidades a las que la Superintendencia de Protección de Datos Personales (SPDP) solicitó una explicación técnica por reportes de una posible exposición.",
+    "alcance": "Las dos publicaciones se refieren al mismo anuncio de la autoridad. No identifican una base expuesta ni corroboran que se divulgaron datos de comerciantes, trabajadores o compradores.",
+    "accion": "Verifica con la administración del mercado cualquier solicitud de documentos o cambio de cuenta para el pago de una obligación.",
+    "fuentes": [
+      {
+        "medio": "La Hora",
+        "titulo": "Entrevista con la Intendencia de Control sobre los seis requerimientos de la SPDP",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      },
+      {
+        "medio": "Radio Centro",
+        "titulo": "Relación de entidades consultadas por la Superintendencia",
+        "url": "https://radiocentro.com.ec/superintendencia-de-proteccion-de-datos-seguimiento-vulneracion-de-datos-seis-entidades/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-05-06",
+        "hecho": "La Intendencia de Control informó que solicitó a las entidades aclarar los reportes.",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso a datos del mercado",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Las fuentes no acreditan exposición de datos de comerciantes, trabajadores o compradores."
+    }
+  },
+  {
+    "id": "universidad-agraria-2026",
+    "nombre": "Universidad Agraria del Ecuador",
+    "sector": "Educación",
+    "fecha": "2026-05-06",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Ataque al portal universitario y requerimiento de la SPDP",
+    "datos": [
+      "Sin especificar"
+    ],
+    "detalle": "La posible exposición de datos personales no se ha delimitado públicamente",
+    "resumen": "El 28 de abril la universidad comunicó un ataque a su sitio web que afectó el desarrollo de un concurso docente. En mayo, la SPDP incluyó a la institución entre las entidades consultadas sobre presuntas vulneraciones.",
+    "alcance": "La interrupción del portal está documentada. Se desconoce si el pedido de la SPDP corresponde al mismo incidente y si se extrajeron expedientes o información de postulantes.",
+    "accion": "Comprueba las novedades del concurso en los canales institucionales antes de reenviar certificados, documentos de identidad o datos de acceso.",
+    "fuentes": [
+      {
+        "medio": "La Hora",
+        "titulo": "Entrevista con la Intendencia de Control sobre los seis requerimientos de la SPDP",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      },
+      {
+        "medio": "Expreso",
+        "titulo": "Reporte de la universidad sobre el sitio web y el concurso docente",
+        "url": "https://www.expreso.ec/guayaquil/universidad-agraria-ecuador-reporta-ciberataque-afecta-concurso-docente-280421.html"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-04-28",
+        "hecho": "La universidad anunció el incidente y la activación de sus protocolos.",
+        "url": "https://www.expreso.ec/guayaquil/universidad-agraria-ecuador-reporta-ciberataque-afecta-concurso-docente-280421.html"
+      },
+      {
+        "fecha": "2026-05-06",
+        "hecho": "La SPDP informó sobre su requerimiento a la institución.",
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Ataque al portal web",
+      "estado": "confirmado"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El ataque afectó un concurso docente. Se desconoce si se expusieron expedientes de postulantes."
+    }
+  },
+  {
+    "id": "registro-civil-2026",
+    "datos": [
+      "Fotos de cédula",
+      "Biometría",
+      "Identidad"
+    ],
+    "fecha": "2026-05-05",
+    "accion": "Si recibes un mensaje para renovar o validar tu cédula, entra por tu cuenta al canal oficial del Registro Civil.",
+    "estado": "sin_confirmar",
+    "nombre": "Registro Civil",
+    "riesgo": "",
+    "sector": "Sector público",
+    "titulo": "Alerta de mayo sobre imágenes de cédula",
+    "alcance": "El 11 de mayo la autoridad explicó que la exposición seguía sin confirmarse. No se estableció una relación con el ciberataque de diciembre, que se documenta por separado.",
+    "detalle": "Fotografías de cédulas · Datos de identidad · Biometría",
+    "fuentes": [
+      {
+        "url": "https://www.ecuavisa.com/ecuador/registro-civil-filtracion-datos-proviene--infraestructura-tecnologica-20260505-0058.html",
+        "medio": "Ecuavisa",
+        "titulo": "Respuesta del Registro Civil al reporte sobre identidad"
+      },
+      {
+        "url": "https://www.primicias.ec/sociedad/filtracion-registro-civil-ecuador-superintendente-proteccion-datos-122493/",
+        "medio": "Primicias",
+        "titulo": "La SPDP explica la inspección al Registro Civil"
+      },
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/",
+        "medio": "Primicias",
+        "titulo": "Cómo actuar frente a mensajes sobre una posible filtración"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Qué se sabe de la alerta de mayo sobre imágenes faciales",
+        "url": "https://www.primicias.ec/ciencia-tecnologia/filtracion-registro-civil-ecuador-fotos-cedula-datos-biometricos-122005/"
+      }
+    ],
+    "resumen": "El Registro Civil indicó que no detectó accesos directos a su infraestructura actual. El superintendente informó de una inspección realizada el 8 de mayo.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://www.ecuavisa.com/ecuador/registro-civil-filtracion-datos-proviene--infraestructura-tecnologica-20260505-0058.html",
+        "fecha": "2026-05-05",
+        "hecho": "Ecuavisa recogió la respuesta del Registro Civil."
+      },
+      {
+        "url": "https://www.primicias.ec/sociedad/filtracion-registro-civil-ecuador-superintendente-proteccion-datos-122493/",
+        "fecha": "2026-05-08",
+        "hecho": "La SPDP realizó una inspección, según su titular."
+      },
+      {
+        "url": "https://www.primicias.ec/sociedad/filtracion-registro-civil-ecuador-superintendente-proteccion-datos-122493/",
+        "fecha": "2026-05-11",
+        "hecho": "El superintendente indicó que la filtración seguía sin confirmarse."
+      }
+    ],
+    "incidente": {
+      "tipo": "Acceso a imágenes de cédulas",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La inspección de mayo no estableció una cifra de personas afectadas."
+    }
+  },
+  {
+    "id": "ant-2026",
+    "datos": [
+      "Placas",
+      "Cédulas",
+      "Contacto"
+    ],
+    "fecha": "2026-04-28",
+    "accion": "Si te llega una multa por mensaje, verifica la obligación en el portal oficial de tránsito antes de pagar.",
+    "estado": "sin_confirmar",
+    "nombre": "Agencia Nacional de Tránsito (ANT)",
+    "riesgo": "",
+    "sector": "Transporte",
+    "titulo": "Alerta sobre registros vehiculares",
+    "alcance": "La inspección acredita una actuación de control. No se pudo verificar el origen de los datos ni una cifra de personas afectadas.",
+    "detalle": "Placas · Cédulas · Direcciones y teléfonos",
+    "fuentes": [
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/ant-filtracion-datos-ecuador-telefonos-direcciones-vehiculos-estafas-121504/",
+        "medio": "Primicias",
+        "titulo": "Respuesta de la ANT ante una alerta sobre datos vehiculares"
+      },
+      {
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html",
+        "medio": "La Hora",
+        "titulo": "Declaraciones de la SPDP sobre la inspección a la ANT"
+      },
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/precauciones-ant-estafas-mensajes-filtracion-datos-personales-ecuador-121517/",
+        "medio": "Primicias",
+        "titulo": "Precauciones ante falsos cobros de tránsito"
+      }
+    ],
+    "resumen": "La Agencia Nacional de Tránsito (ANT) informó que no halló evidencia de acceso directo a sus sistemas durante esa administración. La Superintendencia de Protección de Datos Personales (SPDP) explicó a La Hora que había realizado una inspección.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/ant-filtracion-datos-ecuador-telefonos-direcciones-vehiculos-estafas-121504/",
+        "fecha": "2026-04-28",
+        "hecho": "La ANT respondió a la alerta sobre información vehicular."
+      },
+      {
+        "url": "https://www.lahora.com.ec/politica/superintendencia-de-proteccion-de-datos-da-seguimiento-a-presunta-vulneracion-de-datos-en-seis-entidades-20260506-0029.html",
+        "fecha": "2026-05-06",
+        "hecho": "La Hora recogió la explicación de la SPDP sobre la inspección."
+      }
+    ],
+    "incidente": {
+      "tipo": "Acceso a registros vehiculares",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "No se ha verificado el origen de los registros ni a cuántos propietarios corresponderían."
+    }
+  },
+  {
+    "id": "segura-ep-2026",
+    "nombre": "Segura EP",
+    "sector": "Gobierno local",
+    "fecha": "2026-02-18",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Investigación sobre el destino de imágenes de videovigilancia en Guayaquil",
+    "datos": [
+      "Videovigilancia"
+    ],
+    "detalle": "Imágenes de cámaras de seguridad que habrían sido remitidas a un servidor externo",
+    "resumen": "Fiscalía informó de una investigación previa por presunta difusión de información restringida. El señalamiento se refería al supuesto envío de imágenes de videovigilancia de Guayaquil fuera de la infraestructura prevista.",
+    "alcance": "El anuncio de la investigación y las diligencias no acreditan la entrega de imágenes a terceros no autorizados ni la identidad de personas que pudieran aparecer en ellas. Este episodio es independiente de las alertas del ECU 911.",
+    "accion": "Para solicitar o entregar una grabación usa los canales oficiales de la autoridad competente. Evita compartir videos de terceros en grupos abiertos.",
+    "fuentes": [
+      {
+        "medio": "Primicias",
+        "titulo": "Anuncio de la investigación previa sobre información restringida",
+        "url": "https://www.primicias.ec/guayaquil/fiscalia-investigacion-seguraep-municipio-difusion-informacion-restringida-116211/"
+      },
+      {
+        "medio": "El Universo",
+        "titulo": "Explicación de Fiscalía sobre las diligencias en Guayaquil",
+        "url": "https://www.eluniverso.com/guayaquil/comunidad/fiscalia-allana-segura-ep-por-presunta-difusion-de-imagenes-a-servidor-externo-nota/"
+      },
+      {
+        "medio": "Expreso",
+        "titulo": "Contexto del caso de las cámaras de vigilancia",
+        "url": "https://www.expreso.ec/actualidad/fiscalia-abre-investigacion-segura-ep-por-posible-difusion-de-datos-reservados-274869.html"
+      },
+      {
+        "medio": "El Universo",
+        "titulo": "Fiscalización de los controles de videovigilancia en julio",
+        "url": "https://www.eluniverso.com/noticias/politica/fiscalizacion-sobre-vulneraciones-a-los-protocolos-de-seguridad-de-segura-ep-avanza-en-la-asamblea-nota/?outputType=amp"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2026-02-15",
+        "hecho": "Las autoridades practicaron una diligencia en las instalaciones de la empresa municipal.",
+        "url": "https://www.eluniverso.com/guayaquil/comunidad/fiscalia-allana-segura-ep-por-presunta-difusion-de-imagenes-a-servidor-externo-nota/"
+      },
+      {
+        "fecha": "2026-02-18",
+        "hecho": "Fiscalía informó sobre el inicio de la investigación previa.",
+        "url": "https://www.primicias.ec/guayaquil/fiscalia-investigacion-seguraep-municipio-difusion-informacion-restringida-116211/"
+      },
+      {
+        "fecha": "2026-07-08",
+        "hecho": "Una comisión de la Asamblea escuchó a Fiscalía sobre los protocolos de videovigilancia. La comparecencia no estableció que se filtraran imágenes.",
+        "url": "https://www.eluniverso.com/noticias/politica/fiscalizacion-sobre-vulneraciones-a-los-protocolos-de-seguridad-de-segura-ep-avanza-en-la-asamblea-nota/?outputType=amp"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Envío de imágenes a terceros",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "No se ha acreditado la entrega de imágenes ni quiénes aparecerían en ellas."
+    }
+  },
+  {
+    "id": "lista-colaborativa-2025",
+    "datos": [
+      "Vida privada",
+      "Identidad"
+    ],
+    "fecha": "2025-12-04",
+    "accion": "Evita buscar, compartir o completar la lista. Si te afecta, consulta el canal de denuncias de la SPDP.",
+    "estado": "documentada",
+    "nombre": "Lista colaborativa",
+    "riesgo": "alto",
+    "sector": "Comunidad",
+    "titulo": "Difusión de información privada en una lista viral",
+    "alcance": "La difusión está documentada. Se desconocen la veracidad de las entradas y el número de afectados. Es una exposición por publicación, sin evidencia de una intrusión.",
+    "detalle": "Información personal sin verificar · Señalamientos sobre relaciones privadas",
+    "fuentes": [
+      {
+        "url": "https://www.spdp.gob.ec/prensa/",
+        "medio": "SPDP",
+        "titulo": "Advertencia sobre la difusión de una lista colaborativa"
+      },
+      {
+        "url": "https://www.ecuavisa.com/ecuador/superintendencia-de-proteccion-de-datos-se-pronuncia-por-supuesta-lista-de-hombres-infieles-en-ecuador-20251204-0075.html",
+        "medio": "Ecuavisa",
+        "titulo": "Pronunciamiento sobre la difusión del listado"
+      },
+      {
+        "url": "https://www.spdp.gob.ec/docs/proteccion-de-datos-personales/denuncias/como-presentar-una-denuncia/",
+        "medio": "SPDP",
+        "titulo": "Cómo presentar una denuncia"
+      }
+    ],
+    "resumen": "La Superintendencia de Protección de Datos Personales (SPDP) advirtió que circulaba un archivo abierto en el que cualquiera podía añadir afirmaciones sobre otras personas.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://www.spdp.gob.ec/prensa/",
+        "fecha": "2025-12-04",
+        "hecho": "La autoridad alertó sobre la circulación del archivo y evaluaba el alcance de su difusión."
+      }
+    ],
+    "incidente": {
+      "tipo": "Archivo de acceso público",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Se desconoce cuántas personas distintas aparecen en la lista. Las afirmaciones publicadas allí no han sido verificadas."
+    }
+  },
+  {
+    "id": "whatsapp-2025",
+    "nombre": "WhatsApp",
+    "sector": "Mensajería",
+    "fecha": "2025-11-19",
+    "estado": "documentada",
+    "riesgo": "medio",
+    "titulo": "Exposición de números y fotos de perfil de cuentas ecuatorianas",
+    "datos": [
+      "Teléfonos",
+      "Fotos de perfil"
+    ],
+    "detalle": "Números asociados a cuentas activas y fotografías visibles según las opciones de privacidad",
+    "resumen": "Investigadores de la Universidad de Viena y SBA Research documentaron una exposición de información de cuentas de WhatsApp. Según Primicias, el estudio identificó 16.024.559 cuentas asociadas a números de Ecuador y observó fotos de perfil en una parte de ellas.",
+    "alcance": "Una persona puede tener más de una cuenta. El estudio no acredita acceso al contenido de chats o llamadas. La universidad informó que la empresa corrigió el problema.",
+    "accion": "En los ajustes de privacidad de WhatsApp limita quién ve tu foto e información. Activa la verificación en dos pasos y no compartas el código de registro.",
+    "fuentes": [
+      {
+        "medio": "Primicias",
+        "titulo": "Alcance del estudio para números telefónicos de Ecuador",
+        "url": "https://www.primicias.ec/ciencia-tecnologia/whatsapp-falla-seguridad-exposicion-numeros-telefono-ecuador-109881/"
+      },
+      {
+        "medio": "Universidad de Viena",
+        "titulo": "Conclusiones del estudio y corrección de la falla de privacidad",
+        "url": "https://www.univie.ac.at/en/news/detail/researchers-discover-security-vulnerability-in-whatsapp"
+      },
+      {
+        "medio": "Ecuavisa",
+        "titulo": "Contexto internacional de la exposición de cuentas",
+        "url": "https://www.ecuavisa.com/tecnologia/whatsapp-falla-de-seguridad-permite-acceder-a-3-500-millones-de-cuentas-20251119-0030.html"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2025-11-19",
+        "hecho": "Primicias publicó el desglose de las cuentas asociadas a numeración ecuatoriana.",
+        "url": "https://www.primicias.ec/ciencia-tecnologia/whatsapp-falla-seguridad-exposicion-numeros-telefono-ecuador-109881/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Fallo de privacidad",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Se identificaron 16.024.559 cuentas asociadas a números de Ecuador. Una persona puede tener varias cuentas."
+    }
+  },
+  {
+    "id": "hospital-guasmo-sur-2025",
+    "nombre": "Hospital General Guasmo Sur",
+    "sector": "Salud",
+    "fecha": "2025-07-16",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Denuncia de médicos por la posible divulgación de información laboral",
+    "datos": [
+      "Salarios",
+      "Nombres",
+      "Cédulas"
+    ],
+    "detalle": "Remuneraciones, nombres e identificaciones mencionados en un testimonio",
+    "resumen": "Médicos del hospital de Guayaquil denunciaron amenazas extorsivas. Según un testimonio recogido por Primicias, un documento interno habría circulado con nombres, números de cédula y remuneraciones.",
+    "alcance": "El origen de la información que usaron los extorsionadores no está acreditado. El superintendente de Protección de Datos señaló que parte de la información salarial también es pública y planteó medidas para proteger al personal.",
+    "accion": "Conserva en privado los mensajes de amenaza y denúncialos. Evita reenviar memorandos o imágenes que muestren datos de colegas.",
+    "fuentes": [
+      {
+        "medio": "Primicias",
+        "titulo": "Testimonio de profesionales de salud en Guayaquil",
+        "url": "https://www.primicias.ec/seguridad/medico-hospital-guasmo-sur-guayaquil-denuncia-amenazas-extorsion-filtracion-datos-salario-100679/"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Pronunciamiento del superintendente sobre la protección de información salarial",
+        "url": "https://www.primicias.ec/seguridad/superintendencia-proteccion-datos-normativa-informacion-salarios-funcionarios-publicos-extorsion-medicos-guasmo-guayaquil-100927/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2025-07-16",
+        "hecho": "Se publicó la denuncia de los médicos.",
+        "url": "https://www.primicias.ec/seguridad/medico-hospital-guasmo-sur-guayaquil-denuncia-amenazas-extorsion-filtracion-datos-salario-100679/"
+      },
+      {
+        "fecha": "2025-07-18",
+        "hecho": "Primicias difundió la posición del superintendente sobre los riesgos para funcionarios públicos.",
+        "url": "https://www.primicias.ec/seguridad/superintendencia-proteccion-datos-normativa-informacion-salarios-funcionarios-publicos-extorsion-medicos-guasmo-guayaquil-100927/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Intento de extorsión",
+      "estado": "confirmado"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Primicias recoge amenazas a por lo menos cinco médicos. Se desconoce si sus datos salieron del hospital."
+    }
+  },
+  {
+    "id": "ecu-911-funerarias-2024",
+    "nombre": "ECU 911",
+    "sector": "Emergencias",
+    "fecha": "2024-05-17",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Avisos a funerarias después de llamadas de emergencia",
+    "datos": [
+      "Emergencias",
+      "Contacto"
+    ],
+    "detalle": "Información de emergencias y datos que podrían haber facilitado el contacto con familias",
+    "resumen": "Varias familias reportaron que representantes de funerarias se presentaron después de llamadas de emergencia. El ECU 911 anunció una investigación y acudió a Fiscalía para esclarecer cómo se obtuvo la información.",
+    "alcance": "La denuncia contempla a los organismos que participan en la atención de emergencias. No establece qué persona o sistema originó los avisos. Es un caso separado del reporte sobre grabaciones de octubre de 2026.",
+    "accion": "Si recibes una visita comercial que no solicitaste, verifica la identidad de la empresa y conserva la fecha y los detalles del contacto para informar a la autoridad.",
+    "fuentes": [
+      {
+        "medio": "Primicias",
+        "titulo": "Pronunciamiento del ECU 911 ante las quejas ciudadanas",
+        "url": "https://www.primicias.ec/noticias/sociedad/ecu911-filtracion-informacion-empresas-funerarias/"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Denuncia ante la Fiscalía de Pichincha",
+        "url": "https://www.primicias.ec/noticias/sucesos/ecu911-denuncia-supuesta-filtracion-informacion-funerarias/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2024-05-17",
+        "hecho": "Se conoció la respuesta de la coordinación zonal a los reclamos.",
+        "url": "https://www.primicias.ec/noticias/sociedad/ecu911-filtracion-informacion-empresas-funerarias/"
+      },
+      {
+        "fecha": "2024-06-04",
+        "hecho": "El ECU 911 informó que presentó una denuncia en Fiscalía.",
+        "url": "https://www.primicias.ec/noticias/sucesos/ecu911-denuncia-supuesta-filtracion-informacion-funerarias/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Aviso a funerarias",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "No se determinó cuántas familias pudieron ser contactadas a partir de información de emergencias."
+    }
+  },
+  {
+    "id": "ministerio-salud-2023",
+    "nombre": "Ministerio de Salud Pública (MSP)",
+    "sector": "Salud",
+    "fecha": "2023-03-06",
+    "estado": "aclaracion",
+    "riesgo": "",
+    "titulo": "El Ministerio desmintió una nueva alerta sobre su base de datos",
+    "datos": [
+      "Registros de salud"
+    ],
+    "detalle": "Información de usuarios de los servicios de salud mencionada en una versión desmentida",
+    "resumen": "El Ministerio respondió a publicaciones en redes sociales sobre una supuesta filtración de su base de datos. Negó que sus sistemas hubieran sido vulnerados e indicó que la información de los usuarios se mantenía resguardada.",
+    "alcance": "Esta respuesta se refiere a la alerta de marzo de 2023. No modifica la exposición de resultados de pruebas de COVID-19 que el propio Ministerio reconoció en julio de 2021.",
+    "accion": "Si recibes un enlace para comprobar si tu historia clínica circula en internet, evita introducir datos médicos o de identificación. Consulta al establecimiento de salud.",
+    "fuentes": [
+      {
+        "medio": "El Comercio",
+        "titulo": "Respuesta del Ministerio de Salud Pública del 6 de marzo",
+        "url": "https://www.elcomercio.com/sociedad/ministerio-salud-desmiente-vulneracion-sistemas-informaticos/"
+      },
+      {
+        "medio": "El Telégrafo",
+        "titulo": "Aclaración sobre el resguardo de la información de los beneficiarios",
+        "url": "https://www.eltelegrafo.com.ec/noticias/nacionales/210/no-hay-filtracion-de-base-de-datos-del-ministerio-de-salud"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2023-03-06",
+        "hecho": "El Ministerio desmintió la supuesta vulneración de sus sistemas.",
+        "url": "https://www.elcomercio.com/sociedad/ministerio-salud-desmiente-vulneracion-sistemas-informaticos/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso a los sistemas",
+      "estado": "descartado_por_entidad"
+    },
+    "filtracion": "descartada_por_entidad",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El Ministerio desmintió la alerta de 2023. La exposición de 2021 corresponde a otro episodio."
+    }
+  },
+  {
+    "id": "ministerio-salud-covid-2021",
+    "nombre": "Ministerio de Salud Pública (MSP)",
+    "sector": "Salud",
+    "fecha": "2021-07-27",
+    "estado": "documentada",
+    "riesgo": "muy alto",
+    "titulo": "Publicación de datos identificables de pruebas de COVID-19",
+    "datos": [
+      "Salud",
+      "Cédulas",
+      "Nombres",
+      "Teléfonos"
+    ],
+    "detalle": "Diagnósticos, números de historia clínica, nombres, cédulas y teléfonos vinculados a registros de pruebas",
+    "resumen": "La ministra de Salud reconoció que información privada quedó accesible al publicar estadísticas de COVID-19. La base usada para el tablero incluía datos que permitían identificar a pacientes.",
+    "alcance": "El Ministerio comunicó que restringió el acceso. Las fuentes documentan la exposición, pero no permiten identificar a todas las personas que descargaron la información ni su uso posterior.",
+    "accion": "Si alguien menciona un diagnóstico o una prueba para pedirte un pago, comunícate directamente con la unidad de salud. No compartas historias clínicas ni códigos por mensajería.",
+    "fuentes": [
+      {
+        "medio": "El Universo",
+        "titulo": "Datos que quedaron visibles y anuncio de la ministra de Salud",
+        "url": "https://www.eluniverso.com/noticias/politica/el-ministerio-de-salud-denunciara-por-la-publicacion-de-datos-privados-ante-la-fiscalia-nota/"
+      },
+      {
+        "medio": "Vistazo",
+        "titulo": "Reconocimiento de la exposición y restricción del acceso",
+        "url": "https://www.vistazo.com/politica/msp-admite-que-datos-privados-de-ecuatorianos-fueron-filtrados-desde-su-plataforma-BK581344"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2021-07-25",
+        "hecho": "La información estuvo accesible con la publicación del tablero de estadísticas.",
+        "url": "https://www.eluniverso.com/noticias/politica/el-ministerio-de-salud-denunciara-por-la-publicacion-de-datos-privados-ante-la-fiscalia-nota/"
+      },
+      {
+        "fecha": "2021-07-27",
+        "hecho": "La ministra reconoció la exposición y se informó del cierre del acceso.",
+        "url": "https://www.vistazo.com/politica/msp-admite-que-datos-privados-de-ecuatorianos-fueron-filtrados-desde-su-plataforma-BK581344"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso público a resultados",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La base contenía información de más de 1,5 millones de personas. El alcance exacto de la publicación se desconoce."
+    }
+  },
+  {
+    "id": "cnt-2021",
+    "nombre": "Corporación Nacional de Telecomunicaciones (CNT)",
+    "sector": "Telecomunicaciones",
+    "fecha": "2021-07-22",
+    "estado": "aclaracion",
+    "riesgo": "",
+    "titulo": "Respuesta oficial sobre la información de usuarios después del ataque",
+    "datos": [
+      "Datos de usuarios"
+    ],
+    "detalle": "Información de clientes de telefonía e internet cuya exposición descartó el Ministerio",
+    "resumen": "La CNT sufrió un ataque que afectó a sistemas internos. En la explicación pública del 22 de julio, el Ministerio de Telecomunicaciones descartó una filtración de información de los usuarios.",
+    "alcance": "La afectación de los sistemas internos está documentada. La fuente oficial no reportó la exposición de la información personal de abonados a sus servicios.",
+    "accion": "Consulta los avisos de la operadora antes de seguir instrucciones de un supuesto técnico. No compartas claves ni códigos de verificación por teléfono.",
+    "fuentes": [
+      {
+        "medio": "Secretaría de Comunicación",
+        "titulo": "Posición del Ministerio sobre la seguridad de la información de clientes",
+        "url": "https://www.comunicacion.gob.ec/usuarios-de-telefonia-datos-e-internet-de-cnt-se-mantienen-seguros-tras-ataque-externo/"
+      },
+      {
+        "medio": "Primicias",
+        "titulo": "Fecha y alcance del incidente informado por CNT",
+        "url": "https://www.primicias.ec/noticias/tecnologia/cnt-ataque-informatico-descarta-filtracion-datos/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2021-07-14",
+        "hecho": "La operadora registró un incidente en sistemas internos.",
+        "url": "https://www.primicias.ec/noticias/tecnologia/cnt-ataque-informatico-descarta-filtracion-datos/"
+      },
+      {
+        "fecha": "2021-07-22",
+        "hecho": "El Ministerio comunicó que los datos de los usuarios se mantenían protegidos.",
+        "url": "https://www.comunicacion.gob.ec/usuarios-de-telefonia-datos-e-internet-de-cnt-se-mantienen-seguros-tras-ataque-externo/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Ciberataque",
+      "estado": "confirmado"
+    },
+    "filtracion": "descartada_por_entidad",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El Ministerio descartó la exposición de los datos de los abonados."
+    }
+  },
+  {
+    "id": "facebook-2021",
+    "datos": [
+      "Teléfonos",
+      "Perfiles"
+    ],
+    "fecha": "2021-04-06",
+    "accion": "Revisa la visibilidad de tu perfil y verifica por otro canal los mensajes que usen tu nombre o tu número para pedirte dinero.",
+    "estado": "documentada",
+    "nombre": "Facebook",
+    "riesgo": "medio",
+    "sector": "Redes sociales",
+    "titulo": "Recopilación automatizada de perfiles de Facebook",
+    "alcance": "El Comercio atribuyó 310.259 cuentas a Ecuador. La cifra local procede de la prensa. Facebook indicó que los datos recopilados no incluían contraseñas ni información financiera o médica.",
+    "detalle": "Teléfonos asociados a perfiles · Datos públicos de perfil",
+    "fuentes": [
+      {
+        "url": "https://about.fb.com/ltam/news/2021/04/los-hechos-sobre-la-noticia-de-los-datos-de-facebook/",
+        "medio": "Facebook",
+        "titulo": "Explicación de la recopilación automatizada de perfiles"
+      },
+      {
+        "url": "https://www.elcomercio.com/tendencias/informacion-personal-310-259-usuarios/",
+        "medio": "El Comercio",
+        "titulo": "Cuentas de Facebook asociadas a Ecuador"
+      },
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/",
+        "medio": "Primicias",
+        "titulo": "Cómo actuar frente a mensajes sobre una posible filtración"
+      }
+    ],
+    "resumen": "Facebook explicó que terceros usaron su función de importar contactos para vincular números de teléfono con perfiles antes de septiembre de 2019.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://about.fb.com/ltam/news/2021/04/los-hechos-sobre-la-noticia-de-los-datos-de-facebook/",
+        "fecha": "2021-04-06",
+        "hecho": "Facebook explicó cómo se recopilaron los datos y los cambios que aplicó en 2019."
+      }
+    ],
+    "incidente": {
+      "tipo": "Cruce de teléfonos con perfiles",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "El Comercio atribuyó 310.259 cuentas a Ecuador. No hay un recuento de personas únicas."
+    }
+  },
+  {
+    "id": "proveedor-pichincha-miles-2021",
+    "nombre": "Proveedor de Pichincha Miles",
+    "sector": "Sector financiero",
+    "fecha": "2021-02-18",
+    "estado": "documentada",
+    "riesgo": "alto",
+    "titulo": "Acceso a información del programa de millas de Banco Pichincha",
+    "datos": [
+      "Identidad",
+      "Contacto",
+      "Tarjetas parciales"
+    ],
+    "detalle": "Datos de identificación y contacto de clientes del programa. GK también recoge referencias a dígitos parciales de tarjetas",
+    "resumen": "Banco Pichincha comunicó que se produjo un acceso no autorizado a los sistemas de un proveedor de mercadeo de su programa Pichincha Miles. Informó también de correos fraudulentos dirigidos a clientes del programa.",
+    "alcance": "La entidad indicó que su investigación no halló evidencia de acceso a los sistemas del banco ni afectación de los recursos financieros de los clientes. No hay base para concluir que se divulgaron tarjetas completas o claves.",
+    "accion": "Si te ofrecen canjear millas próximas a vencer, ingresa por tu cuenta al canal del programa. No compartas el número completo de tu tarjeta ni códigos de autorización.",
+    "fuentes": [
+      {
+        "medio": "El Universo",
+        "titulo": "Declaración del banco sobre el proveedor y los fondos de clientes",
+        "url": "https://www.eluniverso.com/noticias/economia/banco-pichincha-indica-que-los-recursos-financieros-de-sus-clientes-no-se-vieron-comprometidos-por-filtracion-de-informacion-nota/"
+      },
+      {
+        "medio": "GK",
+        "titulo": "Cronología del caso y categorías de información reportadas",
+        "url": "https://gk.city/2021/02/18/filtracion-datos-banco-pichincha/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2021-02-18",
+        "hecho": "El banco informó de un acceso no autorizado en un proveedor del programa de millas.",
+        "url": "https://www.eluniverso.com/noticias/economia/banco-pichincha-indica-que-los-recursos-financieros-de-sus-clientes-no-se-vieron-comprometidos-por-filtracion-de-informacion-nota/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Acceso al proveedor",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "La comunicación se refiere al proveedor del programa de millas y no cuantifica a los clientes afectados."
+    }
+  },
+  {
+    "id": "databook-2019",
+    "nombre": "DataBook",
+    "sector": "Servicios de información",
+    "fecha": "2019-09-26",
+    "estado": "sin_confirmar",
+    "riesgo": "",
+    "titulo": "Investigación sobre la presunta comercialización de información privada",
+    "datos": [
+      "Datos personales"
+    ],
+    "detalle": "Registros personales de ecuatorianos que presuntamente se ofrecían por suscripción",
+    "resumen": "La Fiscalía General del Estado realizó dos allanamientos en Quito para recabar elementos sobre una posible violación a la intimidad. La investigación se relacionaba con la presunta comercialización de información personal mediante suscripciones.",
+    "alcance": "Las diligencias corresponden a una investigación distinta de Novaestrat. No atribuyen responsabilidad penal por sí solas ni permiten asumir que se trata de la misma base de datos o sumar sus registros.",
+    "accion": "Si una empresa te contacta con datos que no recuerdas haberle facilitado, pide que te explique su origen y para qué los utiliza. Conserva la respuesta.",
+    "fuentes": [
+      {
+        "medio": "Fiscalía General del Estado",
+        "titulo": "Boletín sobre los dos allanamientos en Quito",
+        "url": "https://www.fiscalia.gob.ec/fiscalia-ejecuto-dos-allanamientos-sobre-denuncias-de-una-presunta-filtracion-de-informacion-privada/"
+      },
+      {
+        "medio": "El Universo",
+        "titulo": "Antecedentes de la investigación por presunta venta de datos",
+        "url": "https://www.eluniverso.com/noticias/2019/09/27/nota/7537294/allanamiento-databook-empresa-que-se-investiga-presunta-venta-base/"
+      }
+    ],
+    "cronologia": [
+      {
+        "fecha": "2019-09-26",
+        "hecho": "Fiscalía informó que recabó documentación y dispositivos para la investigación.",
+        "url": "https://www.fiscalia.gob.ec/fiscalia-ejecuto-dos-allanamientos-sobre-denuncias-de-una-presunta-filtracion-de-informacion-privada/"
+      },
+      {
+        "fecha": "2019-09-27",
+        "hecho": "El Universo explicó la diferencia entre las dos investigaciones de septiembre.",
+        "url": "https://www.eluniverso.com/noticias/2019/09/27/nota/7537294/allanamiento-databook-empresa-que-se-investiga-presunta-venta-base/"
+      }
+    ],
+    "revision": "2026-12-28",
+    "incidente": {
+      "tipo": "Comercio de información privada",
+      "estado": "sin_confirmar"
+    },
+    "filtracion": "sin_confirmar",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Los allanamientos no establecen el total de personas cuyos datos habrían sido comercializados."
+    }
+  },
+  {
+    "id": "novaestrat-2019",
+    "datos": [
+      "Cédulas",
+      "Contacto",
+      "Familia",
+      "Finanzas"
+    ],
+    "fecha": "2019-09-16",
+    "accion": "Si alguien conoce tu cédula, tu empleo o tus familiares, verifica su identidad por un canal conocido antes de responder.",
+    "estado": "documentada",
+    "nombre": "Novaestrat",
+    "riesgo": "alto",
+    "sector": "Servicios de información",
+    "titulo": "Base de datos accesible sin la protección adecuada",
+    "alcance": "Primicias recogió una estimación de 20,8 millones de registros. Puede haber duplicados y datos de personas fallecidas. No se conoce el total de personas únicas ni quién consultó la base.",
+    "detalle": "Cédula · Teléfonos y correos · Parentescos · Información laboral y financiera",
+    "fuentes": [
+      {
+        "url": "https://www.fiscalia.gob.ec/fiscalia-lidera-operativo-por-presunta-violacion-a-la-intimidad/",
+        "medio": "Fiscalía General del Estado",
+        "titulo": "Diligencias en el caso Novaestrat"
+      },
+      {
+        "url": "https://www.telecomunicaciones.gob.ec/gobierno-enviara-a-la-asamblea-nacional-ley-de-proteccion-de-datos-personales/",
+        "medio": "MINTEL",
+        "titulo": "Comunicado sobre Novaestrat y las medidas anunciadas"
+      },
+      {
+        "url": "https://www.eset.com/blog/es/hogar/privacidad-proteccion-identidad/base-datos-expuso-informacion-personal-millones-ecuatorianos/",
+        "medio": "ESET",
+        "titulo": "Categorías de datos expuestos en Novaestrat"
+      },
+      {
+        "url": "https://www.primicias.ec/noticias/tecnologia/novaestrat-consolido-base-de-datos-informacion-todos-ecuatorianos/",
+        "medio": "Primicias",
+        "titulo": "Registros y posibles duplicados en la base de Novaestrat"
+      },
+      {
+        "url": "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/",
+        "medio": "Primicias",
+        "titulo": "Cómo actuar frente a mensajes sobre una posible filtración"
+      }
+    ],
+    "resumen": "Investigadores identificaron una base de datos expuesta con información de ecuatorianos. El Ministerio de Telecomunicaciones reconoció el hallazgo y Fiscalía realizó diligencias.",
+    "revision": "2026-12-28",
+    "cronologia": [
+      {
+        "url": "https://www.eset.com/blog/es/hogar/privacidad-proteccion-identidad/base-datos-expuso-informacion-personal-millones-ecuatorianos/",
+        "fecha": "2019-09-11",
+        "hecho": "Según ESET, se cerró la exposición de la base."
+      },
+      {
+        "url": "https://www.fiscalia.gob.ec/fiscalia-lidera-operativo-por-presunta-violacion-a-la-intimidad/",
+        "fecha": "2019-09-16",
+        "hecho": "Fiscalía informó de un operativo por una presunta violación a la intimidad."
+      },
+      {
+        "url": "https://www.eset.com/blog/es/hogar/privacidad-proteccion-identidad/base-datos-expuso-informacion-personal-millones-ecuatorianos/",
+        "fecha": "2019-09-17",
+        "hecho": "ESET detalló las categorías de información expuesta."
+      },
+      {
+        "url": "https://www.primicias.ec/noticias/tecnologia/novaestrat-consolido-base-de-datos-informacion-todos-ecuatorianos/",
+        "fecha": "2019-09-20",
+        "hecho": "Primicias señaló posibles duplicados en la cifra de registros."
+      }
+    ],
+    "incidente": {
+      "tipo": "Servidor expuesto",
+      "estado": "confirmado"
+    },
+    "filtracion": "documentada",
+    "personasAfectadas": {
+      "total": null,
+      "nota": "Se estimaron 20,8 millones de registros, incluidos posibles duplicados y datos de personas fallecidas."
+    }
+  }
+]
