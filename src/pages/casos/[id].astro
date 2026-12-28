@@ -1,0 +1,207 @@
+---
+import Layout from "../../components/Layout.astro";
+import { casos } from "../../../lib/store.mjs";
+import { meta, schemaGraph } from "../../../lib/seo.mjs";
+import {
+  absolute,
+  marca,
+  fecha,
+  doc,
+  resumenEstados,
+  filtraciones,
+  personas,
+  aclaracion,
+} from "../../../lib/shared.mjs";
+import {
+  Summary,
+  Risk,
+  Crumbs,
+  Entity,
+  More,
+  External,
+} from "../../components/ui";
+import Share from "../../components/Share";
+import {
+  ArrowUpRight,
+  ShieldCheck,
+  FileText,
+  CalendarDays,
+} from "lucide-react";
+const rows = await casos();
+const c = rows.find((x) => x.id === Astro.params.id);
+if (!c) return Astro.rewrite("/404");
+const summary =
+  resumenEstados(c) +
+  ". Personas afectadas · " +
+  personas(c) +
+  ". " +
+  c.resumen;
+const metadata = meta(
+  c.nombre +
+    " · " +
+    fecha(c.fecha) +
+    " · " +
+    ("Filtración de datos · " + filtraciones[c.filtracion]),
+  summary.length <= 158
+    ? summary
+    : summary.slice(0, 157).replace(/\s+\S*$/, "") + "…",
+  "/casos/" + c.id,
+);
+const url = absolute("/casos/" + c.id);
+const related = rows.filter((x) => x.id !== c.id && x.nombre === c.nombre);
+const json = schemaGraph([
+  {
+    "@type": "Article",
+    headline: c.nombre + " | " + c.titulo,
+    description:
+      resumenEstados(c) +
+      ". Personas afectadas · " +
+      personas(c) +
+      ". " +
+      c.personasAfectadas.nota,
+    dateModified: c.revision,
+    mainEntityOfPage: url,
+    image: absolute("/portada.png"),
+    author: { "@type": "Organization", name: marca, url: absolute("/") },
+    citation: c.fuentes.map((f) => f.url),
+    inLanguage: "es-EC",
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Registro",
+        item: absolute("/"),
+      },
+      { "@type": "ListItem", position: 2, name: c.nombre, item: url },
+    ],
+  },
+]);
+---
+
+<Layout {metadata}>
+  <article class="wrap">
+    <script type="application/ld+json" set:html={json} />
+    <Crumbs label={c.nombre} />
+    <div class="caseTitle">
+      <div>
+        <div class="casehead">
+          <Entity id={c.id} />
+
+          <span>{c.sector}</span>
+        </div>
+        <h1>{c.nombre}</h1>
+        <p>{c.titulo}</p>
+      </div>
+      <Share client:load />
+    </div>
+    <Summary c={c} />
+    <div class="split">
+      <div class="article">
+        <section>
+          <h2>¿Qué se sabe?</h2>
+          <p>{c.resumen}</p>
+          <p>{c.alcance}</p>
+          <h3 class="scope-title">¿A cuántas personas afecta?</h3>
+          <p>{c.personasAfectadas.nota}</p>
+        </section>
+        <section>
+          <h2>
+            {doc(c)
+              ? "Datos expuestos"
+              : aclaracion(c)
+                ? "Información mencionada"
+                : "Datos mencionados en la alerta"}
+          </h2>
+          <p>
+            {c.detalle}
+            {/[.!?]$/.test(c.detalle) ? "" : "."}
+          </p>
+          {!doc(c) && (
+            <div class="notice">
+              {aclaracion(c)
+                ? "Esta ficha recoge una respuesta institucional. Queda fuera del recuento de exposiciones documentadas."
+                : c.filtracion === "en_investigacion"
+                  ? "Se investiga si hubo una filtración. El incidente confirmado no prueba que se hayan extraído datos."
+                  : "No hay evidencia suficiente para dar por confirmada la filtración de estos datos."}
+            </div>
+          )}
+        </section>
+        <section class="tip">
+          <h2>
+            <ShieldCheck /> ¿Qué puedes hacer?
+          </h2>
+          <p>{c.accion}</p>
+          <More href="/guias">Ver guías de protección</More>
+        </section>
+        {c.cronologia.length > 0 && (
+          <section>
+            <h2>Cronología</h2>
+            <ol class="timeline">
+              {c.cronologia.map((h, i) => (
+                <li>
+                  <time datetime={h.fecha}>{fecha(h.fecha, true)}</time>
+                  <p>{h.hecho}</p>
+                  <External href={h.url}>Consultar fuente</External>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+      </div>
+      <aside class="aside">
+        <div class="panel">
+          <h3>Sobre este caso</h3>
+          <div class="kv">
+            <span>Fecha de referencia</span>
+            <b>{fecha(c.fecha)}</b>
+          </div>
+          <div class="kv">
+            <span>Riesgo estimado</span>
+            <Risk c={c} />
+          </div>
+          <div class="kv">
+            <span>Última revisión</span>
+            <b>{fecha(c.revision)}</b>
+          </div>
+          <More href="/metodologia">Criterios de verificación</More>
+        </div>
+        <div class="panel">
+          <h3>Fuentes y referencias</h3>
+          {c.fuentes.map((f, i) => (
+            <a
+              class="source"
+              href={f.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <b>
+                {f.medio} <ArrowUpRight size={15} />
+              </b>
+              <span>{f.titulo}</span>
+            </a>
+          ))}
+        </div>
+        {related.length > 0 && (
+          <div class="panel">
+            <h3>Otros avisos de la misma entidad</h3>
+            {related.map((x) => (
+              <a class="source" href={"/casos/" + x.id}>
+                <b>
+                  {fecha(x.fecha)} · {resumenEstados(x)}
+                </b>
+                <span>{x.titulo}</span>
+              </a>
+            ))}
+          </div>
+        )}
+        <a class="btn" href={"/reportar?caso=" + c.id}>
+          <FileText size={16} />
+          Proponer una corrección
+        </a>
+      </aside>
+    </div>
+  </article>
+</Layout>

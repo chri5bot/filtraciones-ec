@@ -1,0 +1,34 @@
+---
+import { Entity, Risk } from "./ui";
+import { fecha } from "../../lib/shared.mjs";
+const { featured } = Astro.props;
+---
+
+{featured.length > 0 && (
+  <section class="graves" aria-labelledby="graves">
+    <h2 id="graves">Últimas filtraciones documentadas</h2>
+    <div class="tira">
+      {featured.map((c) => (
+        <a class="grave" href={"/casos/" + c.id}>
+          <strong>
+            <Entity id={c.id} />
+            <span>{c.nombre}</span>
+          </strong>
+          <span class="expuesto">
+            <span>
+              {new Intl.ListFormat("es").format(
+                c.datos.map((dato, i) =>
+                  i ? dato.charAt(0).toLowerCase() + dato.slice(1) : dato,
+                ),
+              )}
+            </span>
+          </span>
+          <span class="pie">
+            <Risk c={c} />
+            <time datetime={c.fecha}>{fecha(c.fecha)}</time>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

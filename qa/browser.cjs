@@ -73,6 +73,24 @@ const { chromium } = require("playwright"),
     let search = page.getByRole("searchbox"),
       cases = page.locator(".grid.item");
     assert.equal(await cases.count(), 26);
+    assert.equal(await page.locator(".grave").count(), 4);
+    await page.getByRole("button", { name: "Menú", exact: true }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("link", { name: "Entidades" })
+      .waitFor();
+    await page.keyboard.press("Escape");
+    await cases.last().scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Filtros", exact: true }).click();
+    await page.waitForFunction(
+      () =>
+        document.querySelector("#caseFilters").getBoundingClientRect().top >= 0,
+    );
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
     await page
       .getByRole("button", { name: /Documentadas/ })
       .first()

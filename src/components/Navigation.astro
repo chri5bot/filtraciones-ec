@@ -1,0 +1,67 @@
+---
+import {
+  Menu,
+  X,
+  LockOpen,
+  Building2,
+  ChartPie,
+  LifeBuoy,
+  Rss,
+  BookOpen,
+  ShieldCheck,
+  Send,
+  CodeXml,
+} from "lucide-react";
+
+const groups = [
+  [
+    "Registro",
+    [
+      ["/", "Filtraciones", LockOpen],
+      ["/instituciones", "Entidades", Building2],
+      ["/estadisticas", "Estadísticas", ChartPie],
+    ],
+  ],
+  [
+    "Para ti",
+    [
+      ["/guias", "Guías de protección", LifeBuoy],
+      ["/feed.xml", "Canal RSS", Rss],
+    ],
+  ],
+  [
+    "Proyecto",
+    [
+      ["/metodologia", "Criterios de verificación", BookOpen],
+      ["/privacidad", "Privacidad", ShieldCheck],
+      ["/datos", "API y datos", CodeXml],
+    ],
+  ],
+  ["Colabora", [["/reportar", "Avisar de una filtración", Send]]],
+];
+const path = Astro.url.pathname;
+---
+
+<nav aria-label="Principal">
+  {groups.map(([title, links]) => (
+    <div>
+      <p>{title}</p>
+      {links.map(([href, label, Icon]) => (
+        <a
+          href={href}
+          aria-current={
+            path === href ||
+            (href === "/"
+              ? path.startsWith("/casos/")
+              : path.startsWith(href + "/"))
+              ? "page"
+              : undefined
+          }
+        >
+          <Icon size={19} strokeWidth={1.6} />
+          {label}
+        </a>
+      ))}
+    </div>
+  ))}
+</nav>

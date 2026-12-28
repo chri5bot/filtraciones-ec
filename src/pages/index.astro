@@ -1,0 +1,83 @@
+---
+import Layout from "../components/Layout.astro";
+import { casos } from "../../lib/store.mjs";
+import { meta, schemaGraph } from "../../lib/seo.mjs";
+import {
+  absolute,
+  marca,
+  descripcion,
+  fecha,
+  ultima,
+} from "../../lib/shared.mjs";
+import { ArrowRight } from "lucide-react";
+import { Help } from "../components/ui";
+import { guides } from "../../lib/guias.mjs";
+import Registro from "../components/Registro";
+const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
+const rows = await casos();
+const featured = rows
+  .filter((c) => c.filtracion === "documentada")
+  .sort((a, b) => b.fecha.localeCompare(a.fecha))
+  .slice(0, 4);
+const entities = new Set(
+  rows
+    .filter((c) => c.sector !== "Comunidad")
+    .map((c) => c.nombre.toLowerCase()),
+);
+const data = rows.map(
+  ({ cronologia, alcance, accion, fuentes, revision, ...c }) => c,
+);
+import Huella from "../components/Huella.astro";
+import Graves from "../components/Graves.astro";
+const json = schemaGraph([
+  {
+    "@type": "WebSite",
+    url: absolute("/"),
+    name: marca,
+    inLanguage: "es-EC",
+    description: descripcion,
+  },
+  {
+    "@type": "ItemList",
+    name: "Registro de filtraciones y alertas en Ecuador",
+    itemListElement: rows.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absolute("/casos/" + c.id),
+      name: c.nombre,
+    })),
+  },
+]);
+---
+
+<Layout {metadata}>
+  <script type="application/ld+json" set:html={json}></script>
+  <div class="wrap home">
+    <section class="portada">
+      <Huella />
+      <h1>
+        filtraciones.ec
+        <span>
+          Registro público de filtraciones y exposición de datos personales en
+          Ecuador
+        </span>
+      </h1>
+      <a href="/estadisticas" class="enlace-anual">
+        <Huella width={22} height={22} />
+        Ver estadísticas <ArrowRight size={16} />
+      </a>
+    </section>
+    <Graves featured={featured} />
+    <Registro
+      client:load
+      rows={data}
+      entities={entities.size}
+      guides={guides.length}
+    />
+    <p class="updated">
+      Actualizado el {fecha(ultima(rows))} ·
+      <a href="/metodologia">Cómo verificamos</a>
+    </p>
+    <Help />
+  </div>
+</Layout>

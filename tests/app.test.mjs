@@ -96,7 +96,7 @@ test("Validación de acceso y tamaño de la solicitud", async () => {
   assert.deepEqual(await read(req), { a: 1 });
 });
 test("Origen del formulario y validación del identificador de corrección", async () => {
-  const { POST } = await import("../app/api/reportes/route.js");
+  const { POST } = await import("../src/pages/api/reportes.js");
   const make = (origin, caso) =>
     new Request("https://filtraciones-ec.vercel.app/api/reportes", {
       method: "POST",
@@ -105,12 +105,16 @@ test("Origen del formulario y validación del identificador de corrección", asy
     });
   assert.equal(await read(make("https://example.org", "")), null);
   assert.equal(
-    (await POST(make("https://filtraciones-ec.vercel.app", false))).status,
+    (await POST({ request: make("https://filtraciones-ec.vercel.app", false) }))
+      .status,
     400,
   );
   assert.equal(
-    (await POST(make("https://filtraciones-ec.vercel.app", "ruta/no-valida")))
-      .status,
+    (
+      await POST({
+        request: make("https://filtraciones-ec.vercel.app", "ruta/no-valida"),
+      })
+    ).status,
     400,
   );
 });

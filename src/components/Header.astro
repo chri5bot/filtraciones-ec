@@ -1,0 +1,38 @@
+---
+import Brand from "./Brand.astro";
+import Navigation from "./Navigation.astro";
+import { Menu, X } from "lucide-react";
+---
+
+<header class="lateral">
+  <Brand />
+  <Navigation />
+  <button
+    class="openMenu"
+    aria-label="Menú"
+    aria-haspopup="dialog"
+    aria-controls="menu"
+  >
+    <Menu />
+  </button>
+  <dialog id="menu" aria-label="Menú">
+    <button aria-label="Cerrar menú">
+      <X />
+    </button>
+    <Navigation />
+  </dialog>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("#menu")!;
+  document
+    .querySelector(".openMenu")
+    ?.addEventListener("click", () => menu.showModal());
+  menu.addEventListener("click", (e) => {
+    if (
+      e.target instanceof Element &&
+      (e.target.closest("button,a") ||
+        e.clientX < menu.getBoundingClientRect().left)
+    )
+      menu.close();
+  });
+</script>

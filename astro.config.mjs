@@ -1,0 +1,14 @@
+import { defineConfig } from "astro/config";
+import vercel from "@astrojs/vercel";
+import react from "@astrojs/react";
+import { existsSync } from "node:fs";
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+export default defineConfig({
+  output: "server",
+  adapter: vercel({ maxDuration: 60 }),
+  integrations: [react()],
+  devToolbar: { enabled: false },
+  vite: {
+    define: { "process.process.env.SITE_URL": JSON.stringify(process.env.SITE_URL || "") },
+  },
+});
