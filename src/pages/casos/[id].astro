@@ -101,15 +101,22 @@ const json = schemaGraph([
     <Summary c={c} />
     {c.analisis?.length > 0 && (
       <nav class="caseNav" aria-label="Contenido de la ficha">
+        <a href="#acciones">Qué hacer</a>
         <a href="#analisis">Análisis</a>
         <a href="#seguimiento">Seguimiento</a>
-        <a href="#acciones">Qué hacer</a>
         {c.cronologia.length > 0 && <a href="#cronologia">Cronología</a>}
         <a href="#fuentes">Fuentes ({c.fuentes.length})</a>
       </nav>
     )}
     <div class="split">
       <div class="article">
+        <section class="tip" id="acciones">
+          <h2>
+            <ShieldCheck /> ¿Qué puedes hacer?
+          </h2>
+          <p>{c.accion}</p>
+          <More href="/guias">Ver guías de protección</More>
+        </section>
         <section>
           <h2>¿Qué se sabe?</h2>
           <p>{c.resumen}</p>
@@ -162,13 +169,6 @@ const json = schemaGraph([
           </div>
         )}
         <Seguimiento {c} {historial} />
-        <section class="tip" id="acciones">
-          <h2>
-            <ShieldCheck /> ¿Qué puedes hacer?
-          </h2>
-          <p>{c.accion}</p>
-          <More href="/guias">Ver guías de protección</More>
-        </section>
         {c.cronologia.length > 0 && (
           <section>
             <h2 id="cronologia">Cronología</h2>

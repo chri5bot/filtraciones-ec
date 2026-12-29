@@ -183,98 +183,142 @@ body:has(#menu[open]) {
     --gutter: 14px;
   }
 }
-.portada {
+.lookup {
   text-align: center;
-  padding: 22px 0 52px;
-}
-.portada > .huella {
-  display: block;
-  margin: auto;
-}
-/* La huella se dibuja una vez al llegar a la portada: primero el rojo exterior, luego el amarillo. */
-.portada > .huella path:nth-child(2) {
-  animation-delay: 0.07s;
-}
-.portada > .huella path:nth-child(3) {
-  animation-delay: 0.14s;
-}
-.portada > .huella path:nth-child(4) {
-  animation-delay: 0.24s;
-}
-.portada > .huella path:nth-child(5) {
-  animation-delay: 0.31s;
-}
-.portada > .huella path:nth-child(6) {
-  animation-delay: 0.38s;
-}
-.portada > .huella path:nth-child(7) {
-  animation-delay: 0.45s;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .portada > .huella path {
-    stroke-dasharray: 1;
-    animation-name: trazar;
-    animation-duration: 0.7s;
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-    animation-fill-mode: backwards;
-  }
-}
-@keyframes trazar {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-.portada h1 {
-  font-size: clamp(72px, 8vw, 100px);
-  font-weight: 450;
-  line-height: 1.1;
-  letter-spacing: -0.056em;
-  margin: 4px 0 0;
-  color: light-dark(#101012, #f7f5f1);
-}
-.portada h1 span {
-  display: block;
-  max-width: 420px;
-  margin: 14px auto 0;
-  color: var(--ink);
-  font: 400 21px/1.4 var(--serif);
-  letter-spacing: -0.024em;
+  padding: 20px 0 36px;
   text-wrap: balance;
 }
-.portada .enlace-anual {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  margin: 20px auto -12px;
-  padding: 0 16px;
-  border: 1px solid #aa9fff75;
-  border-radius: 40px;
-  background: #25194a;
-  color: #fff8f1;
-  text-decoration: none;
-  font-weight: 550;
-  font-size: 15px;
+.lookup .lookupLabel {
+  color: var(--red);
+  font: 650 12px/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
-.portada .enlace-anual:hover {
-  color: #ffbc68;
+.lookup h1 {
+  font: 500 clamp(38px, 4.6vw, 64px)/1.06 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 14px auto;
+}
+.lookup p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0;
+}
+.lookup form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  margin: 24px auto 18px;
+  padding: 8px 8px 8px 18px;
+  border: 1px solid color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px #25194a0d;
+  color: var(--muted);
+}
+.lookup form:focus-within {
+  border-color: #8974c8;
+  box-shadow: 0 0 0 3px #8974c82b;
+}
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  font: 400 17px var(--sans);
+  border: 0;
+  padding: 0;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+}
+.lookup input::placeholder {
+  color: var(--muted);
+}
+.lookup button,
+.lookupLinks,
+.lookupLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.lookup form button,
+.lookupLinks a:first-child {
+  background: #291e50;
+  color: white;
+  border-radius: 10px;
+  min-height: 44px;
+}
+.lookup form button {
+  width: 44px;
+}
+.lookupLinks {
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 550;
+}
+.lookupLinks a:first-child {
+  padding: 0 16px;
+  border-radius: 24px;
+}
+.lookupLinks a:last-child,
+.lookupLinks button {
+  min-height: 44px;
+  color: var(--ink);
+}
+.lookupLinks a:hover,
+.lookupLinks button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lookup form button:hover,
+.lookupLinks a:first-child:hover {
+  background: #48357e;
+}
+.home .quick {
+  justify-content: center;
+  font-size: 14px;
+}
+.home .graves {
+  padding-bottom: 32px;
 }
 @media (max-width: 760px) {
-  .portada {
-    padding: 34px 0 40px;
+  .lookup {
+    padding: 18px 0 24px;
   }
-  .portada > .huella {
-    width: 50px;
-    height: 53px;
+  .lookup h1 {
+    margin: 10px auto 12px;
   }
-  .portada h1 {
-    font-size: clamp(40px, 14vw, 76px);
-    margin: 7px 0 0;
+  .lookup p {
+    font-size: 15px;
   }
-  .portada h1 span {
-    font-size: 19px;
-    max-width: 340px;
-    margin: 12px auto 0;
+  .lookup .lookupLabel {
+    font-size: 10.5px;
+  }
+  .lookup form {
+    gap: 8px;
+    padding: 5px 5px 5px 12px;
+    margin: 18px auto 12px;
+  }
+  .lookup input {
+    font-size: 16px;
+  }
+  .lookupLinks {
+    gap: 4px 14px;
+    font-size: 13px;
+  }
+  .lookupLinks a:first-child {
+    padding: 0 12px;
+  }
+  .home .quick {
+    gap: 5px 14px;
+    font-size: 13px;
+  }
+  .home .pulse {
+    margin-bottom: 24px;
+  }
+  .home .tools {
+    justify-content: space-between;
   }
 }
 .graves {

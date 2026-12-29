@@ -1,5 +1,5 @@
 ---
-import { abierto, fecha, doc } from "../../lib/shared.mjs";
+import { abierto, fecha } from "../../lib/shared.mjs";
 import { cambios } from "../../lib/store.mjs";
 import { cambiosTexto, fechaCambio } from "../../lib/observatorio.mjs";
 const { rows } = Astro.props;
@@ -21,28 +21,14 @@ recientes.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
 <div class="pulse">
   {alertas.map((c) => (
     <a class="warning" href={"/casos/" + c.id}>
-      <span>Gravedad potencial crítica · {fecha(c.fecha)}</span>
+      <span>Filtración en investigación · {fecha(c.fecha)}</span>
       <strong>
         {c.nombre} · {c.titulo}
       </strong>
-      <span>Filtración en investigación →</span>
+      <span>Ver qué se sabe →</span>
     </a>
   ))}
-  <div class="counts">
-    {[
-      [rows.length, "Casos"],
-      [rows.filter(doc).length, "Documentadas"],
-      [alertas.length, "Críticas activas"],
-      [activos.length, "En investigación"],
-    ].map(([n, t]) => (
-      <a href="/estadisticas">
-        <strong>{n}</strong>
-        {t}
-      </a>
-    ))}
-  </div>
   <div class="quick">
-    <a href="/orientacion">¿Podría afectarme? →</a>
     <a href="/cronologia">Cronología</a>
     <a href="#novedades">Últimos cambios</a>
     <a href="#avisos">Recibir alertas</a>

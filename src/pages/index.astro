@@ -12,12 +12,13 @@ import {
   fecha,
   ultima,
 } from "../../lib/shared.mjs";
-import { ArrowRight } from "lucide-react";
+
 import { Help } from "../components/ui";
 import { guides } from "../../lib/guias.mjs";
 import Registro from "../components/Registro";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
 const rows = await casos(true);
+const enCurso = (c) => abierto(c) && c.riesgo !== "critico";
 const featured = rows
   .filter((c) => c.filtracion === "documentada")
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
@@ -47,7 +48,7 @@ const data = rows.map(
         : ""),
   }),
 );
-import Huella from "../components/Huella.astro";
+
 import Graves from "../components/Graves.astro";
 const json = schemaGraph([
   {
@@ -73,41 +74,28 @@ const json = schemaGraph([
 <Layout {metadata}>
   <script type="application/ld+json" set:html={json}></script>
   <div class="wrap home">
-    <section class="portada">
-      <Huella />
-      <h1>
-        filtraciones.ec
-        <span>
-          Registro público de filtraciones y exposición de datos personales en
-          Ecuador
-        </span>
-      </h1>
-      <a href="/estadisticas" class="enlace-anual">
-        <Huella width={22} height={22} />
-        Ver estadísticas <ArrowRight size={16} />
-      </a>
-    </section>
-    <Observatorio {rows} />
-    <Graves featured={featured} />
-    {rows.some(abierto) && (
-      <section class="pulse">
-        <h2>Investigaciones en desarrollo</h2>
-        {rows.filter(abierto).map((c) => (
-          <a class="story" href={"/casos/" + c.id}>
-            <b>{c.nombre}</b> · {c.cronologia.at(-1)?.hecho ?? c.resumen} →
-          </a>
-        ))}
-      </section>
-    )}
-    <details hidden id="novedades" class="pulse">
-      <summary>Últimas actualizaciones del registro</summary>
-    </details>
     <Registro
       client:load
       rows={data}
       entities={entities.size}
       guides={guides.length}
-    />
+    >
+      <Observatorio {rows} />
+      <Graves featured={featured} />
+      {rows.some(enCurso) && (
+        <section class="pulse">
+          <h2>Investigaciones en desarrollo</h2>
+          {rows.filter(enCurso).map((c) => (
+            <a class="story" href={"/casos/" + c.id}>
+              <b>{c.nombre}</b> · {c.cronologia.at(-1)?.hecho ?? c.resumen} →
+            </a>
+          ))}
+        </section>
+      )}
+      <details hidden id="novedades" class="pulse">
+        <summary>Últimas actualizaciones del registro</summary>
+      </details>
+    </Registro>
     <p class="updated">
       Actualizado el {fecha(ultima(rows))} ·
       <a href="/metodologia">Cómo verificamos</a>
