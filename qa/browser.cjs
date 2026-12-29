@@ -48,7 +48,6 @@ const { chromium } = require("playwright"),
       "/conectar",
       "/datos",
       "/derechos",
-      "/orientacion",
       "/instituciones/registro-civil",
       "/guias/biometria",
     ]) {
@@ -227,11 +226,15 @@ const { chromium } = require("playwright"),
     const sitemap = await (await get("/sitemap.xml")).text();
     assert.ok(sitemap.includes("/filtraciones</loc>"));
     assert.ok(sitemap.includes("/criterios</loc>"));
-    for (const oldPath of ["/metodologia", "/privacidad"]) {
+    for (const [oldPath, destination] of [
+      ["/metodologia", "/criterios"],
+      ["/privacidad", "/criterios"],
+      ["/orientacion", "/guias"],
+    ]) {
       assert.ok(!sitemap.includes(oldPath + "</loc>"));
       const response = await ctx.request.get(oldPath, { maxRedirects: 0 });
       assert.equal(response.status(), 308);
-      assert.equal(new URL(response.headers().location, page.url()).pathname, "/criterios");
+      assert.equal(new URL(response.headers().location, page.url()).pathname, destination);
     }
     assert.equal(all.length, 26);
     for (const c of all) {

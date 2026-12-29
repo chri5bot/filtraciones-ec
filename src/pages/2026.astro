@@ -460,12 +460,12 @@ const meses = a.meses.map((casos, i) => {
               <h2 id="tit-8">¿Y tus datos?</h2>
 
               <p class="bajada">
-                Consulta qué avisos podrían afectarte y qué medidas tomar según
-                los datos que compartiste.
+                Elige el tipo de dato que se filtró y consulta qué pasos seguir para
+                protegerte.
               </p>
               <div class="salidas">
-                <a class="accion" href={"/orientacion"}>
-                  ¿Podría afectarme? <ArrowRight className="ic" size={20} />
+                <a class="accion" href="/guias">
+                  Ver guías de protección <ArrowRight className="ic" size={20} />
                 </a>
                 <a class="detalle-anual" href={lista}>
                   Ver los {a.total} avisos <ArrowRight className="ic" />
@@ -493,7 +493,7 @@ const meses = a.meses.map((casos, i) => {
                 aviso. Un incidente puede afectar a varias entidades.
               </p>
               <a href={lista}>{"filtraciones.ec" + lista}</a>
-              <a href={"/orientacion"}>{"filtraciones.ec" + "/orientacion"}</a>
+              <a href="/guias">filtraciones.ec/guias</a>
             </div>
           </section>
         </div>
