@@ -19,6 +19,7 @@ async function sitemap() {
           .map((c) => "/instituciones/" + entidadSlug(c.nombre)),
       ),
       "/guias",
+      "/conectar",
       "/datos",
       "/reportar",
       "/privacidad",

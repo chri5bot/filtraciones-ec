@@ -1,0 +1,98 @@
+---
+import { Copy } from "lucide-react";
+const { texto, principal = false } = Astro.props;
+---
+
+<div class:list={["copiar", { principal }]}>
+  <code>{texto}</code>
+  <button type="button" hidden>
+    <Copy size={16} aria-hidden="true" />
+    <span aria-live="polite">{principal ? "Copiar el prompt" : "Copiar"}</span>
+  </button>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".copiar button",
+  )) {
+    const code = button.previousElementSibling!;
+    const label = button.querySelector("span")!;
+    const original = label.textContent;
+    let timer: number;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent!);
+        label.textContent = "Copiado";
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        label.textContent = "Copia el texto seleccionado";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (label.textContent = original), 3000);
+    });
+  }
+</script>
+
+<style>
+  .copiar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--light);
+    font: 14px/1.6 var(--sans);
+  }
+  code {
+    flex: 1 1 225px;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    font-weight: 600;
+  }
+  button:hover {
+    color: var(--red);
+  }
+  .principal {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 20px 0 0;
+  }
+  .principal code {
+    display: block;
+    background: white;
+    padding: clamp(14px, 3vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: 15px/1.6 var(--sans);
+  }
+  :global([data-theme="oscuro"]) .principal code {
+    background: #151619;
+  }
+  .principal button {
+    width: 100%;
+    background: var(--ink);
+    color: var(--light);
+    margin-top: 14px;
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .principal button:hover {
+    background: var(--red);
+  }
+</style>

@@ -1,0 +1,255 @@
+---
+import Layout from "../components/Layout.astro";
+import Copiar from "../components/Copiar.astro";
+import { absolute } from "../../lib/shared.mjs";
+import { meta } from "../../lib/seo.mjs";
+
+const metadata = meta(
+  "Conecta tu IA al registro",
+  "Consulta incidentes y filtraciones en Ecuador desde Claude, ChatGPT, Codex y otros asistentes con el servidor MCP de Filtraciones EC.",
+  "/conectar",
+);
+const url = absolute("/api/mcp");
+const prompt = `Conecta mi asistente a Filtraciones EC para consultar incidentes y filtraciones de datos en Ecuador.
+
+Nombre: filtraciones-ec
+Servidor MCP remoto: ${url}
+Transporte: Streamable HTTP
+Acceso: solo lectura, sin autenticación
+
+Si no puedes configurarlo directamente, guíame paso a paso en esta aplicación. Puedes consultar ${absolute("/conectar")}.
+
+Usa buscar_casos para responder. Distingue los incidentes confirmados de las filtraciones documentadas y enlaza la ficha de cada caso.`;
+const clientes = [
+  [
+    "Claude Code",
+    "Ejecuta este comando en la terminal del proyecto.",
+    `claude mcp add --transport http filtraciones-ec ${url}`,
+  ],
+  [
+    "Codex",
+    "Ejecuta este comando en la terminal y abre una nueva sesión de Codex.",
+    `codex mcp add filtraciones-ec --url ${url}`,
+  ],
+  [
+    "Cursor",
+    "En .cursor/mcp.json, añade la entrada filtraciones-ec dentro de mcpServers. Si el archivo es nuevo, copia el bloque completo.",
+    JSON.stringify({ mcpServers: { "filtraciones-ec": { url } } }, null, 2),
+  ],
+  [
+    "VS Code",
+    "En .vscode/mcp.json, añade la entrada filtraciones-ec dentro de servers. Si el archivo es nuevo, copia el bloque completo.",
+    JSON.stringify(
+      { servers: { "filtraciones-ec": { type: "http", url } } },
+      null,
+      2,
+    ),
+  ],
+  [
+    "Otro asistente",
+    "Busca la opción de añadir un servidor MCP remoto. Elige Streamable HTTP sin autenticación y pega esta dirección.",
+    url,
+  ],
+];
+---
+
+<Layout {metadata}>
+  <article class="wrap conectar">
+    <h1>Consulta el registro desde tu IA</h1>
+    <p>
+      Pregunta a Claude, ChatGPT u otro asistente sobre filtraciones en Ecuador.
+      El acceso al registro es gratuito, de solo lectura y sin cuenta en
+      Filtraciones EC.
+    </p>
+    <section class="inicio">
+      <h2>Copia y pega este prompt</h2>
+      <p>
+        Pégalo en el chat de tu asistente. Si necesita que actives la conexión,
+        te indicará cómo hacerlo. También puedes seguir los pasos de abajo.
+      </p>
+      <Copiar texto={prompt} principal />
+    </section>
+    <section>
+      <h2>En Claude</h2>
+      <ol>
+        <li>
+          <strong>
+            Abre los{" "}
+            <a
+              href="https://claude.ai/customize/connectors"
+              target="_blank"
+              rel="noopener"
+            >
+              conectores de Claude
+            </a>
+            .
+          </strong>{" "}
+          Pulsa «+» y elige «Add custom connector».
+        </li>
+        <li>
+          <strong>Agrega Filtraciones EC.</strong> Pega la dirección del
+          servidor, continúa y selecciona «No sign-in». Confirma con «Add».
+          <Copiar texto={url} />
+        </li>
+        <li>
+          <strong>Activa el conector.</strong> En el chat, pulsa «+», abre
+          «Connectors» y selecciona Filtraciones EC.
+        </li>
+      </ol>
+      <p class="nota">
+        Si tu organización administra los conectores, consulta la{" "}
+        <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">
+          guía de Claude
+        </a>
+        .
+      </p>
+    </section>
+    <section>
+      <h2>En ChatGPT</h2>
+      <ol>
+        <li>
+          <strong>
+            Abre los{" "}
+            <a
+              href="https://chatgpt.com/plugins"
+              target="_blank"
+              rel="noopener"
+            >
+              plugins de ChatGPT
+            </a>
+            .
+          </strong>{" "}
+          En la web, pulsa «+» y elige «Add custom MCP server».
+        </li>
+        <li>
+          <strong>Configura el servidor.</strong> Usa el nombre Filtraciones EC
+          y pega esta dirección en «Server URL».
+          <Copiar texto={url} />
+          Selecciona «No authentication», revisa el aviso y pulsa «Create as a
+          plugin».
+        </li>
+        <li>
+          <strong>Instala el plugin.</strong> Abre un chat nuevo, escribe @ y
+          selecciona Filtraciones EC.
+        </li>
+      </ol>
+      <p class="nota">
+        La disponibilidad depende de tu plan y de los permisos de tu
+        organización. Consulta la{" "}
+        <a href="https://developers.openai.com/plugins/quickstart">
+          guía de OpenAI
+        </a>
+        .
+      </p>
+    </section>
+    <section>
+      <h2>Si programas</h2>
+      {clientes.map(([nombre, pasos, texto]) => (
+        <details>
+          <summary>{nombre}</summary>
+          <p>{pasos}</p>
+          <Copiar texto={texto} />
+        </details>
+      ))}
+    </section>
+    <section>
+      <h2>Prueba con estas preguntas</h2>
+      <ul>
+        <li>
+          ¿Qué incidentes del Registro Civil aparecen en 2026 y qué confirmó la
+          entidad en cada caso?
+        </li>
+        <li>
+          ¿En qué filtraciones documentadas se expusieron números de cédula?
+        </li>
+        <li>
+          ¿Qué casos siguen en investigación y qué fuentes puedo consultar?
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Antes de compartir una respuesta</h2>
+      <p>
+        <strong>Revisa las fuentes.</strong> Abre cada ficha y comprueba{" "}
+        <a href="/metodologia">qué se ha verificado</a>. Un incidente confirmado
+        por una entidad no implica que se haya comprobado una filtración.
+      </p>
+      <p>
+        <strong>Ten en cuenta el límite.</strong>{" "}
+        <a href="/datos">La herramienta buscar_casos</a> devuelve hasta 30
+        fichas por consulta. Acota la búsqueda por entidad o año. El registro es
+        parcial.
+      </p>
+      <p>
+        <strong>Protege tus datos.</strong> Tu proveedor de IA procesa la
+        conversación. Evita incluir tu cédula, correo o contraseñas. Para saber{" "}
+        <a href="/orientacion">si un caso podría afectarte</a>, consulta nuestra
+        guía.
+      </p>
+    </section>
+  </article>
+</Layout>
+<style>
+  .conectar {
+    max-width: 670px;
+    padding-block: clamp(40px, 7.5vw, 96px);
+    font: 400 clamp(18px, 1.6vw, 20px)/1.55 var(--serif);
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    max-width: 17ch;
+    margin-bottom: 24px;
+  }
+  p {
+    color: inherit;
+    line-height: inherit;
+  }
+  section {
+    margin-top: 42px;
+  }
+  .inicio {
+    background: var(--light);
+    padding: clamp(16px, 3vw, 28px);
+    border-radius: 12px;
+    margin-top: 32px;
+  }
+  h2 {
+    margin-bottom: 12px;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover,
+  summary:hover,
+  li::marker {
+    color: var(--red);
+  }
+  ol,
+  ul {
+    padding-left: 1.3em;
+    margin: 16px 0;
+  }
+  li {
+    padding-left: 6px;
+  }
+  li + li,
+  p + p {
+    margin-top: 14px;
+  }
+  .nota {
+    font: 15px/1.6 var(--sans);
+    color: var(--muted);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    font: 550 17px/1.5 var(--sans);
+    padding: 16px 0;
+  }
+  details[open] p {
+    padding: 0;
+    font: 16px/1.6 var(--sans);
+  }
+</style>
