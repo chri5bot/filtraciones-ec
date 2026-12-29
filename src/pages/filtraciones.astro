@@ -11,7 +11,13 @@ const metadata = meta(
   "Busca por entidad o tipo de dato y filtra los casos por año, gravedad y estado de verificación. Consulta las fuentes de cada reporte.",
   "/filtraciones",
 );
-const rows = await casos(true);
+const annual = Astro.url.searchParams.get("anio") === "2026";
+const sector = annual && Astro.url.searchParams.get("sector");
+const rows = (await casos(true)).filter(
+  (c) =>
+    !annual ||
+    (c.fecha.startsWith("2026-") && (!sector || sector === c.sector)),
+);
 const json = schemaGraph([
   {
     "@type": "ItemList",
@@ -30,7 +36,17 @@ const json = schemaGraph([
   <script type="application/ld+json" set:html={json}></script>
   <div class="wrap">
     <Crumbs href="/" section="Inicio" label="Filtraciones" />
-    <h1>Todas las filtraciones y alertas</h1>
+    <h1>
+      {annual
+        ? "Avisos de 2026" + (sector ? " · " + sector : "")
+        : "Todas las filtraciones y alertas"}
+    </h1>
+    {annual && (
+      <p>
+        <a href="/2026#cap-3">Volver al informe</a> ·{" "}
+        <a href="/filtraciones">Ver todo el registro</a>
+      </p>
+    )}
     <Listado rows={rows} />
   </div>
 </Layout>

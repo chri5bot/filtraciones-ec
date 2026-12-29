@@ -1,0 +1,692 @@
+---
+// Adaptado de midudev/brechas.es (MIT, public/brechas-LICENSE.txt)
+import { ArrowRight, ArrowLeft, Download, X } from "lucide-react";
+import Brand from "../components/Brand.astro";
+import Analytics from "../components/Analytics.astro";
+import { casos } from "../../lib/store.mjs";
+import { absolute, fecha, gravedad } from "../../lib/shared.mjs";
+import { anuario } from "../../lib/anuario.mjs";
+import { huellaAnual, tintas } from "../../lib/huella-anual";
+import "../styles/anuario.css";
+const a = anuario(await casos());
+const lista = "/filtraciones?anio=2026";
+const resumen = "/2026/resumen.png";
+const ultimo = a.ultimoAviso;
+const anio = "2026";
+const titulo = "Informe 2026 · Filtraciones en Ecuador";
+const alto = a.niveles.slice(0, 3).reduce((sum, n) => sum + n.cantidad, 0);
+const identificacion = a.categorias.find((c) => c.guia === "cedula").cantidad;
+const capitulos = [
+  "Portada",
+  "Mes a mes",
+  "Sectores",
+  "Gravedad",
+  "Datos personales",
+  "Incidentes confirmados",
+  "Verificación",
+  "Resumen",
+];
+const orbita = a.confirmados.slice(0, 8).map((c, i, grupo) => {
+  const angulo = (i * 2 * Math.PI) / grupo.length;
+  return {
+    ...c,
+    x: 300 + 215 * Math.sin(angulo),
+    y: 286 - 215 * Math.cos(angulo),
+  };
+});
+const { ancho, trazos } = huellaAnual(a.fichas);
+// Un mismo dibujo para las dos huellas. Los surcos se recorren de fuera hacia dentro.
+const grupos = a.niveles.map(({ cantidad }, i) => {
+  const inicio = a.niveles
+    .slice(0, i)
+    .reduce((suma, n) => suma + n.cantidad, 0);
+  return trazos.slice(inicio, inicio + cantidad);
+});
+const mesPico = a.meses.findIndex((mes) => mes.length === a.maximo);
+const mesLargo = new Intl.DateTimeFormat("es-EC", {
+  month: "long",
+  timeZone: "UTC",
+});
+const meses = a.meses.map((casos, i) => {
+  const nombre = mesLargo.format(new Date(Date.UTC(Number(anio), i, 1)));
+  const n = casos.length;
+  const unidad = n === 1 ? "aviso" : "avisos";
+  const texto = unidad + " en " + nombre;
+  return { nombre, casos, etiqueta: n + " " + unidad, texto, n };
+});
+---
+
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} | Filtraciones EC</title>
+    <meta
+      name="description"
+      content="Explora los avisos de 2026 en Ecuador por mes, sector, gravedad y tipo de dato. Consulta las fuentes y las guías para protegerte."
+    />
+    <link rel="canonical" href={absolute("/2026")} />
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:image" content={absolute(resumen)} />
+  </head>
+  <body class="anuario">
+    <a href="#contenido" class="skip">
+      Saltar al contenido
+    </a>
+    <header class="frame cabecera-anual">
+      <Brand />
+      <button
+        class="abrir-compartir"
+        type="button"
+        aria-label="Compartir"
+        data-dialogo="compartir"
+        hidden
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 15V3m-5 5 5-5 5 5M5 12H3.5v7a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7H19" />
+        </svg>
+        <span>Compartir</span>
+      </button>
+      <a class="salir" href={"/"} aria-label="Volver a filtraciones.ec">
+        <X className="ic" size={24} />
+      </a>
+    </header>
+    <main class="frame" id="contenido">
+      <article class="relato" aria-label={titulo}>
+        <h1 class="sr">Informe de brechas de seguridad en Ecuador de 2026</h1>
+        <svg class="sr" aria-hidden="true" width="0" height="0">
+          <defs>
+            {grupos.map((grupo, i) => (
+              <g
+                id={"trazos-" + i}
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width={ancho}
+              >
+                {grupo.map(({ d, color }) => (
+                  <path d={d} color={color} pathLength="1" />
+                ))}
+              </g>
+            ))}
+          </defs>
+        </svg>
+        <div id="escenas">
+          <section id="cap-1" class="escena cubierta" aria-labelledby="tit-1">
+            <div class="texto">
+              <h2 id="tit-1">
+                La huella
+                <br />
+                de 2026
+              </h2>
+              <p class="bajada">
+                {a.total} avisos en Ecuador, {a.entidades} entidades. Cada trazo
+                representa un aviso y su color indica la gravedad potencial.
+              </p>
+              <a class="accion empezar" href="#cap-2">
+                Ver el informe <ArrowRight className="ic" size={20} />
+              </a>
+              <p class="corte">
+                Último aviso del{" "}
+                <time datetime={ultimo}>{fecha(ultimo, true)}</time>
+              </p>
+            </div>
+            <svg class="impresion" viewBox="0 0 600 600" aria-hidden="true">
+              {tintas.map((_, i) => (
+                <use href={"#trazos-" + i} stroke="currentColor" />
+              ))}
+            </svg>
+          </section>
+
+          <section id="cap-2" class="escena meses" aria-labelledby="tit-2">
+            <div class="texto">
+              <h2 id="tit-2">El ritmo del año</h2>
+              <p class="destacado" aria-live="polite" aria-atomic="true">
+                <strong id="mes-total">{a.maximo}</strong>
+                <span id="mes-nombre">{meses[mesPico].texto}</span>
+              </p>
+              <p class="bajada">
+                Contamos los casos por fecha de aviso. La cobertura del registro
+                varía y un pico de avisos no implica más ataques.
+              </p>
+              <button
+                type="button"
+                class="detalle-anual"
+                data-dialogo="avisos-mes"
+                hidden
+              >
+                Ver los avisos del mes <ArrowRight className="ic" />
+              </button>
+            </div>
+            <div class="grafica-meses" role="group" aria-label="Avisos por mes">
+              {meses.map(({ nombre, etiqueta, texto, n }, i) => {
+                const alto = (150 * n) / a.maximo;
+                return (
+                  <button
+                    type="button"
+                    data-mes={i}
+                    data-nombre={nombre}
+                    data-texto={texto}
+                    data-total={n}
+                    aria-label={nombre + ", " + etiqueta}
+                    aria-pressed={i === mesPico}
+                    disabled
+                  >
+                    <span>{n}</span>
+                    <svg
+                      viewBox="0 0 16 150"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        width="16"
+                        height={alto}
+                        y={150 - alto}
+                        rx={Math.min(7, alto / 2)}
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>{nombre[0].toUpperCase()}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section id="cap-3" class="escena sectores" aria-labelledby="tit-3">
+            <div class="texto">
+              <h2 id="tit-3">
+                <strong>{a.entidades}</strong> entidades
+              </h2>
+              <p class="bajada">
+                {"Hay avisos de " +
+                  a.empresas +
+                  " empresas y " +
+                  a.instituciones +
+                  " instituciones. " +
+                  a.reiteradas +
+                  (a.reiteradas === 1
+                    ? " entidad aparece"
+                    : " entidades aparecen") +
+                  " más de una vez en el año."}
+              </p>
+              <p class="matiz">
+                Una entidad puede tener varias fichas. El recuento por sector
+                suma avisos.
+              </p>
+              <button
+                class="detalle-anual"
+                type="button"
+                data-dialogo="todos-sectores"
+                hidden
+              >
+                Explorar los {a.sectores.length} sectores{" "}
+                <ArrowRight className="ic" />
+              </button>
+            </div>
+            <div class="ranking">
+              <h3>Sectores con más avisos</h3>
+              {a.sectores.slice(0, 5).map(({ sector, cantidad }) => (
+                <a href={lista + "&sector=" + encodeURIComponent(sector)}>
+                  <span>{sector}</span>
+                  <b>{cantidad}</b>
+                  <svg width="100%" height="8" aria-hidden="true">
+                    <rect
+                      width="100%"
+                      height="8"
+                      rx="4"
+                      fill="currentColor"
+                      opacity=".14"
+                    />
+                    <rect
+                      width={(100 * cantidad) / a.sectores[0].cantidad + "%"}
+                      height="8"
+                      rx="4"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section id="cap-4" class="escena riesgos" aria-labelledby="tit-4">
+            <div class="texto">
+              <h2 id="tit-4">El color del riesgo</h2>
+              <p class="bajada">
+                En {alto} de los {a.total} avisos, la gravedad potencial es
+                alta, muy alta o crítica.
+              </p>
+              <div
+                class="clave-riesgos"
+                role="group"
+                aria-label="Resaltar un nivel de riesgo"
+              >
+                {a.niveles.map(({ riesgo, cantidad }, i) => (
+                  <button
+                    type="button"
+                    data-nivel={i}
+                    aria-pressed="false"
+                    disabled
+                  >
+                    <svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true">
+                      <circle cx="6.5" cy="6.5" r="6.5" fill={tintas[i]} />
+                    </svg>
+                    {gravedad[riesgo]} <strong>{cantidad}</strong>
+                  </button>
+                ))}
+              </div>
+              <p class="matiz">
+                En {a.pendientes} casos, la filtración sigue por confirmar.
+              </p>
+              <a class="detalle-anual" href={"/criterios#gravedad"}>
+                Cómo se estima la gravedad <ArrowRight className="ic" />
+              </a>
+            </div>
+            <svg class="impresion" viewBox="0 0 600 600" aria-hidden="true">
+              {tintas.map((color, i) => (
+                <use href={"#trazos-" + i} stroke={color} data-riesgo={i} />
+              ))}
+            </svg>
+          </section>
+
+          <section id="cap-5" class="escena personales" aria-labelledby="tit-5">
+            <div class="texto">
+              <h2 id="tit-5">Los datos en juego</h2>
+              <p class="bajada">
+                La cédula u otros datos de identidad aparecen en{" "}
+                {identificacion} avisos. Su mención no implica que se haya
+                confirmado una filtración.
+              </p>
+              <p class="matiz">
+                Una ficha puede mencionar varios tipos de datos.
+                <span class="solo-pantalla">
+                  {" "}
+                  Elige uno para ver qué hacer si te afecta.
+                </span>
+              </p>
+            </div>
+            <div class="fichero">
+              {a.categorias.map(({ dato, guia, cantidad }) => (
+                <a href={"/guias/" + guia}>
+                  <strong>{cantidad}</strong> <span>{dato}</span>{" "}
+                  <ArrowRight className="ic" />
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section id="cap-6" class="escena cadena" aria-labelledby="tit-6">
+            <div class="texto">
+              <h2 id="tit-6">{a.confirmados.length} incidentes confirmados</h2>
+              <p class="bajada">
+                Confirmar un incidente informático no significa que se hayan
+                extraído datos personales. Cada ficha explica qué se pudo
+                verificar.
+              </p>
+              <p class="matiz">Elige una entidad para consultar sus fuentes.</p>
+            </div>
+            <svg
+              class="orbita"
+              viewBox="0 0 600 600"
+              role="group"
+              aria-label="Incidentes confirmados"
+            >
+              <g aria-hidden="true">
+                <circle
+                  cx="300"
+                  cy="286"
+                  r="215"
+                  fill="none"
+                  stroke="currentColor"
+                  opacity=".23"
+                  stroke-dasharray="3 7"
+                  stroke-width="2"
+                />
+                {orbita.map(({ x, y }) => (
+                  <path
+                    d={
+                      "M300 286 Q" +
+                      (150 + x / 2 + (286 - y) / 5) +
+                      " " +
+                      (143 + y / 2 + (x - 300) / 5) +
+                      " " +
+                      x +
+                      " " +
+                      y
+                    }
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  />
+                ))}
+                <circle cx="300" cy="286" r="82" fill="currentColor" />
+                <text x="300" y="298" text-anchor="middle" class="centro">
+                  2026
+                </text>
+              </g>
+              {orbita.map(({ x, y, nombre, id }) => (
+                <g transform={"translate(" + x + " " + y + ")"}>
+                  <a href={"/casos/" + id} aria-label={nombre}>
+                    <circle r="49" fill="#fff" />
+                    <text class="sigla" text-anchor="middle" y="9">
+                      {nombre
+                        .split(" ")
+                        .slice(0, 2)
+                        .map((p) => p[0])
+                        .join("")}
+                    </text>
+                    <text
+                      y="78"
+                      text-anchor="middle"
+                      stroke-width="9"
+                      paint-order="stroke"
+                    >
+                      {nombre.length > 17 ? nombre.slice(0, 15) + "…" : nombre}
+                    </text>
+                  </a>
+                </g>
+              ))}
+            </svg>
+          </section>
+
+          <section
+            id="cap-7"
+            class="escena plazos-anuales"
+            aria-labelledby="tit-7"
+          >
+            <div class="texto">
+              <h2 id="tit-7">¿Se filtraron datos?</h2>
+              <p class="bajada">
+                Clasificamos cada aviso según la evidencia disponible. Los casos
+                por confirmar incluyen los que siguen en investigación.
+              </p>
+              <div
+                class="plazo-selector"
+                role="group"
+                aria-label="Estado de la filtración"
+              >
+                {a.estados.map(({ nombre }, i) => (
+                  <button
+                    type="button"
+                    disabled
+                    data-plazo={i}
+                    aria-pressed={i === 0}
+                  >
+                    {nombre}
+                  </button>
+                ))}
+              </div>
+              <a href={"/criterios"} class="detalle-anual">
+                Cómo verificamos <ArrowRight className="ic" />
+              </a>
+            </div>
+            <div class="reloj" aria-live="polite">
+              <svg viewBox="0 0 500 500" aria-hidden="true">
+                {Array.from({ length: 60 }, (_, i) => (
+                  <path
+                    d={i % 5 === 0 ? "M250 13V50" : "M250 18V32"}
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-width={i % 5 === 0 ? 9 : 4}
+                    transform={"rotate(" + i * 6 + " 250 250)"}
+                  />
+                ))}
+              </svg>
+              {a.estados.map(({ nombre, cantidad }, i) => (
+                <div data-tiempo={i}>
+                  <span>{nombre}</span>
+                  <strong>{cantidad}</strong>
+                  <b>{cantidad === 1 ? "aviso" : "avisos"}</b>
+                  <span>de {a.total} en 2026</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="cap-8" class="escena cierre" aria-labelledby="tit-8">
+            <div class="texto">
+              <h2 id="tit-8">¿Y tus datos?</h2>
+
+              <p class="bajada">
+                Consulta qué avisos podrían afectarte y qué medidas tomar según
+                los datos que compartiste.
+              </p>
+              <div class="salidas">
+                <a class="accion" href={"/orientacion"}>
+                  ¿Podría afectarme? <ArrowRight className="ic" size={20} />
+                </a>
+                <a class="detalle-anual" href={lista}>
+                  Ver los {a.total} avisos <ArrowRight className="ic" />
+                </a>
+              </div>
+            </div>
+            <div class="lamina">
+              <a href={resumen} download={"filtraciones-2026.png"}>
+                <img
+                  src={resumen}
+                  alt="Resumen visual de las brechas de 2026"
+                  width="1080"
+                  height="1920"
+                  loading="lazy"
+                />
+                <span>
+                  Descargar resumen <Download className="ic" />
+                </span>
+              </a>
+            </div>
+            <div class="fuentes-impresas">
+              <h3>Fuentes y método</h3>
+              <p>
+                Registro parcial de filtraciones.ec. Cada ficha corresponde a un
+                aviso. Un incidente puede afectar a varias entidades.
+              </p>
+              <a href={lista}>{"filtraciones.ec" + lista}</a>
+              <a href={"/orientacion"}>{"filtraciones.ec" + "/orientacion"}</a>
+            </div>
+          </section>
+        </div>
+
+        <nav id="mandos" aria-label="Navegación del informe" hidden>
+          <button
+            type="button"
+            class="indice-anual"
+            data-dialogo="indice"
+            hidden
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              {[2, 11].flatMap((x) =>
+                [2, 11].map((y) => (
+                  <rect x={x} y={y} width="6.5" height="6.5" rx="1" />
+                )),
+              )}
+            </svg>
+            <span>Índice y fuentes</span>
+          </button>
+          <div class="progreso">
+            {capitulos.map((nombre, i) => (
+              <a
+                href={"#cap-" + (i + 1)}
+                aria-label={i + 1 + ". " + nombre}
+                title={nombre}
+              >
+                <span></span>
+              </a>
+            ))}
+          </div>
+          <span class="contador" aria-hidden="true">
+            <span id="actual">1</span> / {capitulos.length}
+          </span>
+          <button
+            type="button"
+            class="redondo"
+            id="reproducir"
+            aria-label="Reproducir"
+            aria-pressed="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path d="M7 4 20 12 7 20Z" />
+              <path d="M6 5H10V19H6ZM14 5H18V19H14Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="redondo"
+            id="anterior"
+            aria-label="Anterior"
+            disabled
+          >
+            <ArrowLeft className="ic" size={20} />
+          </button>
+          <button
+            type="button"
+            class="redondo"
+            id="siguiente"
+            aria-label="Siguiente"
+          >
+            <ArrowRight className="ic" size={20} />
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+            </svg>
+          </button>
+        </nav>
+        <p class="sr" id="anuncio" role="status"></p>
+        <noscript>
+          <p>
+            Contamos las fichas del registro fechadas en 2026. La cobertura es
+            parcial.
+            <a href={lista}>Ver las fuentes</a>
+          </p>
+        </noscript>
+      </article>
+
+      <dialog id="indice" aria-labelledby="titulo-indice">
+        <h2 id="titulo-indice">Índice y fuentes</h2>
+        <ol>
+          {capitulos.map((nombre, i) => (
+            <li>
+              <a href={"#cap-" + (i + 1)}>
+                {nombre} <ArrowRight className="ic" />
+              </a>
+            </li>
+          ))}
+        </ol>
+        <h3>Cómo contamos los avisos</h3>
+        <p>
+          El informe reúne las fichas de filtraciones.ec con fecha de aviso o
+          publicación en 2026. Cada ficha enlaza a sus fuentes públicas.
+        </p>
+        <p>
+          El registro es parcial. Un incidente puede generar avisos de varias
+          entidades. Las cifras cuentan fichas, no víctimas. Último aviso del{" "}
+          {fecha(ultimo, true)}.
+        </p>
+        <p>
+          <a href={lista}>Fichas y fuentes de 2026</a> ·{" "}
+          <a href={"/criterios"}>Criterios</a>
+        </p>
+        <p>
+          <button class="detalle-anual" type="button" id="imprimir">
+            Imprimir el informe
+          </button>
+        </p>
+      </dialog>
+      <dialog id="avisos-mes" aria-labelledby="titulo-mes">
+        <h2 id="titulo-mes">Avisos</h2>
+        {meses.map(({ casos }, i) => (
+          <ul data-fichas={i} hidden>
+            {casos.map((b) => (
+              <li>
+                <a href={"/casos/" + b.id}>
+                  <span>{b.nombre}</span>
+                  <time datetime={b.fecha}>{fecha(b.fecha, false)}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </dialog>
+      <dialog id="todos-sectores" aria-labelledby="titulo-sectores">
+        <h2 id="titulo-sectores">Avisos por sector</h2>
+        <ul>
+          {a.sectores.map(({ sector, cantidad }) => (
+            <li>
+              <a href={lista + "&sector=" + encodeURIComponent(sector)}>
+                <span>{sector}</span>
+                <strong>{cantidad}</strong>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </dialog>
+      <dialog id="compartir" aria-labelledby="titulo-compartir">
+        <h2 id="titulo-compartir">Comparte el informe</h2>
+        <p id="enlace-descripcion">Enlace a este capítulo</p>
+        <input
+          type="text"
+          readonly
+          id="url-anual"
+          aria-labelledby="enlace-descripcion"
+        />
+        <div class="salidas">
+          <button class="accion" id="copiar" type="button">
+            Copiar enlace
+          </button>
+          <button class="detalle-anual" id="nativo" type="button" hidden>
+            Compartir
+          </button>
+        </div>
+        <p id="confirmacion" role="status"></p>
+        <a
+          class="detalle-anual"
+          href={resumen}
+          download={"filtraciones-2026.png"}
+        >
+          Descargar resumen en PNG <Download className="ic" />
+        </a>
+      </dialog>
+      <template id="cerrar-anual">
+        <button class="redondo cerrar-anual" type="button" aria-label="Cerrar">
+          <X className="ic" size={21} />
+        </button>
+      </template>
+      <script src="../anuario.ts"></script>
+    </main>
+    <Analytics pagina="/2026" />
+  </body>
+</html>

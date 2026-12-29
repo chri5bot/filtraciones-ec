@@ -9,6 +9,7 @@ async function sitemap() {
       "/",
       "/filtraciones",
       "/estadisticas",
+      "/2026",
       "/empresas",
       "/instituciones",
     ].map((p) => ({
