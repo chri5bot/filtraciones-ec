@@ -39,6 +39,9 @@
   letter-spacing: -0.03em;
   margin: 5px 0;
 }
+.warning p {
+  margin: 8px 0;
+}
 .warning:hover strong,
 .story:hover,
 #novedades a:hover,
@@ -243,7 +246,6 @@
     .panel,
     .tip,
     .verification,
-    .grave,
     .btn,
     .select,
     .search,
@@ -251,7 +253,6 @@
     .help,
     .entity,
     .source,
-    .tira a,
     .letter,
     input,
     select,

@@ -32,3 +32,13 @@ const { featured } = Astro.props;
     </div>
   </section>
 )}
+
+<script>
+  document.querySelectorAll(".tira .grave").forEach((card) => {
+    card.addEventListener("focus", () => {
+      if (card.matches(":focus-visible")) {
+        card.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    });
+  });
+</script>

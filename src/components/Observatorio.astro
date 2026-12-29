@@ -1,10 +1,8 @@
 ---
-import { abierto, fecha, doc } from "../../lib/shared.mjs";
+import { fecha, doc } from "../../lib/shared.mjs";
 import { cambios } from "../../lib/store.mjs";
 import { cambiosTexto, fechaCambio } from "../../lib/observatorio.mjs";
-const { rows } = Astro.props;
-const activos = rows.filter(abierto);
-const alertas = activos.filter((c) => c.riesgo === "critico");
+const { rows, alertas, totalInvestigaciones } = Astro.props;
 const eventos = await cambios();
 const recientes = eventos.filter((h) => rows.some((c) => c.id === h.caso));
 for (const c of rows)
@@ -25,6 +23,7 @@ recientes.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
       <strong>
         {c.nombre} · {c.titulo}
       </strong>
+      <p>{c.cronologia.at(-1)?.hecho ?? c.resumen}</p>
       <span>Filtración en investigación →</span>
     </a>
   ))}
@@ -33,7 +32,7 @@ recientes.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
       [rows.length, "Casos"],
       [rows.filter(doc).length, "Documentadas"],
       [alertas.length, "Críticas activas"],
-      [activos.length, "En investigación"],
+      [totalInvestigaciones, "En investigación"],
     ].map(([n, t]) => (
       <a href="/estadisticas">
         <strong>{n}</strong>
