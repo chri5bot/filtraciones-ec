@@ -1,3 +1,5 @@
+import { fuentes } from "../lib/monitor.mjs";
+import { enLinea, marcarPresencia } from "../lib/vistas.mjs";
 import { PGlite } from "@electric-sql/pglite";
 import { guardar, aportar } from "../lib/store.mjs";
 import { scan } from "../lib/scan.mjs";
@@ -40,6 +42,17 @@ try {
     0,
   );
   process.env.CRON_SECRET = "sample".repeat(6);
+  assert.equal(await enLinea(sql), 0);
+  assert.equal(await marcarPresencia(sql, "a"), 1);
+  assert.equal(await marcarPresencia(sql, "a"), 1);
+  assert.equal(await enLinea(sql), 1);
+  assert.equal(await marcarPresencia(sql, "b"), 2);
+  assert.equal(await enLinea(sql), 2);
+  await sql`update presencia set vence = now() - interval '1 second'`;
+  assert.equal(await marcarPresencia(sql, "b"), 1);
+  assert.equal(await enLinea(sql), 1);
+  assert.equal((await sql`select * from presencia`).length, 1);
+  assert.equal((await sql`select * from vistas_minuto`).length, 0);
   const r = new Request("https://localhost", {
     headers: { "x-forwarded-for": "192.0.2.61" },
   });
@@ -53,7 +66,7 @@ try {
   };
   const news = await scan(sql);
   assert.equal(news.nuevos, 1);
-  assert.equal(news.fuentes.length, 16);
+  assert.equal(news.fuentes.length, fuentes.length);
   assert.ok(news.fuentes.some((x) => x.detectados === null));
   assert.equal(
     (await sql`select resumen from monitor_estado where id=1`)[0].resumen

@@ -57,10 +57,14 @@ const json = schemaGraph([
           Ecuador
         </span>
       </h1>
-      <a href="/estadisticas" class="enlace-anual">
-        <Huella width={22} height={22} />
-        Ver estadísticas <ArrowRight size={16} />
-      </a>
+      <div class="acciones-portada">
+        <a href="/estadisticas" class="enlace-anual">
+          <Huella width={22} height={22} />
+          Ver estadísticas <ArrowRight size={16} />
+        </a>
+        <span id="en-linea" role="status" hidden
+          title="Estimación de navegadores activos en los últimos 90 segundos"></span>
+      </div>
     </section>
     <Observatorio {alertas} />
     <Graves featured={featured} dias={diasDestacados} />

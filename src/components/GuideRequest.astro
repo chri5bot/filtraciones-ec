@@ -33,7 +33,6 @@ Gracias por confirmar la recepción de esta solicitud.`;
   button.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(model.textContent.trim());
-      button.dispatchEvent(new Event("copy-success", { bubbles: true }));
       label.textContent = "Mensaje copiado";
     } catch {
       window.getSelection()?.selectAllChildren(model);

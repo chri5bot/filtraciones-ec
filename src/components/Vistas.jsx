@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 const labels = {
   directo: "Directo o desconocido",
   interno: "Navegación interna",
@@ -31,6 +31,43 @@ function Serie({ titulo, datos, nombres = {} }) {
     </div>
   );
 }
+function Presencia({ action }) {
+  const [total, setTotal] = useState();
+  useEffect(() => {
+    let active = true;
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const result = await action({ accion: "presencia" });
+        if (active) setTotal(result.total);
+      } catch {
+        if (active) setTotal(null);
+      }
+    }
+    refresh();
+    const timer = setInterval(refresh, 30000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [action]);
+  return (
+    <div className="presencia" role="status">
+      <strong>{total?.toLocaleString("es-EC") ?? "—"}</strong>
+      <div>
+        <b>{total === 1 ? "Usuario en línea" : "Usuarios en línea"}</b>
+        <p>
+          {total === null
+            ? "Dato no disponible"
+            : "Estimación de los últimos 90 segundos"}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Vistas({ action, casos }) {
   const [data, set] = useState(null),
     [loading, busy] = useState(false),
@@ -53,6 +90,7 @@ export default function Vistas({ action, casos }) {
   }
   return (
     <section id="vistas">
+      <Presencia action={action} />
       <h2>Páginas vistas</h2>
       <p>
         Cada carga visible cuenta una vez. Las recargas suman otra vista. No

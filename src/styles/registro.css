@@ -309,12 +309,41 @@ body:has(#menu[open]) {
   letter-spacing: -0.024em;
   text-wrap: balance;
 }
+.acciones-portada {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px auto -12px;
+}
+#en-linea:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 17px;
+  font-size: 14px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border-radius: 40px;
+}
+#en-linea::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent);
+}
 .portada .enlace-anual {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 44px;
-  margin: 20px auto -12px;
   padding: 0 16px;
   border: 1px solid #aa9fff75;
   border-radius: 40px;

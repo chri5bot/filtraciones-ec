@@ -391,3 +391,21 @@
     grid-template-columns: 1fr;
   }
 }
+.presencia {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin-block: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--light);
+}
+.presencia strong {
+  font: 500 40px/1 var(--serif);
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.presencia p {
+  font-size: 13px;
+}

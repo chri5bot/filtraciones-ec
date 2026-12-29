@@ -101,9 +101,6 @@
           status.textContent = baja
             ? "Suscripción cancelada."
             : "Notificaciones activadas.";
-          window.dispatchEvent(
-            new Event(baja ? "push-unsubscribed" : "push-subscribed"),
-          );
         } catch {
           if (sub && !baja) {
             await sub.unsubscribe().catch(() => {});

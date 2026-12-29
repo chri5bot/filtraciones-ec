@@ -1,6 +1,6 @@
 import Vistas from "./Vistas";
 import { roles } from "../../lib/observatorio.mjs";
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
 import {
   fecha,
   diasEC,
@@ -42,7 +42,7 @@ export default function Panel() {
     [error, warn] = useState(""),
     [busy, lock] = useState(false),
     [msg, say] = useState("");
-  async function action(body) {
+  const action = useCallback(async (body) => {
     const r = await fetch("/api/editor", {
       method: "POST",
       headers: {
@@ -59,7 +59,7 @@ export default function Panel() {
     const data = await r.json();
     if (!r.ok) throw Error(data.error);
     return data;
-  }
+  }, []);
   async function update(body, message = "") {
     warn("");
     say("");

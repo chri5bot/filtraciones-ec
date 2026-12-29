@@ -10,7 +10,6 @@ const metadata = meta(
   "Cómo verificamos las filtraciones en Ecuador, estimamos su gravedad y tratamos tus búsquedas, avisos y aportes.",
   "/criterios",
 );
-const analytics = Boolean(process.env.GA_MEASUREMENT_ID?.trim());
 const groups = [
   {
     title: "Criterios",
@@ -32,7 +31,6 @@ const groups = [
       ["avisos", "Notificaciones"],
       ["aportes", "Aportes ciudadanos"],
       ["contador", "Contador de páginas"],
-      ...(analytics ? [["analitica", "Google Analytics"]] : []),
       ["datos-tecnicos", "Datos técnicos"],
     ],
   },
@@ -275,38 +273,16 @@ const groups = [
           identificadores personales, enlaces de procedencia completos o
           búsquedas. Los totales se depuran dos veces al día al superar 32 días.
         </p>
+        <p>
+          Para estimar los usuarios en línea, el navegador comparte entre
+          pestañas una clave aleatoria que se renueva tras 90 segundos de
+          inactividad. Mientras el sitio está visible, envía una señal cada
+          30 segundos sin indicar la página. El servidor guarda por separado
+          una versión codificada de la clave y su vencimiento. Solo contamos
+          claves activas y eliminamos las vencidas al consultar el total o
+          durante la limpieza programada.
+        </p>
       </section>
-      {analytics && (
-        <section id="analitica">
-          <h3>Google Analytics y cookies</h3>
-          <p>
-            Antes de elegir o si rechazas, Google Analytics 4 recibe señales sin
-            cookies e información técnica de la conexión para estimar el
-            tráfico. Si aceptas, Google usa cookies para medir sesiones y
-            reconocer visitas recurrentes en este navegador. La publicidad
-            permanece desactivada.
-          </p>
-          <p>
-            Medimos páginas y acciones como filtrar estadísticas, abrir guías,
-            activar alertas o copiar instrucciones. Enviamos la dirección
-            canónica sin parámetros. Excluimos el texto de búsquedas,
-            formularios y copias.
-          </p>
-          <p>
-            Guardamos tu elección en este navegador. Puedes cambiarla aquí en
-            cualquier momento. Al rechazar, eliminamos las cookies de analítica
-            del sitio.
-          </p>
-          <button type="button" id="analytics-settings" hidden>
-            Configurar cookies
-          </button>
-          <p>
-            <a href="https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=es">
-              Cómo funciona el modo de consentimiento de Google
-            </a>
-          </p>
-        </section>
-      )}
       <section id="datos-tecnicos">
         <h3>Datos técnicos</h3>
         <p>
@@ -432,12 +408,3 @@ const groups = [
   markSection();
   document.addEventListener("scroll", markSection, { passive: true });
 </script>
-
-<style>
-  #analytics-settings {
-    min-height: 44px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-weight: 600;
-  }
-</style>

@@ -18,3 +18,9 @@ CREATE TABLE IF NOT EXISTS vistas_minuto (
   vistas bigint NOT NULL DEFAULT 1 CHECK (vistas > 0),
   PRIMARY KEY (minuto, pagina, origen)
 );
+
+CREATE TABLE IF NOT EXISTS presencia (
+  clave text PRIMARY KEY,
+  vence timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS presencia_vence ON presencia (vence);

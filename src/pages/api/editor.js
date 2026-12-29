@@ -1,4 +1,4 @@
-import {resumenVistas} from "../../../lib/vistas.mjs";
+import { enLinea, resumenVistas } from "../../../lib/vistas.mjs";
 import { db, guardar } from "../../../lib/store.mjs";
 import { ficha } from "../../../lib/validate.mjs";
 import { auth, reply, read } from "../../../lib/server.mjs";
@@ -10,6 +10,7 @@ export async function POST({ request: req }) {
   const b = await read(req, 48000);
   try {
     const sql = db();
+    if (b?.accion === "presencia") return reply({ total: await enLinea(sql) });
     if (b?.accion === "vistas") return reply(await resumenVistas(sql));
     if (b?.accion === "monitor") return reply(await scan(sql));
     if (b?.accion === "leer") {

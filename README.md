@@ -131,7 +131,6 @@ Completa `.env.local` y mantén los secretos fuera del repositorio.
 | `EDITOR_KEY` | Primer secreto, para el [editor local](http://localhost:3000/editor) |
 | `CRON_SECRET` | Segundo secreto, para autenticar el proceso programado |
 | `SITE_URL` | `http://localhost:3000` |
-| `GA_MEASUREMENT_ID` | Déjalo vacío para desactivar la medición |
 | `PUSH_KEYS` | Opcional. Añade esta variable con el JSON de `web-push.generateVAPIDKeys()` para habilitar avisos del navegador. Conserva el mismo par entre despliegues. |
 
 Inicializa la base y vuelve a iniciar el servidor.
