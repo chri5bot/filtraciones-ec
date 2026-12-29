@@ -25,7 +25,7 @@ import {
   incidentes,
   filtraciones,
   personas,
-  upper,
+  gravedad,
 } from "../../lib/shared.mjs";
 const logos = {
   "registro-civil": "registro.png",
@@ -137,13 +137,25 @@ export function Summary({ c }) {
           <strong>{personas(c)}</strong>
         </dd>
       </div>
+      {c.motivoGravedad && (
+        <div className="severity">
+          <dt>
+            <a href="/metodologia#gravedad">Gravedad potencial</a>
+          </dt>
+          <dd>
+            <Risk c={c} />
+          </dd>
+          <dd className="reason">{c.motivoGravedad}</dd>
+        </div>
+      )}
     </dl>
   );
 }
 export function Risk({ c }) {
   return c.riesgo ? (
     <span className={"risk " + c.riesgo.replace(" ", "-")}>
-      {upper(c.riesgo)}
+      <span className="risk-label">Gravedad potencial</span>
+      {gravedad[c.riesgo]}
     </span>
   ) : (
     <span className="none">Sin evaluar</span>

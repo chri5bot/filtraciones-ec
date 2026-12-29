@@ -5,7 +5,7 @@
     "sector": "Sector público",
     "fecha": "2026-12-27",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "critico",
     "titulo": "Ciberataque de diciembre y alerta sobre datos biométricos",
     "datos": [
       "Huellas",
@@ -111,7 +111,8 @@
           "https://www.elcomercio.com/actualidad/ecuador/presunta-filtracion-datos-biometricos-registro-civil-ecuador/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si se hubieran extraído huellas y rostros vinculados a la identidad, el daño podría durar toda la vida. Una persona puede cambiar una contraseña, pero difícilmente puede sustituir sus rasgos biométricos. La extracción sigue en investigación."
   },
   {
     "id": "nestle-ecuador-2026",
@@ -187,7 +188,8 @@
           "https://www.nestle.com.ec/es/media/news/incidente-ciberseguridad"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Conocer una postulación o una relación laboral permitiría enviar ofertas de empleo o solicitudes de documentos que parezcan auténticas. La empresa no precisó qué campos se consultaron en Ecuador."
   },
   {
     "id": "registro-civil-guayaquil-2026",
@@ -195,7 +197,7 @@
     "sector": "Gobierno local",
     "fecha": "2026-11-27",
     "estado": "aclaracion",
-    "riesgo": "",
+    "riesgo": "alto",
     "titulo": "Suspensión de servicios y respuesta de la entidad municipal",
     "datos": [
       "Identidad",
@@ -272,7 +274,8 @@
           "https://guayaquil.gob.ec/registro-civil-guayaquil-mesa-tecnica-hoja-ruta-reanudacion-servicios/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "La transferencia indebida de información de identidad podría facilitar la suplantación en trámites. La entidad descartó la exposición y las fuentes describen una disputa sobre los controles de acceso."
   },
   {
     "id": "iess-prestadores-2026",
@@ -347,7 +350,8 @@
           "https://www.primicias.ec/sociedad/iess-clinicas-dialisis-prestadores-externos-pagos-estafas-135352/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Alguien que conoce el estado de un pago podría hacerse pasar por un gestor y exigir dinero a un prestador para liberar fondos. El IESS advirtió sobre estos cobros."
   },
   {
     "id": "ecu-911-octubre-2026",
@@ -355,7 +359,7 @@
     "sector": "Emergencias",
     "fecha": "2026-10-12",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "muy alto",
     "titulo": "Alerta sobre grabaciones de emergencia y videovigilancia",
     "datos": [
       "Audios",
@@ -411,7 +415,8 @@
           "https://www.radiopichincha.com/alerta-por-presunta-filtracion-de-datos-y-acceso-a-camaras-del-ecu-911/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si las grabaciones fueran auténticas, las voces y los detalles de una emergencia podrían identificar a quienes pidieron ayuda y ponerlos en peligro. El supuesto acceso a cámaras sigue sin corroborarse."
   },
   {
     "id": "ciencias-forenses-santa-elena-2026",
@@ -419,7 +424,7 @@
     "sector": "Servicios forenses",
     "fecha": "2026-07-30",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "alto",
     "titulo": "Investigación sobre la presunta entrega de datos de familiares a una funeraria",
     "datos": [
       "Familiares",
@@ -491,7 +496,8 @@
           "https://www.primicias.ec/sucesos/morgue-santa-elena-funerarias-denuncia-cohecho-fiscalia-129213/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Conocer el fallecimiento y el contacto de la familia permitiría presionarla para contratar servicios funerarios en un momento de vulnerabilidad. La entrega de esos datos sigue sin comprobarse."
   },
   {
     "id": "cne-padron-2026",
@@ -499,7 +505,7 @@
     "sector": "Sector público",
     "fecha": "2026-06-06",
     "estado": "aclaracion",
-    "riesgo": "",
+    "riesgo": "medio",
     "titulo": "Respuesta a un reporte sobre el padrón electoral",
     "datos": [
       "Padrón electoral"
@@ -554,7 +560,8 @@
           "https://enfoquec.com/el-cne-descarta-vulneraciones-en-su-plataforma-tras-reporte-preliminar-de-ciberataque/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si se hubieran divulgado registros electorales, podrían usarse para dirigir mensajes falsos a votantes. El CNE descartó la filtración y se desconoce qué campos contendría el material mencionado."
   },
   {
     "id": "cooperativas-2026",
@@ -567,7 +574,7 @@
     "accion": "Ante un supuesto aviso de tu cooperativa, llama al número que figura en su aplicación o en tus documentos.",
     "estado": "sin_confirmar",
     "nombre": "Proveedor de cooperativas",
-    "riesgo": "",
+    "riesgo": "critico",
     "sector": "Sector financiero",
     "titulo": "Alerta sobre un proveedor compartido",
     "alcance": "Las fuentes revisadas no acreditan la extracción ni identifican a clientes afectados. Se conserva una sola alerta sobre el proveedor.",
@@ -637,7 +644,8 @@
           "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "La combinación de cédula, nombre y biometría podría facilitar intentos persistentes de suplantación. Los rasgos físicos son difíciles de sustituir. Las fuentes no acreditan que se hayan extraído estos datos."
   },
   {
     "id": "banco-de-machala-2026",
@@ -645,7 +653,7 @@
     "sector": "Sector financiero",
     "fecha": "2026-05-06",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "medio",
     "titulo": "Solicitud de información de la autoridad de protección de datos",
     "datos": [
       "Datos de usuarios"
@@ -706,7 +714,8 @@
           "https://www.ecuavisa.com/seguridad/crecen-denuncias-filtraciones-datos-entidades-publicas-empresas-privadas-20260506-0055.html"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Valoración provisional. Conocer la relación de una persona con el banco podría hacer más creíble una llamada fraudulenta. No hay constancia de exposición de claves, tarjetas o saldos."
   },
   {
     "id": "cacpe-pastaza-2026",
@@ -714,7 +723,7 @@
     "sector": "Sector financiero",
     "fecha": "2026-05-06",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "medio",
     "titulo": "Revisión de documentos atribuidos a la cooperativa",
     "datos": [
       "Documentos"
@@ -776,7 +785,8 @@
           "https://es.linkedin.com/posts/cacpe-pastaza-cooperativa-de-ahorro-y-cr%C3%A9dito_cacpe-pastaza-ltda-informa-que-tras-las-activity-7457984047261048832-ZpLV"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Valoración provisional. Un documento que identificara a un socio podría servir para simular una comunicación de la cooperativa. Se cuestiona la autenticidad del material y se desconoce su contenido real."
   },
   {
     "id": "mercado-mayorista-ambato-2026",
@@ -784,7 +794,7 @@
     "sector": "Gobierno local",
     "fecha": "2026-05-06",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "bajo",
     "titulo": "Consulta de la SPDP sobre una posible exposición",
     "datos": [
       "Sin especificar"
@@ -846,7 +856,8 @@
           "https://radiocentro.com.ec/superintendencia-de-proteccion-de-datos-seguimiento-vulneracion-de-datos-seis-entidades/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Valoración provisional limitada al aviso público. El anuncio podría usarse como pretexto para enviar avisos falsos a comerciantes. Se desconocen los datos implicados y el daño real podría ser mayor."
   },
   {
     "id": "universidad-agraria-2026",
@@ -854,7 +865,7 @@
     "sector": "Educación",
     "fecha": "2026-05-06",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "bajo",
     "titulo": "Ataque al portal universitario y requerimiento de la SPDP",
     "datos": [
       "Sin especificar"
@@ -921,7 +932,8 @@
           "https://www.expreso.ec/guayaquil/universidad-agraria-ecuador-reporta-ciberataque-afecta-concurso-docente-280421.html"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Valoración provisional basada en la interrupción del portal. El perjuicio conocido se limita al acceso al servicio. Si se acreditara la exposición de expedientes, habría que revisar el nivel."
   },
   {
     "id": "registro-civil-2026",
@@ -934,7 +946,7 @@
     "accion": "Si recibes un mensaje para renovar o validar tu cédula, entra por tu cuenta al canal oficial del Registro Civil.",
     "estado": "sin_confirmar",
     "nombre": "Registro Civil",
-    "riesgo": "",
+    "riesgo": "critico",
     "sector": "Sector público",
     "titulo": "Alerta de mayo sobre imágenes de cédula",
     "alcance": "El 11 de mayo la autoridad explicó que la exposición seguía sin confirmarse. No se estableció una relación con el ciberataque de diciembre, que se documenta por separado.",
@@ -1027,7 +1039,8 @@
           "https://www.primicias.ec/ciencia-tecnologia/filtracion-registro-civil-ecuador-fotos-cedula-datos-biometricos-122005/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si las imágenes de cédulas estuvieran vinculadas a datos biométricos, podrían reutilizarse durante años en intentos de suplantación. Reemplazar el documento no cambia los rasgos físicos. La exposición sigue sin confirmarse."
   },
   {
     "id": "ant-2026",
@@ -1040,7 +1053,7 @@
     "accion": "Si te llega una multa por mensaje, verifica la obligación en el portal oficial de tránsito antes de pagar.",
     "estado": "sin_confirmar",
     "nombre": "Agencia Nacional de Tránsito (ANT)",
-    "riesgo": "",
+    "riesgo": "alto",
     "sector": "Transporte",
     "titulo": "Alerta sobre registros vehiculares",
     "alcance": "La inspección acredita una actuación de control. No se pudo verificar el origen de los datos ni una cifra de personas afectadas.",
@@ -1131,7 +1144,8 @@
           "https://www.primicias.ec/ciencia-tecnologia/precauciones-ant-estafas-mensajes-filtracion-datos-personales-ecuador-121517/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Relacionar una placa con la cédula, el domicilio y el teléfono permitiría localizar al propietario o engañarlo con multas falsas. No se ha verificado el origen de los registros."
   },
   {
     "id": "segura-ep-2026",
@@ -1139,7 +1153,7 @@
     "sector": "Gobierno local",
     "fecha": "2026-02-18",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "alto",
     "titulo": "Investigación sobre el destino de imágenes de videovigilancia en Guayaquil",
     "datos": [
       "Videovigilancia"
@@ -1233,7 +1247,8 @@
           "https://www.eluniverso.com/noticias/politica/fiscalizacion-sobre-vulneraciones-a-los-protocolos-de-seguridad-de-segura-ep-avanza-en-la-asamblea-nota/?outputType=amp"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si terceros recibieran imágenes identificables, podrían reconstruir desplazamientos y rutinas de las personas grabadas. La investigación no acredita esa entrega."
   },
   {
     "id": "lista-colaborativa-2025",
@@ -1309,7 +1324,8 @@
           "https://www.spdp.gob.ec/docs/proteccion-de-datos-personales/denuncias/como-presentar-una-denuncia/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Las acusaciones sobre la vida privada pueden provocar acoso y daños a la reputación de las personas identificadas, incluso cuando lo publicado es falso."
   },
   {
     "id": "whatsapp-2025",
@@ -1393,7 +1409,8 @@
           "https://www.ecuavisa.com/tecnologia/whatsapp-falla-de-seguridad-permite-acceder-a-3-500-millones-de-cuentas-20251119-0030.html"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Vincular una foto con un número activo facilita que alguien se haga pasar por un conocido. El estudio no documentó acceso a conversaciones ni llamadas."
   },
   {
     "id": "hospital-guasmo-sur-2025",
@@ -1401,7 +1418,7 @@
     "sector": "Salud",
     "fecha": "2025-07-16",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "muy alto",
     "titulo": "Denuncia de médicos por la posible divulgación de información laboral",
     "datos": [
       "Salarios",
@@ -1468,7 +1485,8 @@
           "https://www.primicias.ec/seguridad/superintendencia-proteccion-datos-normativa-informacion-salarios-funcionarios-publicos-extorsion-medicos-guasmo-guayaquil-100927/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Conocer el sueldo y la identidad del personal permitiría dirigir amenazas y ajustar las exigencias de dinero a cada víctima. Hay testimonios de extorsión y se desconoce la procedencia de los datos."
   },
   {
     "id": "ecu-911-funerarias-2024",
@@ -1476,7 +1494,7 @@
     "sector": "Emergencias",
     "fecha": "2024-05-17",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "alto",
     "titulo": "Avisos a funerarias después de llamadas de emergencia",
     "datos": [
       "Emergencias",
@@ -1548,7 +1566,8 @@
           "https://www.primicias.ec/noticias/sucesos/ecu911-denuncia-supuesta-filtracion-informacion-funerarias/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Quien recibiera los contactos y detalles de una emergencia podría anticiparse a la familia y presionarla para contratar servicios funerarios. Se desconoce cómo se originaron los avisos."
   },
   {
     "id": "ministerio-salud-2023",
@@ -1556,7 +1575,7 @@
     "sector": "Salud",
     "fecha": "2023-03-06",
     "estado": "aclaracion",
-    "riesgo": "",
+    "riesgo": "muy alto",
     "titulo": "El Ministerio desmintió una nueva alerta sobre su base de datos",
     "datos": [
       "Registros de salud"
@@ -1625,7 +1644,8 @@
           "https://www.eluniverso.com/noticias/politica/el-ministerio-de-salud-denunciara-por-la-publicacion-de-datos-privados-ante-la-fiscalia-nota/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Si los registros permitieran vincular a pacientes con su atención médica, podrían revelar información íntima y dar lugar a discriminación. El Ministerio descartó la exposición denunciada en 2023."
   },
   {
     "id": "ministerio-salud-covid-2021",
@@ -1715,7 +1735,8 @@
           "https://www.eluniverso.com/noticias/politica/el-ministerio-de-salud-denunciara-por-la-publicacion-de-datos-privados-ante-la-fiscalia-nota/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Los resultados de pruebas vinculados a nombres y cédulas revelaban información médica identificable. Una copia podría seguir circulando y afectar la privacidad del paciente aun después de restringir el acceso."
   },
   {
     "id": "cnt-2021",
@@ -1723,7 +1744,7 @@
     "sector": "Telecomunicaciones",
     "fecha": "2021-07-22",
     "estado": "aclaracion",
-    "riesgo": "",
+    "riesgo": "medio",
     "titulo": "Respuesta oficial sobre la información de usuarios después del ataque",
     "datos": [
       "Datos de usuarios"
@@ -1789,7 +1810,8 @@
           "https://www.primicias.ec/noticias/tecnologia/cnt-ataque-informatico-descarta-filtracion-datos/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "La relación de un abonado con el operador podría aprovecharse para simular cobros o visitas técnicas. El Ministerio descartó la exposición de datos de clientes."
   },
   {
     "id": "facebook-2021",
@@ -1865,7 +1887,8 @@
           "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "La asociación de teléfonos con perfiles facilita mensajes fraudulentos personalizados. Los datos descritos no incluían contraseñas ni información financiera."
   },
   {
     "id": "proveedor-pichincha-miles-2021",
@@ -1937,7 +1960,8 @@
           "https://gk.city/2021/02/18/filtracion-datos-banco-pichincha/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "La identidad, el contacto y los dígitos parciales de una tarjeta pueden dar credibilidad a una llamada falsa del banco. Las fuentes no acreditan que se pudieran realizar cargos con esos datos."
   },
   {
     "id": "databook-2019",
@@ -1945,7 +1969,7 @@
     "sector": "Servicios de información",
     "fecha": "2019-09-26",
     "estado": "sin_confirmar",
-    "riesgo": "",
+    "riesgo": "medio",
     "titulo": "Investigación sobre la presunta comercialización de información privada",
     "datos": [
       "Datos personales"
@@ -2010,7 +2034,8 @@
           "https://www.eluniverso.com/noticias/2019/09/27/nota/7537294/allanamiento-databook-empresa-que-se-investiga-presunta-venta-base/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Valoración provisional. Si se podían consultar datos personales por suscripción, terceros podrían utilizarlos para contactar a personas sin su consentimiento. El alcance de los registros sigue sin comprobarse."
   },
   {
     "id": "novaestrat-2019",
@@ -2024,7 +2049,7 @@
     "accion": "Si alguien conoce tu cédula, tu empleo o tus familiares, verifica su identidad por un canal conocido antes de responder.",
     "estado": "documentada",
     "nombre": "Novaestrat",
-    "riesgo": "alto",
+    "riesgo": "muy alto",
     "sector": "Servicios de información",
     "titulo": "Base de datos accesible sin la protección adecuada",
     "alcance": "ESET describió un servidor accesible por una configuración inadecuada. El hallazgo no determina quién consultó o copió la información antes del cierre.",
@@ -2131,6 +2156,7 @@
           "https://www.primicias.ec/ciencia-tecnologia/registro-civil-filtracion-datos-biometricos-personales-cedulas-consejos-ecuador-122079/"
         ]
       }
-    ]
+    ],
+    "motivoGravedad": "Relacionar la cédula con familiares, empleo y finanzas permite elaborar perfiles detallados de hogares enteros. Esa combinación puede facilitar fraudes dirigidos a varias generaciones de una familia."
   }
 ]

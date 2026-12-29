@@ -6,7 +6,7 @@ import { Intro, More, External } from "../components/ui";
 import { meta } from "../../lib/seo.mjs";
 const metadata = meta(
   "Proyecto y metodología",
-  "Cómo verificamos las filtraciones, estimamos el riesgo y revisamos correcciones en el registro ciudadano de Ecuador.",
+  "Cómo verificamos las filtraciones, estimamos la gravedad potencial y revisamos correcciones en el registro ciudadano de Ecuador.",
   "/metodologia",
 );
 ---
@@ -77,9 +77,9 @@ const metadata = meta(
           control sobre la alerta, la mantenemos como pendiente de confirmación.
         </p>
         <p>
-          Solo las exposiciones documentadas reciben un nivel de riesgo. El
-          registro reúne información sobre el incidente y sus fuentes, sin
-          publicar bases de personas afectadas.
+          Valoramos el daño potencial por separado. Una alerta puede tener
+          consecuencias graves si se confirma, incluso cuando la entidad
+          descarta la filtración. El nivel no mide la probabilidad de que haya ocurrido.
         </p>
       </section>
       <section>
@@ -124,19 +124,18 @@ const metadata = meta(
     </div>
     <aside class="aside">
       <div class="panel">
-        <h3>Riesgo para las personas</h3>
+        <h3 id="gravedad">Gravedad potencial</h3>
         <p>
-          Estimación editorial según el daño potencial. No es una calificación
-          oficial.
+          Estimación editorial del daño que podría sufrir una persona. Cada ficha
+          explica qué datos y consecuencias justifican el nivel. Si faltan detalles,
+          la valoración es provisional y puede cambiar con nuevas fuentes.
         </p>
         {[
-          [
-            "Muy alto",
-            "Datos de salud o de pago que permiten realizar cargos.",
-          ],
-          ["Alto", "Cédula, claves, finanzas o información íntima."],
-          ["Medio", "Contacto y perfil que facilitan engaños dirigidos."],
-          ["Bajo", "Un correo aislado sin datos adicionales."],
+          ["Crítica", "Daño persistente difícil de revertir, como la exposición de biometría vinculada a la identidad."],
+          ["Muy alta", "Exposición de información médica, perfiles familiares y financieros detallados o peligro para la seguridad personal."],
+          ["Alta", "Suplantación, acoso, localización de personas o presión económica sobre familias y prestadores."],
+          ["Media", "Datos de contacto o relaciones con entidades que facilitan engaños dirigidos."],
+          ["Baja", "Impacto limitado al servicio o a avisos genéricos según lo que se conoce hasta ahora."],
         ].map(([a, b]) => (
           <p>
             <strong>{a}.</strong> {b}

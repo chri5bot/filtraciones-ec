@@ -23,7 +23,7 @@ test("Fuentes, cronologías y estados de las fichas iniciales", () => {
   assert.equal(items.filter(doc).length, 8);
   assert.equal(items.filter((c) => c.estado === "aclaracion").length, 4);
   assert.equal(items.filter((c) => c.estado === "sin_confirmar").length, 14);
-  assert.equal(ficha.safeParse({ ...items[0], riesgo: "alto" }).success, false);
+  assert.equal(ficha.safeParse({ ...items[0], riesgo: "" }).success, false);
   assert.equal(ficha.safeParse({ ...items[0], fuentes: [] }).success, false);
 });
 test("Búsqueda sin tildes y filtros compuestos", () => {
@@ -36,7 +36,7 @@ test("Búsqueda sin tildes y filtros compuestos", () => {
     filtrar(items, { anio: "2026", estado: "sin_confirmar" }).length,
     11,
   );
-  assert.equal(filtrar(items, { q: "placas", riesgo: "alto" }).length, 0);
+  assert.equal(filtrar(items, { q: "placas", riesgo: "alto" }).length, 1);
   assert.equal(filtrar(items, { orden: "anterior" })[0].nombre, "Novaestrat");
   assert.equal(filtrar(items, { q: "NESTLE" })[0].nombre, "Nestlé Ecuador");
   assert.equal(
@@ -161,6 +161,14 @@ test("El monitor identifica avisos institucionales, excluye trámites y enlaces 
 test("Incidentes, filtraciones y población tienen estados independientes", () => {
   const dec = items.find((c) => c.id === "registro-civil-diciembre-2026");
   const cnt = items.find((c) => c.id === "cnt-2021");
+  assert.equal(dec.riesgo, "critico");
+  assert.deepEqual(
+    filtrar(items, { riesgo: "critico", filtracion: "en_investigacion" }),
+    [dec],
+  );
+  assert.match(csv([dec]), /Crítica/);
+  assert.equal(ficha.safeParse({ ...dec, motivoGravedad: "" }).success, false);
+  assert.equal(ficha.safeParse({ ...dec, riesgo: "inventado" }).success, false);
   assert.equal(dec.incidente.estado, "confirmado");
   assert.equal(dec.filtracion, "en_investigacion");
   assert.equal(dec.personasAfectadas.total, null);

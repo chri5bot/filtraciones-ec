@@ -14,7 +14,6 @@ import {
 } from "../../../lib/shared.mjs";
 import {
   Summary,
-  Risk,
   Crumbs,
   Entity,
   More,
@@ -191,10 +190,6 @@ const json = schemaGraph([
           <div class="kv">
             <span>Fecha de referencia</span>
             <b>{fecha(c.fecha)}</b>
-          </div>
-          <div class="kv">
-            <span>Riesgo estimado</span>
-            <Risk c={c} />
           </div>
           <div class="kv">
             <span>Última revisión</span>

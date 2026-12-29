@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { filtrar, fecha, csv } from "../../lib/shared.mjs";
+import { filtrar, fecha, csv, gravedad } from "../../lib/shared.mjs";
 import {
   Search,
   ArrowUpDown,
@@ -177,12 +177,10 @@ export default function Registro({ rows, entities, guides }) {
             ]}
           />
           <Select
-            label="Nivel de riesgo"
+            label="Gravedad potencial"
             value={riesgo}
             set={setR}
-            options={["Muy alto", "Alto", "Medio", "Bajo", "Sin evaluar"].map(
-              (v) => [v === "Sin evaluar" ? "pendiente" : v.toLowerCase(), v],
-            )}
+            options={Object.entries(gravedad)}
             icon={SlidersHorizontal}
           />
         </div>
@@ -258,7 +256,7 @@ export default function Registro({ rows, entities, guides }) {
               )}
             </button>
             <span>Datos mencionados</span>
-            <span>Riesgo</span>
+            <span>Gravedad potencial</span>
           </div>
           {list.map((c) => (
             <a href={"/casos/" + c.id} className="grid item" key={c.id}>

@@ -37,7 +37,7 @@ export async function POST({ request: req }) {
         return reply(
           {
             error:
-              "Revisa los campos, fechas, nivel de riesgo y enlaces de las fuentes. " +
+              "Revisa los campos, fechas, gravedad potencial y enlaces de las fuentes. " +
               r.error.issues[0].path.join(" / "),
           },
           400,

@@ -2,7 +2,7 @@
 
 Registro ciudadano de exposiciones de datos vinculadas con Ecuador. [Visitar el sitio](https://filtraciones-ec.vercel.app/) · [Panel de edición](https://filtraciones-ec.vercel.app/editor) · [API y formatos](https://filtraciones-ec.vercel.app/datos).
 
-Esta versión incluye 26 fichas con 58 enlaces de referencia diferentes y cinco guías. Hay 8 exposiciones documentadas, una filtración en investigación, 13 alertas sin confirmar y 4 respuestas que descartan la exposición. Solo se asigna riesgo a las exposiciones documentadas. Metodología explica otros siete avisos excluidos del conteo. Los recuentos reflejan la revisión del 28 de diciembre de 2026. Este registro reúne información pública sobre incidentes. Evita introducir identificadores personales en las consultas y los textos.
+Esta versión incluye 26 fichas con 58 enlaces de referencia diferentes y cinco guías. Hay 8 exposiciones documentadas, una filtración en investigación, 13 alertas sin confirmar y 4 respuestas que descartan la exposición. Cada ficha incluye una valoración de gravedad potencial independiente de la verificación de la filtración. Metodología explica otros siete avisos excluidos del conteo. Los recuentos reflejan la revisión del 28 de diciembre de 2026. Este registro reúne información pública sobre incidentes. Evita introducir identificadores personales en las consultas y los textos.
 
 ## Abrir en T3 Code
 

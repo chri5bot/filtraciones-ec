@@ -119,10 +119,10 @@ const { chromium } = require("playwright"),
       .getByLabel("Todos los años", { exact: true })
       .selectOption("2026");
     await page
-      .getByLabel("Nivel de riesgo", { exact: true })
-      .selectOption("pendiente");
+      .getByLabel("Gravedad potencial", { exact: true })
+      .selectOption("critico");
     await search.fill("registro civil");
-    assert.equal(await cases.count(), 3);
+    assert.equal(await cases.count(), 2);
     await search.fill("registro civil imágenes cédula mayo");
     assert.equal(await cases.count(), 1);
     let [d] = await Promise.all([
@@ -138,6 +138,7 @@ const { chromium } = require("playwright"),
     );
     await cases.first().click();
     await page.waitForURL("**/casos/registro-civil-2026");
+    assert.equal(await page.locator(".severity .risk").innerText(), "Crítica");
     await page.locator('a[href^="/reportar?caso"]').click();
     await page.waitForURL("**/reportar?caso=*");
     await page.waitForFunction(

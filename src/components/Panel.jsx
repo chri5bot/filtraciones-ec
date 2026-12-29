@@ -5,6 +5,7 @@ import {
   incidentes,
   filtraciones,
   grupo,
+  gravedad,
 } from "../../lib/shared.mjs";
 import { External } from "./ui";
 const source = { medio: "", titulo: "", url: "" };
@@ -22,6 +23,7 @@ const template = () => ({
     filtracion: "sin_confirmar",
     personasAfectadas: { total: null, nota: "" },
     riesgo: "",
+    motivoGravedad: "",
     datos: [],
     detalle: "",
     resumen: "",
@@ -379,7 +381,6 @@ export default function Panel() {
             patch({
               filtracion: e.target.value,
               estado: grupo(e.target.value),
-              riesgo: "",
               personasAfectadas: { ...personas, total: null },
             })
           }
@@ -427,21 +428,30 @@ export default function Panel() {
           }
         />
       </label>
-      {c.estado === "documentada" && (
-        <label>
-          Riesgo
-          <select
-            required
-            value={c.riesgo}
-            onChange={(e) => patch({ riesgo: e.target.value })}
-          >
-            <option value="">Selecciona el nivel</option>
-            {["bajo", "medio", "alto", "muy alto"].map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-        </label>
-      )}
+      <label>
+        Gravedad potencial
+        <select
+          required
+          value={c.riesgo}
+          onChange={(e) => patch({ riesgo: e.target.value })}
+        >
+          <option value="">Selecciona el nivel</option>
+          {Object.entries(gravedad).map(([k, t]) => (
+            <option key={k} value={k}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Motivo de la gravedad potencial
+        <textarea
+          required
+          maxLength={600}
+          value={c.motivoGravedad ?? ""}
+          onChange={(e) => patch({ motivoGravedad: e.target.value })}
+        />
+      </label>
       <label>
         Tipos de datos separados por comas
         <input
