@@ -88,7 +88,7 @@ export default function Form({ rows }) {
       <button className="btn primary" disabled={busy}>
         {busy ? "Enviando…" : "Enviar a revisión"} <ArrowRight size={17} />
       </button>
-      <a href="/privacidad" className="more">
+      <a href="/criterios#privacidad" className="more">
         Cómo tratamos tus datos
       </a>
     </form>

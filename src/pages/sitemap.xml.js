@@ -16,7 +16,7 @@ async function sitemap() {
       lastModified: ultima(data),
     })),
     ...[
-      "/metodologia",
+      "/criterios",
       "/derechos",
       "/orientacion",
       ...new Set(data.filter((c) => c.sector !== "Comunidad").map(historial)),
@@ -24,7 +24,6 @@ async function sitemap() {
       "/conectar",
       "/datos",
       "/reportar",
-      "/privacidad",
       ...guides.map((g) => "/guias/" + g.id),
     ].map((p) => ({ url: absolute(p) })),
     ...data.map((c) => ({

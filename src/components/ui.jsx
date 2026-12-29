@@ -144,7 +144,7 @@ export function Summary({ c }) {
       {c.motivoGravedad && (
         <div className="severity">
           <dt>
-            <a href="/metodologia#gravedad">Gravedad potencial</a>
+            <a href="/criterios#gravedad">Gravedad potencial</a>
           </dt>
           <dd>
             <Risk c={c} />

@@ -42,12 +42,11 @@ const { chromium } = require("playwright"),
       "/instituciones",
       "/estadisticas",
       "/guias",
-      "/metodologia",
+      "/criterios",
       "/reportar",
       "/editor",
       "/conectar",
       "/datos",
-      "/privacidad",
       "/derechos",
       "/orientacion",
       "/instituciones/registro-civil",
@@ -227,6 +226,13 @@ const { chromium } = require("playwright"),
       await get(url);
     const sitemap = await (await get("/sitemap.xml")).text();
     assert.ok(sitemap.includes("/filtraciones</loc>"));
+    assert.ok(sitemap.includes("/criterios</loc>"));
+    for (const oldPath of ["/metodologia", "/privacidad"]) {
+      assert.ok(!sitemap.includes(oldPath + "</loc>"));
+      const response = await ctx.request.get(oldPath, { maxRedirects: 0 });
+      assert.equal(response.status(), 308);
+      assert.equal(new URL(response.headers().location, page.url()).pathname, "/criterios");
+    }
     assert.equal(all.length, 26);
     for (const c of all) {
       const path = "/casos/" + c.id;

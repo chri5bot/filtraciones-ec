@@ -311,7 +311,7 @@ export default function Registro({ rows, counts, preview }) {
           Un incidente confirmado puede afectar un servicio sin exponer datos.
           Abre la ficha para ver el alcance y las fuentes. La fecha corresponde
           al aviso o la publicación citada.{" "}
-          <a href="/metodologia">Ver criterios</a>
+          <a href="/criterios">Ver criterios</a>
         </span>
       </div>
     </section>

@@ -39,7 +39,7 @@ const { chromium } = require("playwright"),
     assert.equal(tags, 1);
     assert.equal(hits.length, 1);
     assert.equal(hits[0].origen, "x");
-    assert.equal(hits[0].pagina, "/privacidad");
+    assert.equal(hits[0].pagina, "/criterios");
     assert.deepEqual((await layer())[0].slice(0, 2), ["consent", "default"]);
     assert.equal((await layer())[0][2].analytics_storage, "denied");
     assert.ok(!JSON.stringify([hits, await layer()]).includes("private"));
