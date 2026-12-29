@@ -43,18 +43,32 @@ const { chromium } = require("playwright"),
     assert.deepEqual((await layer())[0].slice(0, 2), ["consent", "default"]);
     assert.equal((await layer())[0][2].analytics_storage, "denied");
     assert.ok(!JSON.stringify([hits, await layer()]).includes("private"));
-    await p.locator("[data-allow=no]").click();
-    await p.reload();
-    assert.equal((await layer())[0][2].analytics_storage, "denied");
-    await p.locator("#analytics-settings").click();
-    await p.locator("[data-allow=si]").click();
-    assert.equal((await layer()).at(-1)[2].analytics_storage, "granted");
-    await p.reload();
-    assert.equal((await layer())[0][2].analytics_storage, "granted");
-    await p.locator("#analytics-settings").click();
-    await p.locator("[data-allow=no]").click();
-    assert.equal((await layer()).at(-1)[2].analytics_storage, "denied");
-    assert.equal((await layer()).filter((a) => a[0] === "config").length, 1);
+    assert.equal(
+      await p
+        .locator("#analytics-choice,#analytics-settings,[data-allow]")
+        .count(),
+      0,
+    );
+    for (const choice of ["si", "no"]) {
+      await p.evaluate((choice) => {
+        localStorage.setItem("analitica-v1", choice);
+        document.cookie = "_ga=legacy; Path=/";
+        document.cookie =
+          "_ga_TEST123456=legacy; Path=/; Domain=" + location.hostname;
+      }, choice);
+      assert.equal((await p.context().cookies()).length, 2);
+      await p.reload();
+      await p.waitForLoadState("networkidle");
+      const events = await layer();
+      assert.equal(events[0][2].analytics_storage, "denied");
+      assert.equal(events.filter((a) => a[0] === "consent").length, 1);
+      assert.equal(events.filter((a) => a[0] === "config").length, 1);
+      assert.equal(
+        await p.evaluate(() => localStorage.getItem("analitica-v1")),
+        null,
+      );
+      assert.equal((await p.context().cookies()).length, 0);
+    }
     await p.goto("/editor");
     assert.equal(tags, 3);
     assert.equal(hits.length, 3);
