@@ -274,7 +274,6 @@
     .lateral nav a:hover,
     .lateral nav a[aria-current],
     .item:hover,
-    .filterButton,
     .tabs button,
     .citations a,
     kbd,
@@ -284,6 +283,10 @@
   background: var(--light);
   color: var(--ink);
   border-color: var(--line);
+}
+[data-theme="oscuro"] .toolbar .tools .search,
+[data-theme="oscuro"] .toolbar .tools .search input {
+  background: transparent;
 }
 [data-theme="oscuro"]
   :is(
