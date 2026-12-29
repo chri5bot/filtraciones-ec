@@ -3,7 +3,7 @@ import "../styles/style.css";
 import "../styles/registro.css";
 import "../styles/observatorio.css";
 import Header from "./Header.astro";
-import Brand from "./Brand.astro";
+import Footer from "./Footer.astro";
 import { marca, descripcion, absolute } from "../../lib/shared.mjs";
 const { metadata } = Astro.props;
 const title = metadata.title + " | " + marca;
@@ -43,7 +43,7 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
     <meta property="og:image:alt" content={metadata.title} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body id="inicio">
     <a href="#principal" class="skip">
       Saltar al contenido
     </a>
@@ -51,30 +51,6 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
     <main id="principal">
       <slot />
     </main>
-    <footer>
-      <div class="wrap">
-        <div class="foot">
-          <div>
-            <Brand />
-            <p>Registro ciudadano independiente de Ecuador.</p>
-          </div>
-          <nav aria-label="Pie de página">
-            <a href="/metodologia">Metodología</a>
-            <a href="/privacidad">Privacidad</a>
-            <a href="/datos">API y datos</a>
-            <a href="/feed.xml">RSS</a>
-            <a href="/reportar">Aportar una fuente</a>
-          </nav>
-        </div>
-        <div class="credits">
-          Diseño y código adaptados de
-          <a href="https://brechas.es/">brechas.es</a> de midudev (
-          <a href="/brechas-LICENSE.txt">licencia MIT</a>). También nos
-          inspiramos en
-          <a href="https://brechasmexico.com/">Brechas México</a>. Somos un
-          proyecto ciudadano independiente.
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </body>
 </html>

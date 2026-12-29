@@ -66,7 +66,6 @@ p {
 }
 p a,
 .under a,
-.credits a,
 .out,
 .more,
 .crumbs a {
@@ -74,7 +73,6 @@ p a,
 }
 p a:hover,
 .under a:hover,
-.credits a:hover,
 .out:hover,
 .more:hover,
 .crumbs a:hover {
@@ -146,8 +144,6 @@ main {
 .under,
 .help,
 .help > div,
-.foot,
-.foot nav,
 .crumbs,
 .out,
 .more,
@@ -156,7 +152,6 @@ main {
   align-items: center;
 }
 .row,
-.foot,
 .help {
   justify-content: space-between;
 }
@@ -470,25 +465,6 @@ footer {
   font-size: 13px;
   color: var(--muted);
 }
-.foot {
-  padding: 37px 0;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.foot nav {
-  gap: 22px;
-  flex-wrap: wrap;
-  font-weight: 520;
-}
-.foot nav a:hover {
-  color: var(--blue);
-}
-.credits {
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  padding: 21px 0 29px;
-}
-
 @media (max-width: 1080px) {
   .wrap {
     width: 92%;
@@ -579,12 +555,6 @@ footer {
   }
   .export {
     font-size: 12px;
-  }
-  .foot {
-    padding-block: 26px;
-  }
-  .foot nav {
-    gap: 14px 20px;
   }
   footer {
     margin-top: 38px;
@@ -1132,7 +1102,6 @@ a.code:hover {
 }
 
 .under a,
-.credits a,
 p a {
   text-decoration: underline;
   text-underline-offset: 3px;

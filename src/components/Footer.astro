@@ -1,0 +1,187 @@
+---
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import Brand from "./Brand.astro";
+
+const sections = [
+  {
+    title: "Explora",
+    links: [
+      ["Registro de casos", "/#registro"],
+      ["Entidades", "/instituciones"],
+      ["Cronología", "/cronologia"],
+      ["Estadísticas", "/estadisticas"],
+    ],
+  },
+  {
+    title: "Protégete",
+    links: [
+      ["¿Podría afectarme?", "/orientacion"],
+      ["Guías de protección", "/guias"],
+      ["Tus derechos", "/derechos"],
+      ["Recibir alertas", "/#avisos"],
+    ],
+  },
+  {
+    title: "Proyecto",
+    links: [
+      ["Metodología", "/metodologia"],
+      ["API y datos", "/datos"],
+      ["Canal RSS", "/feed.xml"],
+      ["Privacidad", "/privacidad"],
+    ],
+  },
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="directory">
+      <div class="identity">
+        <Brand />
+        <p>
+          Registro ciudadano independiente de incidentes y filtraciones de datos
+          en Ecuador.
+        </p>
+        <a class="contribute" href="/reportar">
+          Aportar una fuente <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <nav aria-label="Pie de página">
+        {sections.map(({ title, links }) => (
+          <div>
+            <h2>{title}</h2>
+            <ul>
+              {links.map(([label, href]) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="colophon">
+      <div>
+        Diseño y código adaptados de{" "}
+        <a href="https://brechas.es/">brechas.es</a>
+        de midudev (<a href="/brechas-LICENSE.txt">licencia MIT</a>). Inspirado
+        también en <a href="https://brechasmexico.com/">Brechas México</a>.
+      </div>
+      <a class="top" href="#inicio">
+        Volver arriba <ArrowUp size={15} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .directory,
+  nav {
+    display: grid;
+    gap: clamp(20px, 3vw, 52px);
+  }
+  .directory {
+    grid-template-columns: minmax(230px, 1fr) 2fr;
+    padding: 46px 0 36px;
+  }
+  .identity p {
+    max-width: 30ch;
+    margin: 14px 0 10px;
+    text-wrap: pretty;
+  }
+  .contribute,
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    min-height: 40px;
+  }
+  .contribute {
+    color: var(--red);
+  }
+  nav {
+    grid-template-columns: 1fr 1.2fr 1fr;
+  }
+  h2 {
+    font: 600 14px/32px var(--sans);
+    letter-spacing: -0.01em;
+  }
+  ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    color: var(--muted);
+  }
+  .colophon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 15px 0 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .colophon div a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .top {
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  a:hover {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 850px) {
+    .directory {
+      grid-template-columns: 1fr;
+      padding: 30px 0 22px;
+    }
+    .identity p {
+      max-width: 49ch;
+      margin: 10px 0 4px;
+    }
+    li a {
+      min-height: 40px;
+    }
+  }
+  @media (max-width: 560px) {
+    nav {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px 12px;
+    }
+    nav > div:last-child {
+      grid-column: 1/-1;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    nav > div:last-child ul {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      column-gap: 12px;
+    }
+    ul {
+      margin-top: 3px;
+    }
+    .colophon {
+      flex-direction: column;
+      align-items: start;
+      gap: 8px;
+    }
+  }
+</style>

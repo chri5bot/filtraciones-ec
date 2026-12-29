@@ -683,8 +683,6 @@ footer {
 .kicker,
 .help h2,
 .help p,
-.foot nav a,
-.credits,
 .btn:not(.primary) {
   color: var(--ink);
 }
