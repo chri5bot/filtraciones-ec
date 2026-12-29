@@ -25,7 +25,7 @@ const entities = new Set(
     .map((c) => c.nombre.toLowerCase()),
 );
 const data = rows.map(
-  ({ cronologia, alcance, accion, fuentes, revision, ...c }) => c,
+  ({ analisis, cronologia, alcance, accion, fuentes, revision, ...c }) => c,
 );
 import Huella from "../components/Huella.astro";
 import Graves from "../components/Graves.astro";

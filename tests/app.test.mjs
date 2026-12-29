@@ -211,3 +211,28 @@ test("Incidentes, filtraciones y población tienen estados independientes", () =
   );
   assert.match(file, /Descartada por la entidad/);
 });
+test("Cada análisis cita fuentes de su ficha y conserva referencias válidas", () => {
+  for (const c of items) {
+    assert.ok(c.analisis.length >= 3, c.id);
+    const parsed = ficha.parse(c);
+    assert.deepEqual(parsed.analisis, c.analisis);
+    assert.equal(
+      new Set(c.analisis.map((a) => a.titulo)).size,
+      c.analisis.length,
+    );
+    assert.ok(Buffer.byteLength(JSON.stringify(c)) < 47000);
+  }
+  for (const referencias of [
+    [],
+    ["https://example.com/ausente"],
+    Array(2).fill(items[0].fuentes[0].url),
+  ]) {
+    assert.equal(
+      ficha.safeParse({
+        ...items[0],
+        analisis: [{ ...items[0].analisis[0], referencias }],
+      }).success,
+      false,
+    );
+  }
+});

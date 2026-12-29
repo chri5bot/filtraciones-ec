@@ -30,6 +30,9 @@ import {
 const rows = await casos();
 const c = rows.find((x) => x.id === Astro.params.id);
 if (!c) return Astro.rewrite("/404");
+const fuentes = new Map(
+  c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
+);
 const summary =
   resumenEstados(c) +
   ". Personas afectadas · " +
@@ -98,6 +101,14 @@ const json = schemaGraph([
       <Share client:load />
     </div>
     <Summary c={c} />
+    {c.analisis?.length > 0 && (
+      <nav class="caseNav" aria-label="Contenido de la ficha">
+        <a href="#analisis">Análisis</a>
+        <a href="#acciones">Qué hacer</a>
+        {c.cronologia.length > 0 && <a href="#cronologia">Cronología</a>}
+        <a href="#fuentes">Fuentes ({c.fuentes.length})</a>
+      </nav>
+    )}
     <div class="split">
       <div class="article">
         <section>
@@ -119,17 +130,38 @@ const json = schemaGraph([
             {c.detalle}
             {/[.!?]$/.test(c.detalle) ? "" : "."}
           </p>
-          {!doc(c) && (
-            <div class="notice">
-              {aclaracion(c)
-                ? "Esta ficha recoge una respuesta institucional. Queda fuera del recuento de exposiciones documentadas."
-                : c.filtracion === "en_investigacion"
-                  ? "Se investiga si hubo una filtración. El incidente confirmado no prueba que se hayan extraído datos."
-                  : "No hay evidencia suficiente para dar por confirmada la filtración de estos datos."}
-            </div>
-          )}
         </section>
-        <section class="tip">
+        {c.analisis?.length > 0 && (
+          <div id="analisis">
+            {c.analisis.map((b) => (
+              <section class="evidence">
+                <h2>{b.titulo}</h2>
+                <p>{b.texto}</p>
+                <div class="citations">
+                  {b.referencias.map((url) => {
+                    const f = fuentes.get(url);
+                    return (
+                      f && (
+                        <a
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={f.titulo}
+                          aria-label={`Fuente ${f.numero}, ${f.medio}. ${f.titulo}`}
+                        >
+                          <span>{f.numero}</span>
+                          {f.medio}
+                          <ArrowUpRight size={14} />
+                        </a>
+                      )
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+        <section class="tip" id="acciones">
           <h2>
             <ShieldCheck /> ¿Qué puedes hacer?
           </h2>
@@ -138,13 +170,15 @@ const json = schemaGraph([
         </section>
         {c.cronologia.length > 0 && (
           <section>
-            <h2>Cronología</h2>
+            <h2 id="cronologia">Cronología</h2>
             <ol class="timeline">
               {c.cronologia.map((h, i) => (
                 <li>
                   <time datetime={h.fecha}>{fecha(h.fecha, true)}</time>
                   <p>{h.hecho}</p>
-                  <External href={h.url}>Consultar fuente</External>
+                  <External href={h.url}>
+                    {fuentes.get(h.url)?.medio ?? "Consultar fuente"}
+                  </External>
                 </li>
               ))}
             </ol>
@@ -169,7 +203,7 @@ const json = schemaGraph([
           <More href="/metodologia">Criterios de verificación</More>
         </div>
         <div class="panel">
-          <h3>Fuentes y referencias</h3>
+          <h3 id="fuentes">Fuentes y referencias</h3>
           {c.fuentes.map((f, i) => (
             <a
               class="source"
@@ -178,7 +212,7 @@ const json = schemaGraph([
               rel="noopener noreferrer"
             >
               <b>
-                {f.medio} <ArrowUpRight size={15} />
+                {i + 1}. {f.medio} <ArrowUpRight size={15} />
               </b>
               <span>{f.titulo}</span>
             </a>

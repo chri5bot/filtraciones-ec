@@ -806,3 +806,74 @@ footer {
 .article code {
   overflow-wrap: anywhere;
 }
+.caseNav,
+.citations,
+.citations a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.caseNav {
+  gap: 12px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+}
+.caseNav a:hover,
+.citations a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#analisis,
+#acciones,
+#cronologia,
+#fuentes {
+  scroll-margin-top: 24px;
+}
+.evidence {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.evidence + .evidence {
+  margin-top: 26px;
+}
+.evidence h2 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+.citations {
+  gap: 9px 18px;
+  margin-top: 13px;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 550;
+}
+.citations a {
+  gap: 5px;
+}
+.citations span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  background: #f6f3ef;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.referenceOptions {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.form .referenceOptions label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+}
+.form .referenceOptions input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

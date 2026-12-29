@@ -87,10 +87,23 @@ export default function Panel() {
   const c = edit?.ficha;
   const incidente = c?.incidente ?? { tipo: "", estado: "sin_confirmar" };
   const personas = c?.personasAfectadas ?? { total: null, nota: "" };
+  const analisis = c?.analisis ?? [];
   function patch(p) {
     open({ ...edit, ficha: { ...c, ...p } });
   }
   function item(k, i, p) {
+    if (k === "fuentes" && "url" in p && c.fuentes[i].url) {
+      const replace = (url) => (url === c.fuentes[i].url ? p.url : url);
+      patch({
+        fuentes: c.fuentes.map((v, j) => (i === j ? { ...v, ...p } : v)),
+        analisis: analisis.map((b) => ({
+          ...b,
+          referencias: b.referencias.map(replace),
+        })),
+        cronologia: c.cronologia.map((h) => ({ ...h, url: replace(h.url) })),
+      });
+      return;
+    }
     patch({ [k]: c[k].map((v, j) => (j === i ? { ...v, ...p } : v)) });
   }
   if (!state)
@@ -475,7 +488,13 @@ export default function Panel() {
             <button
               type="button"
               onClick={() =>
-                patch({ fuentes: c.fuentes.filter((_, j) => i !== j) })
+                patch({
+                  fuentes: c.fuentes.filter((_, j) => i !== j),
+                  analisis: analisis.map((b) => ({
+                    ...b,
+                    referencias: b.referencias.filter((url) => url !== f.url),
+                  })),
+                })
               }
             >
               Quitar fuente
@@ -489,6 +508,70 @@ export default function Panel() {
         onClick={() => patch({ fuentes: [...c.fuentes, source] })}
       >
         Agregar fuente
+      </button>
+      <h3>Análisis y referencias</h3>
+      {analisis.map((b, i) => (
+        <div key={i} className="panel form">
+          <label>
+            Título del apartado
+            <input
+              required
+              maxLength={130}
+              value={b.titulo}
+              onChange={(e) => item("analisis", i, { titulo: e.target.value })}
+            />
+          </label>
+          <label>
+            Texto
+            <textarea
+              required
+              maxLength={1200}
+              rows={5}
+              value={b.texto}
+              onChange={(e) => item("analisis", i, { texto: e.target.value })}
+            />
+          </label>
+          <fieldset className="referenceOptions">
+            <legend>Elige al menos una fuente</legend>
+            {c.fuentes.map((f, j) => (
+              <label key={j}>
+                <input
+                  type="checkbox"
+                  disabled={!f.url}
+                  checked={b.referencias.includes(f.url)}
+                  onChange={(e) =>
+                    item("analisis", i, {
+                      referencias: e.target.checked
+                        ? [...b.referencias, f.url]
+                        : b.referencias.filter((url) => url !== f.url),
+                    })
+                  }
+                />
+                {j + 1}. {f.medio} · {f.titulo}
+              </label>
+            ))}
+          </fieldset>
+          <button
+            type="button"
+            onClick={() =>
+              patch({ analisis: analisis.filter((_, j) => j !== i) })
+            }
+          >
+            Quitar apartado
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="btn"
+        disabled={analisis.length >= 12}
+        onClick={() =>
+          patch({
+            analisis: [...analisis, { titulo: "", texto: "", referencias: [] }],
+          })
+        }
+      >
+        Agregar apartado
       </button>
       <h3>Cronología</h3>
       {c.cronologia.map((f, i) => (

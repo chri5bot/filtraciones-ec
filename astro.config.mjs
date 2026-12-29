@@ -9,6 +9,12 @@ export default defineConfig({
   integrations: [react()],
   devToolbar: { enabled: false },
   vite: {
-    define: { "process.process.env.SITE_URL": JSON.stringify(process.env.SITE_URL || "") },
+    define: {
+      "process.env.SITE_URL": JSON.stringify(
+        process.env.VERCEL_ENV === "production"
+          ? "https://filtraciones.ec"
+          : process.env.SITE_URL || "",
+      ),
+    },
   },
 });
