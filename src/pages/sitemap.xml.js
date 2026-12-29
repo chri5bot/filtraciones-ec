@@ -21,6 +21,7 @@ async function sitemap() {
       "/derechos",
       ...new Set(data.filter((c) => c.sector !== "Comunidad").map(historial)),
       "/guias",
+      "/alertas",
       "/conectar",
       "/datos",
       "/reportar",

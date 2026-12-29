@@ -1,6 +1,5 @@
 ---
 import Observatorio from "../components/Observatorio.astro";
-import Avisos from "../components/Avisos.astro";
 import { abierto, diasEC } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
@@ -81,6 +80,12 @@ const json = schemaGraph([
       <a href="/criterios">Cómo verificamos</a>
     </p>
     <Help />
-    <Avisos />
+    <section class="pulse" id="avisos">
+      <h2>Recibe alertas</h2>
+      <p>
+        Entérate de los casos nuevos y de los cambios en el registro.
+        <a href="/alertas">Configurar alertas →</a>
+      </p>
+    </section>
   </div>
 </Layout>

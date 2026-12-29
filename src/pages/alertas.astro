@@ -1,0 +1,145 @@
+---
+import Layout from "../components/Layout.astro";
+import Avisos from "../components/Avisos.astro";
+import Copiar from "../components/Copiar.astro";
+import { absolute } from "../../lib/shared.mjs";
+import { meta } from "../../lib/seo.mjs";
+import { Mail, Send, ArrowUpRight } from "lucide-react";
+
+const metadata = meta(
+  "Recibir alertas de filtraciones en Ecuador",
+  "Recibe avisos de casos nuevos y actualizaciones del registro en tu navegador, por RSS o mediante IFTTT por correo y Telegram.",
+  "/alertas",
+);
+const cambios = "/feed.xml?cambios=1";
+---
+
+<Layout {metadata}>
+  <article class="wrap alertas">
+    <h1>Recibe alertas</h1>
+    <p>
+      Elige cómo enterarte de nuevas filtraciones en Ecuador y de los cambios en
+      los casos que ya publicamos.
+    </p>
+    <Avisos />
+    <section>
+      <h2>Canal RSS</h2>
+      <p>
+        Copia la dirección del <a href={cambios}>canal de cambios</a> y pégala
+        en tu lector RSS. Si solo quieres ver casos nuevos, usa el{" "}
+        <a href="/feed.xml">canal de publicaciones</a>.
+      </p>
+      <Copiar texto={absolute(cambios)} />
+    </section>
+    <section>
+      <h2>Correo electrónico y Telegram</h2>
+      <p>
+        Para recibir avisos por estos medios necesitas una cuenta en IFTTT. Es
+        un servicio externo que puede aplicar límites o tarifas.
+      </p>
+      <div class="canal">
+        <Mail size={22} aria-hidden="true" />
+        <div>
+          <h3>Correo electrónico</h3>
+          <p>
+            En IFTTT, conecta RSS con Email. Pega la dirección del canal de
+            cambios, confirma el correo de destino y activa la automatización.
+          </p>
+          <a
+            href="https://ifttt.com/connect/email/feed"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Configurar correo en IFTTT{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <div class="canal">
+        <Send size={22} aria-hidden="true" />
+        <div>
+          <h3>Telegram</h3>
+          <p>
+            Vincula tu cuenta de Telegram a IFTTT. Pega la dirección del canal
+            de cambios, elige el chat de destino y activa la automatización.
+          </p>
+          <a
+            href="https://ifttt.com/applets/sZAjSpze-send-new-rss-feed-items-to-telegram-chat"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Configurar Telegram en IFTTT{" "}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Privacidad y cancelación</h2>
+      <p>
+        Para enviarte notificaciones guardamos la dirección de suscripción y las
+        claves de entrega hasta que canceles o el proveedor nos avise de su
+        caducidad.{" "}
+        <a href="/criterios#avisos">Consulta cómo tratamos estos datos</a>.
+      </p>
+      <p>
+        Para dejar de recibir cambios por RSS, elimina el canal de tu lector.
+        Para correo o Telegram, desactiva la automatización en IFTTT.
+      </p>
+    </section>
+  </article>
+</Layout>
+<style>
+  .alertas {
+    max-width: 670px;
+    padding-block: clamp(40px, 7.5vw, 96px);
+    font: 400 clamp(18px, 1.6vw, 20px)/1.55 var(--serif);
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin-bottom: 24px;
+  }
+  p {
+    color: inherit;
+    line-height: inherit;
+  }
+  p + p,
+  .canal a {
+    margin-top: 12px;
+  }
+  section {
+    margin-top: 42px;
+  }
+  h2 {
+    margin-bottom: 12px;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--red);
+  }
+  .canal {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font: 16px/1.6 var(--sans);
+  }
+  .canal h3 {
+    font: 600 17px/1.4 var(--sans);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .canal a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--red);
+    font-weight: 550;
+    font-size: 15px;
+  }
+</style>
