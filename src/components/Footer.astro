@@ -2,6 +2,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Huella from "./Huella.astro";
 import Brand from "./Brand.astro";
+import Bandera from "./Bandera.astro";
 
 import { repository } from "../../lib/shared.mjs";
 
@@ -100,7 +101,9 @@ const otrosPaises = [
         {otrosPaises.map(([pais, nombre, url]) => (
           <li>
             <a href={url}>
-              <span class="pais">{pais}</span> {nombre}
+              <Bandera {pais} />
+              {nombre}
+              <span class="sr"> ({pais})</span>
             </a>
           </li>
         ))}
@@ -223,9 +226,16 @@ const otrosPaises = [
     min-height: 36px;
     color: var(--muted);
   }
-  .otros-paises .pais {
-    color: var(--ink);
-    font-weight: 600;
+  .otros-paises :global(.bandera) {
+    flex: none;
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    outline: 1px solid #0002;
+    outline-offset: -1px;
+  }
+  :global(:root[data-theme="oscuro"]) .otros-paises :global(.bandera) {
+    outline-color: #fff3;
   }
   .colophon {
     display: flex;
