@@ -1,4 +1,5 @@
 ---
+import Charts from "../components/Charts.astro";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
 import { meta } from "../../lib/seo.mjs";
@@ -120,6 +121,13 @@ const grouped = Object.entries(
         ))}
       </section>
     </div>
+    <p>
+      Consulta también la{" "}
+      <a class="more" href="/cronologia">
+        cronología interactiva →
+      </a>
+    </p>
+    <Charts {rows} />
     <section class="tip block">
       <h2>Estadística nacional de EcuCERT</h2>
       <p>

@@ -79,11 +79,19 @@ const metadata = meta(
         <p>
           Valoramos el daño potencial por separado. Una alerta puede tener
           consecuencias graves si se confirma, incluso cuando la entidad
-          descarta la filtración. El nivel no mide la probabilidad de que haya ocurrido.
+          descarta la filtración. El nivel no mide la probabilidad de que haya
+          ocurrido.
         </p>
       </section>
       <section>
         <h2>Cómo leemos las cifras</h2>
+        <p>
+          En portada, las alertas críticas activas son las que combinan gravedad
+          potencial crítica y una filtración en investigación. La etiqueta
+          «Nuevo» dura siete días desde el aviso y «Actualizado» señala una
+          revisión reciente. «En desarrollo» identifica una investigación
+          abierta.
+        </p>
         <p>
           La fecha de referencia es la del aviso o de una publicación citada.
           Agrupamos novedades del mismo episodio y contamos una alerta
@@ -126,16 +134,32 @@ const metadata = meta(
       <div class="panel">
         <h3 id="gravedad">Gravedad potencial</h3>
         <p>
-          Estimación editorial del daño que podría sufrir una persona. Cada ficha
-          explica qué datos y consecuencias justifican el nivel. Si faltan detalles,
-          la valoración es provisional y puede cambiar con nuevas fuentes.
+          Estimación editorial del daño que podría sufrir una persona. Cada
+          ficha explica qué datos y consecuencias justifican el nivel. Si faltan
+          detalles, la valoración es provisional y puede cambiar con nuevas
+          fuentes.
         </p>
         {[
-          ["Crítica", "Daño persistente difícil de revertir, como la exposición de biometría vinculada a la identidad."],
-          ["Muy alta", "Exposición de información médica, perfiles familiares y financieros detallados o peligro para la seguridad personal."],
-          ["Alta", "Suplantación, acoso, localización de personas o presión económica sobre familias y prestadores."],
-          ["Media", "Datos de contacto o relaciones con entidades que facilitan engaños dirigidos."],
-          ["Baja", "Impacto limitado al servicio o a avisos genéricos según lo que se conoce hasta ahora."],
+          [
+            "Crítica",
+            "Daño persistente difícil de revertir, como la exposición de biometría vinculada a la identidad.",
+          ],
+          [
+            "Muy alta",
+            "Exposición de información médica, perfiles familiares y financieros detallados o peligro para la seguridad personal.",
+          ],
+          [
+            "Alta",
+            "Suplantación, acoso, localización de personas o presión económica sobre familias y prestadores.",
+          ],
+          [
+            "Media",
+            "Datos de contacto o relaciones con entidades que facilitan engaños dirigidos.",
+          ],
+          [
+            "Baja",
+            "Impacto limitado al servicio o a avisos genéricos según lo que se conoce hasta ahora.",
+          ],
         ].map(([a, b]) => (
           <p>
             <strong>{a}.</strong> {b}

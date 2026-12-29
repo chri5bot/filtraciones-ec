@@ -1,0 +1,49 @@
+---
+import Layout from "../../components/Layout.astro";
+import { casos } from "../../../lib/store.mjs";
+import {
+  entidadSlug,
+  fecha,
+  resumenEstados,
+  gravedad,
+  doc,
+} from "../../../lib/shared.mjs";
+import { meta } from "../../../lib/seo.mjs";
+import { Entity, More } from "../../components/ui";
+const rows = (await casos()).filter(
+  (c) =>
+    c.sector !== "Comunidad" && entidadSlug(c.nombre) === Astro.params.slug,
+);
+if (!rows.length) return Astro.rewrite("/404");
+const c = rows[0];
+---
+
+<Layout
+  metadata={meta(
+    c.nombre + " · Historial",
+    "Cronología, fuentes y estado de las alertas de " + c.nombre,
+    Astro.url.pathname,
+  )}
+>
+  <article class="wrap narrow block article">
+    <Entity id={c.id} />
+    <h1>{c.nombre}</h1>
+    <p>
+      {c.sector} · Casos registrados ({rows.length}) · Filtraciones documentadas
+      ({rows.filter(doc).length})
+    </p>
+    {rows.map((r) => (
+      <section>
+        <p>
+          {fecha(r.fecha)} · Gravedad potencial{" "}
+          {gravedad[r.riesgo].toLowerCase()}
+        </p>
+        <h2>{r.titulo}</h2>
+        <strong>{resumenEstados(r)}</strong>
+        <p>{r.resumen}</p>
+        <More href={"/casos/" + r.id}>Ver caso y fuentes</More>
+      </section>
+    ))}
+    <More href="/instituciones">Todas las entidades</More>
+  </article>
+</Layout>

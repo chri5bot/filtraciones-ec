@@ -1,5 +1,5 @@
 import { casos } from "../../lib/store.mjs";
-import { absolute, ultima } from "../../lib/shared.mjs";
+import { absolute, ultima, entidadSlug } from "../../lib/shared.mjs";
 import { guides } from "../../lib/guias.mjs";
 async function sitemap() {
   const data = await casos();
@@ -10,6 +10,14 @@ async function sitemap() {
     })),
     ...[
       "/metodologia",
+      "/derechos",
+      "/orientacion",
+      "/cronologia",
+      ...new Set(
+        data
+          .filter((c) => c.sector !== "Comunidad")
+          .map((c) => "/instituciones/" + entidadSlug(c.nombre)),
+      ),
       "/guias",
       "/datos",
       "/reportar",

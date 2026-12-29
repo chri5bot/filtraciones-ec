@@ -1,0 +1,110 @@
+<section class="pulse" id="avisos">
+  <h2>Recibe alertas</h2>
+  <p>
+    Recibe un resumen de cambios en este navegador hasta dos veces al día.
+    Puedes desactivarlo aquí. <a href="/privacidad">Privacidad</a>
+  </p>
+  <div class="quick">
+    <button class="btn" id="subscribe" disabled>
+      Activar notificaciones
+    </button>
+    <a href="/feed.xml">Suscribirme por RSS →</a>
+  </div>
+  <p role="status" id="push-state"></p>
+  <details>
+    <summary>Recibir cambios por correo o Telegram</summary>
+    <p>
+      Copia la dirección del canal de cambios y pégala en la automatización de
+      IFTTT que elijas. Este servicio externo requiere cuenta y puede aplicar
+      límites o tarifas.
+    </p>
+    <label>
+      Canal de cambios{" "}
+      <input
+        readonly
+        value="https://filtraciones.ec/feed.xml?cambios=1"
+        style="width:100%;padding:10px"
+      />
+    </label>
+    <div class="quick">
+      <a
+        rel="noopener noreferrer"
+        target="_blank"
+        href="https://ifttt.com/connect/email/feed"
+      >
+        Configurar correo ↗
+      </a>
+      <a
+        rel="noopener noreferrer"
+        target="_blank"
+        href="https://ifttt.com/applets/sZAjSpze-send-new-rss-feed-items-to-telegram-chat"
+      >
+        Configurar Telegram ↗
+      </a>
+    </div>
+  </details>
+</section>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("#subscribe"),
+    status = document.querySelector("#push-state");
+  async function setup() {
+    try {
+      if (!(
+        "serviceWorker" in navigator &&
+        "PushManager" in window &&
+        "Notification" in window
+      ))
+        throw Error();
+      const { publicKey } = await (await fetch("/api/avisos")).json();
+      if (!publicKey) throw Error();
+      await navigator.serviceWorker.register("/avisos.js");
+      const { pushManager } = await navigator.serviceWorker.ready;
+      let sub = await pushManager.getSubscription();
+      function sync() {
+        btn.textContent = sub
+          ? "Desactivar notificaciones"
+          : "Activar notificaciones";
+        btn.disabled = false;
+      }
+      sync();
+      btn.onclick = async () => {
+        btn.disabled = true;
+        const baja = !!sub;
+        try {
+          if (!sub)
+            sub = await pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: publicKey,
+            });
+          const result = await fetch("/api/avisos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...sub.toJSON(), baja }),
+          });
+          if (!result.ok) throw Error();
+          if (baja) {
+            await sub.unsubscribe();
+            sub = null;
+          }
+          status.textContent = baja
+            ? "Suscripción cancelada."
+            : "Notificaciones activadas.";
+        } catch {
+          if (sub && !baja) {
+            await sub.unsubscribe().catch(() => {});
+            sub = null;
+          }
+          status.textContent =
+            "No se completó el cambio. Revisa los permisos del navegador o vuelve a intentarlo.";
+        } finally {
+          sync();
+        }
+      };
+    } catch {
+      btn.hidden = true;
+      status.textContent =
+        "Notificaciones no disponibles aquí. Puedes usar el canal RSS.";
+    }
+  }
+  setup();
+</script>

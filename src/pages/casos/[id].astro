@@ -1,4 +1,7 @@
 ---
+import Seguimiento from "../../components/Seguimiento.astro";
+import { cambios } from "../../../lib/store.mjs";
+import { entidadSlug } from "../../../lib/shared.mjs";
 import Layout from "../../components/Layout.astro";
 import { casos } from "../../../lib/store.mjs";
 import { meta, schemaGraph } from "../../../lib/seo.mjs";
@@ -12,13 +15,7 @@ import {
   personas,
   aclaracion,
 } from "../../../lib/shared.mjs";
-import {
-  Summary,
-  Crumbs,
-  Entity,
-  More,
-  External,
-} from "../../components/ui";
+import { Summary, Crumbs, Entity, More, External } from "../../components/ui";
 import Share from "../../components/Share";
 import {
   ArrowUpRight,
@@ -29,6 +26,7 @@ import {
 const rows = await casos();
 const c = rows.find((x) => x.id === Astro.params.id);
 if (!c) return Astro.rewrite("/404");
+const historial = await cambios(c.id);
 const fuentes = new Map(
   c.fuentes.map((f, i) => [f.url, { ...f, numero: i + 1 }]),
 );
@@ -63,7 +61,7 @@ const json = schemaGraph([
       c.personasAfectadas.nota,
     dateModified: c.revision,
     mainEntityOfPage: url,
-    image: absolute("/portada.png"),
+    image: absolute("/social/" + c.id + ".png"),
     author: { "@type": "Organization", name: marca, url: absolute("/") },
     citation: c.fuentes.map((f) => f.url),
     inLanguage: "es-EC",
@@ -83,7 +81,7 @@ const json = schemaGraph([
 ]);
 ---
 
-<Layout {metadata}>
+<Layout {metadata} image={"/social/" + c.id + ".png"}>
   <article class="wrap">
     <script type="application/ld+json" set:html={json} />
     <Crumbs label={c.nombre} />
@@ -103,6 +101,7 @@ const json = schemaGraph([
     {c.analisis?.length > 0 && (
       <nav class="caseNav" aria-label="Contenido de la ficha">
         <a href="#analisis">Análisis</a>
+        <a href="#seguimiento">Seguimiento</a>
         <a href="#acciones">Qué hacer</a>
         {c.cronologia.length > 0 && <a href="#cronologia">Cronología</a>}
         <a href="#fuentes">Fuentes ({c.fuentes.length})</a>
@@ -160,6 +159,7 @@ const json = schemaGraph([
             ))}
           </div>
         )}
+        <Seguimiento {c} {historial} />
         <section class="tip" id="acciones">
           <h2>
             <ShieldCheck /> ¿Qué puedes hacer?
@@ -195,6 +195,11 @@ const json = schemaGraph([
             <span>Última revisión</span>
             <b>{fecha(c.revision)}</b>
           </div>
+          {c.sector !== "Comunidad" && (
+            <More href={"/instituciones/" + entidadSlug(c.nombre)}>
+              Historial de la entidad
+            </More>
+          )}
           <More href="/metodologia">Criterios de verificación</More>
         </div>
         <div class="panel">

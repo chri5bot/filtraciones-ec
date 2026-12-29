@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS revisiones (id bigint GENERATED ALWAYS AS IDENTITY PR
 CREATE OR REPLACE FUNCTION historial() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO revisiones(caso, anterior) VALUES (OLD.id, to_jsonb(OLD)); RETURN NEW; END $$;
 CREATE OR REPLACE TRIGGER cambios BEFORE UPDATE ON casos FOR EACH ROW EXECUTE FUNCTION historial();
 CREATE TABLE IF NOT EXISTS monitor_estado (id smallint PRIMARY KEY CHECK (id=1), resumen jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS avisos_push (endpoint text PRIMARY KEY, keys jsonb NOT NULL, desde timestamptz NOT NULL DEFAULT now());

@@ -1,0 +1,27 @@
+---
+import { gravedad } from "../../lib/shared.mjs";
+const { rows } = Astro.props;
+const groups = [
+  ["Gravedad potencial", rows.map((c) => gravedad[c.riesgo])],
+  ["Sectores", rows.map((c) => c.sector)],
+  ["Datos mencionados", rows.flatMap((c) => [...new Set(c.datos)])],
+];
+---
+
+<div class="charts">
+  {groups.map(([label, values]) => (
+    <section class="panel">
+      <h2>{label}</h2>
+      <p>Todos los casos, incluidas alertas sin verificar.</p>
+      {Object.entries(Object.groupBy(values, (x) => x))
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([name, items]) => (
+          <div class="meter">
+            <span>{name}</span>
+            <b>{items.length}</b>
+            <meter aria-label={name} value={items.length} max={rows.length} />
+          </div>
+        ))}
+    </section>
+  ))}
+</div>

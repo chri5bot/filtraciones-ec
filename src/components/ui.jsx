@@ -28,6 +28,14 @@ import {
   gravedad,
 } from "../../lib/shared.mjs";
 const logos = {
+  "mercado-mayorista-ambato": "mercado-mayorista-ambato.png",
+  "banco-de-machala": "banco-de-machala.png",
+  "universidad-agraria": "universidad-agraria.ico",
+  "ciencias-forenses-santa-elena": "ciencias-forenses-santa-elena.png",
+  "segura-ep": "segura-ep.png",
+  cnt: "cnt.ico",
+  "cacpe-pastaza": "cacpe-pastaza.png",
+
   "registro-civil": "registro.png",
   "registro-civil-diciembre": "registro.png",
   "registro-civil-guayaquil": "registro.png",

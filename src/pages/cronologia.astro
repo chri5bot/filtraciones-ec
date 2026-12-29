@@ -1,0 +1,72 @@
+---
+import Layout from "../components/Layout.astro";
+import { casos } from "../../lib/store.mjs";
+import { fecha } from "../../lib/shared.mjs";
+import { meta } from "../../lib/seo.mjs";
+const rows = await casos();
+const events = rows
+  .flatMap((c) =>
+    c.cronologia.map((h) => ({ ...h, nombre: c.nombre, id: c.id })),
+  )
+  .sort((a, b) => b.fecha.localeCompare(a.fecha));
+---
+
+<Layout
+  metadata={meta(
+    "Cronología",
+    "Explora los incidentes y respuestas por año y entidad.",
+    "/cronologia",
+  )}
+>
+  <article class="wrap narrow block article">
+    <h1>Cronología</h1>
+    <p>
+      Explora avisos, respuestas y medidas publicadas. Cada fecha corresponde al
+      hecho descrito.
+    </p>
+    <div class="quick">
+      {[
+        ["Año", events.map((h) => h.fecha.slice(0, 4))],
+        ["Entidad", events.map((h) => h.nombre).sort()],
+      ].map(([label, options]) => (
+        <label>
+          {label}{" "}
+          <select class="pick">
+            <option value="">Ver todo</option>
+            {[...new Set(options)].map((x) => (
+              <option>{x}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+    <p aria-live="polite" id="total">
+      {events.length} hitos
+    </p>
+    <ol class="timeline">
+      {events.map((h) => (
+        <li data-year={h.fecha.slice(0, 4)} data-org={h.nombre}>
+          <time datetime={h.fecha}>{fecha(h.fecha, true)}</time>
+          <a href={"/casos/" + h.id}>{h.nombre}</a>
+          <p>{h.hecho}</p>
+          <a href={h.url}>Fuente original ↗</a>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Layout>
+<script>
+  const [y, n] = document.querySelectorAll<HTMLSelectElement>(".pick");
+  for (const el of [y, n])
+    el.onchange = () => {
+      let count = 0;
+      document.querySelectorAll<HTMLElement>("[data-year]").forEach((h) => {
+        h.hidden = !!(
+          (y.value && y.value !== h.dataset.year) ||
+          (n.value && n.value !== h.dataset.org)
+        );
+        if (!h.hidden) count++;
+      });
+      document.querySelector("#total").textContent = count + " hitos";
+    };
+</script>

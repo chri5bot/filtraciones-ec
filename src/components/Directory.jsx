@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 import { Search, Bookmark, BookmarkCheck, ChevronRight } from "lucide-react";
-import { clean, fecha, resumenEstados } from "../../lib/shared.mjs";
+import {
+  entidadSlug,
+  clean,
+  fecha,
+  resumenEstados,
+} from "../../lib/shared.mjs";
 import { Entity, Status } from "./ui";
 export default function Directory({ groups }) {
   const [fav, set] = useState([]),
@@ -75,7 +80,11 @@ export default function Directory({ groups }) {
                 )}
               </button>
             </div>
-            <h2>{g.nombre}</h2>
+            <h2>
+              <a href={"/instituciones/" + entidadSlug(g.nombre)}>
+                {g.nombre} →
+              </a>
+            </h2>
             <p>{g.sector}</p>
             {g.items.map((c) => (
               <a

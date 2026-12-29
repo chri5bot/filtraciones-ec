@@ -1,0 +1,106 @@
+---
+import { cambiosTexto, fechaCambio, tiempos } from "../../lib/observatorio.mjs";
+import { fecha } from "../../lib/shared.mjs";
+const { c, historial } = Astro.props;
+const hitos = c.cronologia;
+const buscar = (rol) => hitos.find((h) => h.roles?.includes(rol));
+const [hecho, aviso, respuesta] = (tiempos[c.id] ?? [null, c.fecha, null]).map(
+  (dia, i) =>
+    buscar(["hecho", "aviso", "respuesta"][i]) ??
+    (i === 2
+      ? hitos.findLast((h) => h.fecha === dia)
+      : hitos.find((h) => h.fecha === dia)),
+);
+const dias =
+  respuesta && aviso
+    ? (Date.parse(respuesta.fecha) - Date.parse(aviso.fecha)) / 86400000
+    : null;
+const nivel =
+  c.filtracion === "documentada"
+    ? "Alta · exposición documentada"
+    : c.filtracion === "descartada_por_entidad"
+      ? "La entidad descarta la exposición"
+      : c.filtracion === "en_investigacion"
+        ? "En evaluación · investigación abierta"
+        : "Limitada · exposición sin verificar";
+const actuaciones = hitos.filter(
+  (h) =>
+    h.roles?.includes("investigacion") ||
+    /fiscalía|spdp|superintend|inspección|allanamiento|investigación|autoridad|diligencias|denuncia|intendencia/i.test(
+      h.hecho,
+    ),
+);
+const medidas = hitos.filter(
+  (h) =>
+    h.roles?.includes("medida") ||
+    /suspend|suspensión|protocolos|recuperar|cierre|cerró|medidas|restring|corrigi|notificación|notificó|comunicó|advirtió/i.test(
+      h.hecho,
+    ),
+);
+---
+
+<section id="seguimiento">
+  <h2>Seguimiento del caso</h2>
+  <p>
+    <strong>Evidencia de filtración</strong> · {nivel}
+  </p>
+  <dl class="facts">
+    {[
+      ["Incidente", hecho],
+      ["Detección interna", buscar("deteccion")],
+      ["Primer aviso registrado", aviso],
+      ["Respuesta pública", respuesta],
+    ].map(([t, e]) => (
+      <div>
+        <dt>{t}</dt>
+        <dd>
+          {e ? <a href={e.url}>{fecha(e.fecha)}</a> : "Sin fecha acreditada"}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p>
+    El primer aviso corresponde a la difusión pública registrada. La detección
+    interna puede ser anterior. Solo calculamos el intervalo entre fechas
+    públicas conocidas.
+  </p>
+  {dias !== null && dias >= 0 && (
+    <p>
+      {dias === 0
+        ? "La respuesta se publicó el día del aviso."
+        : `Entre el primer aviso registrado y la respuesta pública transcurrieron ${dias} ${dias === 1 ? "día" : "días"}.`}{" "}
+    </p>
+  )}
+  {[
+    ["Diligencias y denuncias", actuaciones],
+    ["Medidas y comunicaciones", medidas],
+    ["Multas y sanciones", hitos.filter((h) => h.roles?.includes("sancion"))],
+  ].map(
+    ([t, items]) =>
+      items.length > 0 && (
+        <details>
+          <summary>{t}</summary>
+          {items.map((h) => (
+            <p>
+              <a href={h.url}>{fecha(h.fecha)}</a> · {h.hecho}
+            </p>
+          ))}
+        </details>
+      ),
+  )}
+  <p>
+    Para comprobar si una decisión administrativa corresponde a este caso,
+    contrasta la entidad, el hecho y la fecha.{" "}
+    <a href="/derechos#sanciones">Consultar sanciones de la SPDP</a>
+  </p>
+  <details id="historial">
+    <summary>Historial editorial</summary>
+    {historial.map((h) => (
+      <p>
+        Versión {h.v} · {fechaCambio(h.fecha)} · Cambios en{" "}
+        {cambiosTexto(h.campos)}.
+      </p>
+    ))}
+    <p>Última revisión · {fecha(c.revision, true)}</p>
+  </details>
+</section>

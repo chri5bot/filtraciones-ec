@@ -1,3 +1,4 @@
+import { roles } from "../../lib/observatorio.mjs";
 import { useState, useRef } from "react";
 import {
   fecha,
@@ -595,6 +596,25 @@ export default function Panel() {
               onChange={(e) => item("cronologia", i, { fecha: e.target.value })}
             />
           </label>
+          <fieldset>
+            <legend>Seguimiento con respaldo de la fuente</legend>
+            {Object.entries(roles).map(([key, label]) => (
+              <label key={key}>
+                <input
+                  type="checkbox"
+                  checked={f.roles?.includes(key) ?? false}
+                  onChange={(event) =>
+                    item("cronologia", i, {
+                      roles: event.target.checked
+                        ? [...(f.roles ?? []), key]
+                        : f.roles.filter((k) => k !== key),
+                    })
+                  }
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
           <label>
             Hecho
             <textarea

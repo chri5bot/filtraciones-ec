@@ -1,0 +1,349 @@
+[hidden] {
+  display: none !important;
+}
+.lateral button.themeSwitch,
+#menu button.themeSwitch {
+  position: static;
+  width: auto;
+  gap: 10px;
+  font-size: 14px;
+  padding-inline: 10px;
+  color: var(--muted);
+}
+.pulse {
+  margin: 0 auto 36px;
+}
+.warning,
+.story,
+#novedades a {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.warning {
+  border: 1px solid color-mix(in srgb, var(--red) 24%, transparent);
+  border-left: 4px solid var(--red);
+  border-radius: 10px;
+  padding: 18px 22px;
+  background: color-mix(in srgb, var(--red) 4%, transparent);
+}
+.warning span,
+.flagUpdate {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
+.warning strong {
+  display: block;
+  font: 500 clamp(22px, 3vw, 29px)/1.2 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 5px 0;
+}
+.warning:hover strong,
+.story:hover,
+#novedades a:hover,
+.quick a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.counts a {
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.counts a + a {
+  border-left: 1px solid var(--line);
+}
+.counts strong {
+  display: block;
+  font: 500 35px/1.2 var(--serif);
+  color: var(--ink);
+}
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.quick a,
+#avisos p a,
+.facts a,
+.article details a {
+  color: var(--red);
+  font-weight: 600;
+}
+.pulse h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+.flagUpdate:not(:empty) {
+  display: block;
+  font-size: 12px;
+}
+#avisos {
+  margin-top: 38px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+#novedades summary,
+.article details summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 0;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  padding: 10px 0;
+}
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+.quick label,
+.pick,
+.draft input {
+  min-width: 0;
+  max-width: 100%;
+}
+.quick select,
+.draft input,
+#tipo {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+  background: var(--light);
+}
+.chooser,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.chooser {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+.chooser input {
+  accent-color: var(--red);
+}
+.chooser label {
+  cursor: pointer;
+}
+.letter {
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 20px;
+  background: var(--light);
+  border-radius: 12px;
+}
+.draft,
+.draft input {
+  display: block;
+  margin-block: 12px;
+  width: 100%;
+}
+.meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px;
+  padding-top: 10px;
+}
+.meter meter {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 12px;
+}
+.meter meter::-webkit-meter-optimum-value {
+  background: var(--red);
+}
+.charts section:last-child {
+  grid-column: 1/-1;
+  columns: 2;
+  column-gap: 36px;
+}
+.charts section:last-child :is(h2, p) {
+  column-span: all;
+}
+.meter {
+  break-inside: avoid;
+}
+@media (max-width: 650px) {
+  .counts,
+  .chooser,
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .counts {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+  .counts a:nth-child(3) {
+    border-left: none;
+  }
+  .charts section:last-child {
+    columns: 1;
+  }
+  .quick {
+    font-size: 14px;
+  }
+  .warning {
+    padding: 14px;
+  }
+  .pulse h2 {
+    font-size: 25px;
+  }
+}
+:root[data-theme="oscuro"] {
+  color-scheme: dark;
+  --ink: #f4f2ed;
+  --muted: #bbb9bf;
+  --line: #3a3b40;
+  --light: #222327;
+  --red: #ff9189;
+  --blue: var(--red);
+  --mint: #67e2b5;
+  --amber: #ffd28a;
+  --huella: #ff9189;
+}
+[data-theme="oscuro"]
+  :is(
+    body,
+    .lateral,
+    #menu,
+    .toolbar,
+    .tabs,
+    .item,
+    .foot,
+    footer,
+    .registry,
+    .head,
+    .caseNav,
+    .filters,
+    .article,
+    dialog
+  ) {
+  background: #16171a;
+  color: var(--ink);
+}
+[data-theme="oscuro"]
+  :is(
+    .panel,
+    .tip,
+    .verification,
+    .grave,
+    .btn,
+    .select,
+    .search,
+    .tab,
+    .help,
+    .entity,
+    .source,
+    .tira a,
+    .letter,
+    input,
+    select,
+    textarea,
+    .lateral nav a:hover,
+    .lateral nav a[aria-current],
+    .item:hover,
+    .filterButton,
+    .tabs button,
+    .citations a,
+    kbd,
+    .caseNav a,
+    .toolbar nav a span
+  ) {
+  background: var(--light);
+  color: var(--ink);
+  border-color: var(--line);
+}
+[data-theme="oscuro"]
+  :is(
+    p,
+    small,
+    time,
+    dt,
+    .kicker,
+    .lead,
+    .details,
+    .casehead,
+    .crumbs,
+    .article p,
+    .article li,
+    .article h3,
+    .panel p,
+    .tip p,
+    .verification dt,
+    .caseTitle p,
+    .timeline p,
+    .updated,
+    .toolbar a,
+    .tabs button span,
+    .footer,
+    .result,
+    .who small,
+    .details > div
+  ) {
+  color: var(--muted);
+}
+[data-theme="oscuro"]
+  :is(
+    .primary,
+    .tabs button.active,
+    .tabs button[aria-selected="true"],
+    .tabs button[aria-pressed="true"]
+  ) {
+  background: #922722;
+  color: white;
+}
+[data-theme="oscuro"] .critico {
+  --c: var(--red);
+}
+[data-theme="oscuro"] .status {
+  background: #292b30;
+  color: #ffd184;
+}
+[data-theme="oscuro"] .status.confirmed {
+  color: #81e7bd;
+}
+[data-theme="oscuro"] .orgLogo {
+  background: white;
+}
+[data-theme="oscuro"] .intro {
+  background: #20232a;
+  border-color: var(--line);
+}
+[data-theme="oscuro"] .miniRecord > div,
+[data-theme="oscuro"] .under,
+[data-theme="oscuro"] .under span {
+  color: var(--muted);
+}
+[data-theme="oscuro"] .under {
+  background: var(--light);
+}
+[data-theme="oscuro"] #caseFilters .tabs button span {
+  background: #383940;
+  color: var(--ink);
+}
+[data-theme="oscuro"] .registry .item:hover,
+[data-theme="oscuro"] .result:hover {
+  background: #292a30;
+}
+[data-theme="oscuro"] .citations a span {
+  background: #722724;
+  color: white;
+}

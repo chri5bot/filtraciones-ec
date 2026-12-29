@@ -1,0 +1,145 @@
+---
+import Layout from "../components/Layout.astro";
+import { meta } from "../../lib/seo.mjs";
+import { External } from "../components/ui";
+const base =
+  "https://www.spdp.gob.ec/docs/proteccion-de-datos-personales/cuales-son-mis-derechos/derecho-de-";
+---
+
+<Layout
+  metadata={meta(
+    "Derechos y sanciones",
+    "Prepara una solicitud, consulta los canales oficiales y revisa sanciones de la SPDP.",
+    "/derechos",
+  )}
+>
+  <article class="wrap narrow block article">
+    <h1>Tus derechos en Ecuador</h1>
+    <p>
+      Empieza por el responsable del tratamiento de tus datos. Conserva una
+      copia de tu petición, el comprobante de entrega y la respuesta.
+    </p>
+    <section>
+      <h2>Prepara tu solicitud</h2>
+      <p>
+        Elige un modelo y descárgalo para completarlo en privado. La eliminación
+        depende de la causa y de las obligaciones de conservación. Este modelo
+        orientativo no se envía automáticamente.
+      </p>
+      <label>
+        Derecho{" "}
+        <select id="tipo">
+          <option>Acceso</option>
+          <option>Eliminación</option>
+        </select>
+      </label>
+      <label class="draft">
+        Organización destinataria
+        <input
+          id="destino"
+          maxlength="100"
+          placeholder="Nombre de la institución"
+        />
+      </label>
+      <pre class="letter"></pre>
+      <button class="btn primary" id="save">
+        Descargar solicitud (.txt)
+      </button>
+      <p>
+        <External href={base + "acceso/"}>Derecho de acceso</External> ·{" "}
+        <External href={base + "eliminacion/"}>Derecho de eliminación</External>
+      </p>
+    </section>
+    <section>
+      <h2>Cómo acudir a la SPDP</h2>
+      <h3>Denunciar un posible incumplimiento</h3>
+      <p>
+        Describe quién intervino, las fechas y lo sucedido. Reúne evidencias
+        pertinentes, evita divulgar datos de terceros y revisa los requisitos
+        del formulario oficial. Guarda el número de trámite. La autoridad evalúa
+        si corresponde investigar.
+      </p>
+      <External href="https://servicios.spdp.gob.ec/denuncia">
+        Presentar una denuncia
+      </External>
+      <h3>Pedir protección de tus derechos</h3>
+      <p>
+        Si ya ejerciste tu derecho ante el responsable y no recibiste respuesta
+        en el plazo aplicable o te lo negaron, revisa los supuestos del
+        formulario y adjunta tu solicitud previa y las constancias disponibles.
+      </p>
+      <External href="https://servicios.spdp.gob.ec/solicitud">
+        Solicitar tutela ante la SPDP
+      </External>
+    </section>
+    <section>
+      <h2>Directorio oficial</h2>
+      {[
+        ["SPDP · servicios en línea", "https://servicios.spdp.gob.ec/"],
+        [
+          "Superintendencia de Bancos · historial crediticio",
+          "https://www.superbancos.gob.ec/bancos/registro-de-datos-crediticios/",
+        ],
+        ["Fiscalía General del Estado", "https://www.fiscalia.gob.ec/"],
+        [
+          "Ley Orgánica de Protección de Datos Personales",
+          "https://www.spdp.gob.ec/docs/normativa/lopdp/lopdp/",
+        ],
+      ].map(([n, url]) => (
+        <p>
+          <External href={url}>{n}</External>
+        </p>
+      ))}
+    </section>
+    <section id="sanciones">
+      <h2>Sanciones por tratamiento de datos</h2>
+      <p>
+        Selección de decisiones anunciadas por la SPDP el 1 de diciembre de
+        2025. Se refieren a medidas de protección insuficientes. No se cuentan
+        como filtraciones ni se presume que las multas hayan sido pagadas.
+      </p>
+      <h3>LigaPro · USD 259.644,01</h3>
+      <p>
+        Fan ID · La autoridad ordenó informar a 14.398 titulares sobre el
+        consentimiento inválido y eliminar los datos correspondientes.
+      </p>
+      <h3>FEF · USD 194.856,16</h3>
+      <p>
+        Fan FEF · La orden incluyó revisar los procesos internos, informar a los
+        titulares y eliminar los datos tratados por la aplicación.
+      </p>
+      <External href="https://www.spdp.gob.ec/prensa/">
+        Comunicado de la SPDP y novedades
+      </External>
+    </section>
+  </article>
+</Layout>
+<script>
+  const tipo = document.querySelector<HTMLSelectElement>("#tipo"),
+    dest = document.querySelector<HTMLInputElement>("#destino"),
+    letter = document.querySelector(".letter");
+  function render() {
+    letter.textContent = `[Ciudad y fecha]
+A la atención de ${dest.value.trim() || "[organización]"}
+Asunto · ${tipo.value} de datos personales
+
+Yo, [nombre e identificación], en relación con [servicio o trámite], ejerzo mi derecho de ${tipo.value.toLowerCase()} conforme a la LOPDP.
+
+${tipo.selectedIndex === 0 ? "Solicito acceso a mis datos y conocer su origen, finalidad, fundamento jurídico, destinatarios y tiempo de conservación." : "Solicito eliminar [datos específicos] por [causa aplicable y hechos que la justifican]. Si deben conservar algún dato, indiquen su fundamento y el plazo de conservación."}
+
+Solicito una respuesta motivada por [canal de contacto seguro].
+
+[Firma y anexos pertinentes]`;
+  }
+  render();
+  dest.oninput = tipo.onchange = render;
+  document.querySelector("#save").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([letter.textContent], { type: "text/plain;charset=utf-8" }),
+    );
+    a.download = "solicitud-" + tipo.value + ".txt";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+</script>

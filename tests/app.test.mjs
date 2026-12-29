@@ -244,3 +244,33 @@ test("Cada análisis cita fuentes de su ficha y conserva referencias válidas", 
     );
   }
 });
+test("La portada separa la investigación activa de la gravedad", async () => {
+  const { abierto, etiqueta, entidadSlug } = await import("../lib/shared.mjs");
+  assert.deepEqual(
+    items.filter((c) => abierto(c) && c.riesgo === "critico").map((c) => c.id),
+    ["registro-civil-diciembre-2026"],
+  );
+  assert.equal(etiqueta(items[1], items[1].fecha), "Nuevo");
+  assert.equal(etiqueta(items[1], "2026-12-22"), "");
+  assert.equal(
+    entidadSlug("Agencia Nacional de Tránsito (ANT)"),
+    "agencia-nacional-de-transito-ant",
+  );
+});
+test("Las suscripciones admiten solo destinos de proveedores push", async () => {
+  const { validSubscription } = await import("../lib/push.mjs");
+  const keys = { auth: "A".repeat(22), p256dh: "B".repeat(87) };
+  assert.equal(
+    validSubscription({
+      endpoint: "https://fcm.googleapis.com/fcm/send/example",
+      keys,
+    }),
+    true,
+  );
+  for (const endpoint of [
+    "https://example.org/fcm/send/example",
+    "https://fcm.googleapis.com.example.org/messages",
+    "http://fcm.googleapis.com/fcm/send/example",
+  ])
+    assert.equal(validSubscription({ endpoint, keys }), false);
+});

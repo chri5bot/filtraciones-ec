@@ -1,0 +1,109 @@
+---
+import { abierto, fecha, doc } from "../../lib/shared.mjs";
+import { cambios } from "../../lib/store.mjs";
+import { cambiosTexto, fechaCambio } from "../../lib/observatorio.mjs";
+const { rows } = Astro.props;
+const activos = rows.filter(abierto);
+const alertas = activos.filter((c) => c.riesgo === "critico");
+const eventos = await cambios();
+const recientes = eventos.filter((h) => rows.some((c) => c.id === h.caso));
+for (const c of rows)
+  if (!recientes.some((h) => h.caso === c.id))
+    recientes.push({
+      caso: c.id,
+      fecha: c.fecha + "T12:00:00-05:00",
+      campos: [],
+      inicial: true,
+    });
+recientes.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
+---
+
+<div class="pulse">
+  {alertas.map((c) => (
+    <a class="warning" href={"/casos/" + c.id}>
+      <span>Gravedad potencial crítica · {fecha(c.fecha)}</span>
+      <strong>
+        {c.nombre} · {c.titulo}
+      </strong>
+      <span>Filtración en investigación →</span>
+    </a>
+  ))}
+  <div class="counts">
+    {[
+      [rows.length, "Casos"],
+      [rows.filter(doc).length, "Documentadas"],
+      [alertas.length, "Críticas activas"],
+      [activos.length, "En investigación"],
+    ].map(([n, t]) => (
+      <a href="/estadisticas">
+        <strong>{n}</strong>
+        {t}
+      </a>
+    ))}
+  </div>
+  <div class="quick">
+    <a href="/orientacion">¿Podría afectarme? →</a>
+    <a href="/cronologia">Cronología</a>
+    <a href="#novedades">Últimos cambios</a>
+    <a href="#avisos">Recibir alertas</a>
+  </div>
+</div>
+<template id="updates-data">
+  {recientes.map((h) => (
+    <a
+      data-time={new Date(h.fecha).getTime()}
+      data-case={h.caso}
+      href={"/casos/" + h.caso + "#seguimiento"}
+    >
+      <strong>{rows.find((c) => c.id === h.caso)?.nombre}</strong> ·{" "}
+      {h.inicial
+        ? fecha(h.fecha.slice(0, 10)) + " · Aviso registrado"
+        : fechaCambio(h.fecha) + " · " + cambiosTexto(h.campos)}
+    </a>
+  ))}
+</template>
+<script>
+  function loadUpdates() {
+    const list = document
+      .querySelector("#updates-data")
+      .content.cloneNode(true);
+    const box = document.querySelector("#novedades");
+    let last = 0;
+    try {
+      last = Number(localStorage.getItem("visita"));
+      localStorage.setItem("visita", String(Date.now()));
+    } catch {}
+    const links = [...list.querySelectorAll("a")];
+    const fresh = links.filter((a) => last && Number(a.dataset.time) > last);
+    const chosen = fresh.length ? fresh : links.slice(0, 6);
+    if (!chosen.length) return;
+    box.hidden = false;
+    function openUpdates() {
+      if (location.hash === "#novedades") {
+        box.open = true;
+        box.scrollIntoView();
+      }
+    }
+    addEventListener("hashchange", openUpdates);
+    openUpdates();
+    if (fresh.length)
+      box.querySelector("summary").textContent =
+        "Cambios desde tu última visita (" + fresh.length + ")";
+    box.append(...chosen);
+    const seen = new Set();
+    for (const a of links) {
+      if (seen.has(a.dataset.case)) continue;
+      seen.add(a.dataset.case);
+      const el = document.querySelector(
+        '[data-update="' + CSS.escape(a.dataset.case) + '"]',
+      );
+      if (
+        el &&
+        !el.textContent &&
+        Date.now() - Number(a.dataset.time) < 604800000
+      )
+        el.textContent = "Actualizado";
+    }
+  }
+  loadUpdates();
+</script>

@@ -1,8 +1,8 @@
 # Filtraciones EC
 
-Registro ciudadano de exposiciones de datos vinculadas con Ecuador. [Visitar el sitio](https://filtraciones-ec.vercel.app/) · [Panel de edición](https://filtraciones-ec.vercel.app/editor) · [API y formatos](https://filtraciones-ec.vercel.app/datos).
+Registro ciudadano de exposiciones de datos vinculadas con Ecuador. [Visitar el sitio](https://filtraciones.ec/) · [Panel de edición](https://filtraciones.ec/editor) · [API y formatos](https://filtraciones.ec/datos).
 
-Esta versión incluye 26 fichas con 58 enlaces de referencia diferentes y cinco guías. Hay 8 exposiciones documentadas, una filtración en investigación, 13 alertas sin confirmar y 4 respuestas que descartan la exposición. Cada ficha incluye una valoración de gravedad potencial independiente de la verificación de la filtración. Metodología explica otros siete avisos excluidos del conteo. Los recuentos reflejan la revisión del 28 de diciembre de 2026. Este registro reúne información pública sobre incidentes. Evita introducir identificadores personales en las consultas y los textos.
+Esta versión incluye 26 fichas con 58 enlaces de referencia diferentes y siete guías. Hay 8 exposiciones documentadas, una filtración en investigación, 13 alertas sin confirmar y 4 respuestas que descartan la exposición. Cada ficha incluye una valoración de gravedad potencial independiente de la verificación de la filtración. Metodología explica otros siete avisos excluidos del conteo. Los recuentos reflejan la revisión del 28 de diciembre de 2026. Este registro reúne información pública sobre incidentes. Evita introducir identificadores personales en las consultas y los textos.
 
 ## Abrir en T3 Code
 
@@ -17,6 +17,10 @@ bun run dev
 ```
 
 En T3 Code puedes abrir la carpeta `~/Documents/projects/filtraciones-ec`. Sin credenciales, el sitio local usa las 26 fichas públicas de ejemplo. Para el editor, las propuestas y el monitor, configura una base de desarrollo como se explica abajo.
+
+## Avisos del navegador
+
+La variable privada `PUSH_KEYS` contiene el JSON generado una vez con `web-push.generateVAPIDKeys()`. Conserva el par entre despliegues. Aplica la tabla `avisos_push` de schema.sql. El cron procesa hasta 100 suscripciones por ejecución, agrupa los cambios publicados y elimina las suscripciones caducadas. El canal `/feed.xml?cambios=1` identifica cada versión para integraciones externas.
 
 ## Verificación
 
@@ -91,7 +95,7 @@ Con el servidor local activo y las 26 fichas iniciales, ejecuta `bun run qa/brow
 
 ## Desplegar cambios
 
-El [proyecto de Vercel](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec) está vinculado a este repositorio privado. Los cambios en `main` se despliegan en producción. Para revisar una versión, compara el commit de [GitHub](https://github.com/jeanmayorga/filtraciones-ec/commits/main/) con el de [Deployments](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec/deployments). Cuando figure como `Ready`, verifica que [la API de salud](https://filtraciones-ec.vercel.app/api/salud) devuelva `ok: true` y `persistencia: true`.
+El [proyecto de Vercel](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec) está vinculado a este repositorio privado. Los cambios en `main` se despliegan en producción. Para revisar una versión, compara el commit de [GitHub](https://github.com/jeanmayorga/filtraciones-ec/commits/main/) con el de [Deployments](https://vercel.com/paul-mayorgas-projects-ab476131/filtraciones-ec/deployments). Cuando figure como `Ready`, verifica que [la API de salud](https://filtraciones.ec/api/salud) devuelva `ok: true` y `persistencia: true`.
 
 Las fichas se editan en el panel privado. El archivo `data.json` sirve para inicializar bases nuevas y para el desarrollo sin conexión. Los tres valores posibles de `estado` son `documentada`, `sin_confirmar` y `aclaracion`. Las entradas que ya existían conservan su URL y el panel conserva sus revisiones posteriores. Este paquete no contiene las credenciales, las propuestas privadas ni una copia de la base de producción. Antes de subir cambios a GitHub, ejecuta `bun run test` y `bun run build`. Para un despliegue manual de respaldo, verifica primero el proyecto y el equipo.
 

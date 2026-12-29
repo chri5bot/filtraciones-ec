@@ -43,6 +43,11 @@ const { chromium } = require("playwright"),
       "/editor",
       "/datos",
       "/privacidad",
+      "/derechos",
+      "/orientacion",
+      "/cronologia",
+      "/instituciones/registro-civil",
+      "/guias/biometria",
     ]) {
       await go(path);
       let issues = (

@@ -1,5 +1,10 @@
 ---
 import {
+  CalendarDays,
+  Scale,
+  Bell,
+  Moon,
+  UserRound,
   Menu,
   X,
   LockOpen,
@@ -19,12 +24,16 @@ const groups = [
     [
       ["/", "Filtraciones", LockOpen],
       ["/instituciones", "Entidades", Building2],
+      ["/cronologia", "Cronología", CalendarDays],
       ["/estadisticas", "Estadísticas", ChartPie],
     ],
   ],
   [
     "Para ti",
     [
+      ["/orientacion", "¿Podría afectarme?", UserRound],
+      ["/derechos", "Derechos y multas", Scale],
+      ["/#avisos", "Recibir alertas", Bell],
       ["/guias", "Guías de protección", LifeBuoy],
       ["/feed.xml", "Canal RSS", Rss],
     ],
@@ -64,4 +73,30 @@ const path = Astro.url.pathname;
       ))}
     </div>
   ))}
+  <button class="themeSwitch" aria-pressed="false">
+    <Moon size={17} />
+    Modo oscuro
+  </button>
 </nav>
+<script>
+  const buttons = document.querySelectorAll(".themeSwitch");
+  function sync() {
+    buttons.forEach((b) =>
+      b.setAttribute(
+        "aria-pressed",
+        String(document.documentElement.dataset.theme === "oscuro"),
+      ),
+    );
+  }
+  sync();
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const el = document.documentElement;
+      el.dataset.theme = el.dataset.theme === "oscuro" ? "claro" : "oscuro";
+      try {
+        localStorage.setItem("tema", el.dataset.theme);
+      } catch {}
+      sync();
+    }),
+  );
+</script>

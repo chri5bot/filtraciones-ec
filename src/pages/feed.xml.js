@@ -8,8 +8,15 @@ import {
 } from "../../lib/shared.mjs";
 const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-export async function GET() {
-  const rows = await casos();
+export async function GET({ request }) {
+  const cambios = new URL(request.url).searchParams.get("cambios") === "1";
+  const rows = await casos(cambios);
+  if (cambios)
+    rows.sort(
+      (a, b) =>
+        Date.parse(b.publicacion || b.fecha) -
+        Date.parse(a.publicacion || a.fecha),
+    );
   return new Response(
     `<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>${marca}</title><description>${descripcion}</description><link>${absolute("/")}</link><language>es-EC</language>${rows
       .map((c) => {
@@ -23,6 +30,7 @@ export async function GET() {
           url +
           "</link><guid>" +
           url +
+          (cambios ? "?version=" + (c.version || 1) : "") +
           "</guid><description>" +
           escape(
             "Personas afectadas · " +
@@ -33,7 +41,7 @@ export async function GET() {
               c.resumen,
           ) +
           "</description><pubDate>" +
-          new Date(c.fecha + "T12:00:00Z").toUTCString() +
+          new Date(c.publicacion || c.fecha + "T12:00:00Z").toUTCString() +
           "</pubDate></item>"
         );
       })

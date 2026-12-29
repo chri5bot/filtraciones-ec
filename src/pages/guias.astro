@@ -27,7 +27,15 @@ const metadata = meta(
   <div class="wrap block">
     <div class="cards">
       {guides.map((g, i) => {
-        const Icon = [IdCard, Mail, CreditCard, KeyRound, HeartPulse][i];
+        const Icon = [
+          IdCard,
+          Mail,
+          CreditCard,
+          KeyRound,
+          HeartPulse,
+          IdCard,
+          CreditCard,
+        ][i];
         return (
           <a class="panel card" href={"/guias/" + g.id}>
             <span class="entity">
@@ -43,6 +51,9 @@ const metadata = meta(
       })}
     </div>
     <div class="tip block">
+      <a class="btn" href="/derechos">
+        Solicitudes, denuncias y sanciones →
+      </a>
       <h2>¿Necesitas presentar una denuncia?</h2>
       <p>
         La Superintendencia de Protección de Datos Personales (SPDP) publica los
