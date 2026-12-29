@@ -2,6 +2,8 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Brand from "./Brand.astro";
 
+const repository = "https://github.com/jeanmayorga/filtraciones-ec";
+
 const sections = [
   {
     title: "Explora",
@@ -42,9 +44,16 @@ const sections = [
           Registro ciudadano independiente de incidentes y filtraciones de datos
           en Ecuador.
         </p>
-        <a class="contribute" href="/reportar">
-          Aportar una fuente <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <div class="actions">
+          <a class="contribute" href="/reportar">
+            Aportar una fuente <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+          <a class="repository" href={repository} aria-label="Repositorio en GitHub">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656" />
+            </svg>
+          </a>
+        </div>
       </div>
       <nav aria-label="Pie de página">
         {sections.map(({ title, links }) => (
@@ -63,10 +72,9 @@ const sections = [
     </div>
     <div class="colophon">
       <div>
-        Diseño y código adaptados de{" "}
-        <a href="https://brechas.es/">brechas.es</a>
-        de midudev (<a href="/brechas-LICENSE.txt">licencia MIT</a>). Inspirado
-        también en <a href="https://brechasmexico.com/">Brechas México</a>.
+        Basado en{" "}
+        <a href="https://brechas.es/">brechas.es</a>{" "}
+        de midudev (<a href="/brechas-LICENSE.txt">licencia MIT</a>).
       </div>
       <a class="top" href="#inicio">
         Volver arriba <ArrowUp size={15} aria-hidden="true" />
@@ -86,15 +94,44 @@ const sections = [
     gap: clamp(20px, 3vw, 52px);
   }
   .directory {
-    grid-template-columns: minmax(230px, 1fr) 2fr;
+    grid-template-columns: minmax(312px, 1.25fr) 2fr;
     padding: 46px 0 36px;
   }
   .identity p {
-    max-width: 30ch;
-    margin: 14px 0 10px;
+    max-width: 36ch;
+    color: var(--muted);
+    margin: 12px 0 18px;
     text-wrap: pretty;
   }
-  .contribute,
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .actions a {
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .actions .repository {
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: 0;
+  }
+  .actions .contribute {
+    background: var(--ink);
+    color: var(--light);
+    border-color: var(--ink);
+  }
+  .actions a:hover {
+    border-color: var(--red);
+    text-decoration: none;
+  }
+  .actions .contribute:hover {
+    background: var(--red);
+  }
+  .actions a,
   .top {
     display: inline-flex;
     align-items: center;
@@ -102,14 +139,11 @@ const sections = [
     font-weight: 600;
     min-height: 40px;
   }
-  .contribute {
-    color: var(--red);
-  }
   nav {
     grid-template-columns: 1fr 1.2fr 1fr;
   }
   h2 {
-    font: 600 14px/32px var(--sans);
+    font: 500 20px/32px var(--serif);
     letter-spacing: -0.01em;
   }
   ul {
@@ -154,14 +188,20 @@ const sections = [
     }
     .identity p {
       max-width: 49ch;
-      margin: 10px 0 4px;
+      margin: 10px 0 16px;
     }
     li a {
       min-height: 40px;
     }
   }
   @media (max-width: 560px) {
+    .actions a {
+      padding: 0 8px;
+      min-height: 44px;
+    }
     nav {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
       grid-template-columns: 1fr 1.15fr;
       gap: 18px 12px;
     }
