@@ -92,11 +92,7 @@ const json = schemaGraph([
         Ver estadísticas <ArrowRight size={16} />
       </a>
     </section>
-    <Observatorio
-      {rows}
-      {alertas}
-      totalInvestigaciones={investigaciones.length}
-    />
+    <Observatorio {alertas} />
     <Graves featured={featured} />
     {otrasInvestigaciones.length > 0 && (
       <section class="pulse">
@@ -108,9 +104,6 @@ const json = schemaGraph([
         ))}
       </section>
     )}
-    <details hidden id="novedades" class="pulse">
-      <summary>Últimas actualizaciones del registro</summary>
-    </details>
     <Registro
       client:load
       rows={data}
