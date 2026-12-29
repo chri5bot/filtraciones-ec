@@ -1,0 +1,92 @@
+.wrap.guide {
+  max-width: 670px;
+  padding-top: clamp(32px, 6vw, 90px);
+  padding-bottom: 48px;
+}
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+.guide h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  text-wrap: balance;
+}
+.guide p {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-top: 14px;
+}
+.guide .lead {
+  font-size: clamp(18px, 2vw, 20px);
+  margin-top: 22px;
+}
+.guide section {
+  margin: 48px 0;
+}
+.guide h2 {
+  font-size: clamp(26px, 3vw, 32px);
+  text-wrap: balance;
+}
+.guide strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  border-top: 1px solid var(--line);
+}
+.guide-list a {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+.guide-list svg {
+  flex-shrink: 0;
+  color: var(--red);
+}
+.guide-list svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.guide-list small,
+.guide .guide-note {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.guide .guide-note {
+  margin-top: 16px;
+}
+.guide-list a:is(:hover, :focus-visible) :is(strong, svg),
+.guide-back:hover {
+  color: var(--red);
+}
+.guide-steps {
+  padding-left: 30px;
+  margin: 24px 0;
+}
+.guide-steps li {
+  padding-left: 6px;
+  margin-bottom: 26px;
+}
+.guide-steps li::marker {
+  color: var(--red);
+  font-weight: 600;
+  font-size: 18px;
+}
+.guide-steps h3 {
+  font: 600 19px/1.4 var(--sans);
+  letter-spacing: -0.02em;
+}
+.guide-steps p {
+  margin-top: 6px;
+}

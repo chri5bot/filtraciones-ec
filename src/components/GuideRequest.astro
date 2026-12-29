@@ -1,0 +1,56 @@
+---
+import { Copy } from "lucide-react";
+const message = `Hola,
+
+Quisiera saber si el incidente que se reportó en su organización afectó mis datos personales. ¿Qué información mía conservan y con qué finalidad?
+
+Si mis datos quedaron expuestos, por favor indiquen cuáles fueron, qué medidas tomaron y qué pasos me recomiendan seguir.
+
+Gracias por confirmar la recepción de esta solicitud.`;
+---
+
+<section class="request" aria-labelledby="solicitud">
+  <h2 id="solicitud">Pregunta si tus datos están entre los afectados</h2>
+  <p>
+    Busca el contacto de privacidad en la web oficial de la organización. Puedes
+    adaptar este mensaje y enviarlo por ese canal.
+  </p>
+  <blockquote id="modelo">{message}</blockquote>
+  <button class="btn" id="copiar-modelo" type="button" hidden>
+    <Copy size={16} /> <span aria-live="polite">Copiar mensaje</span>
+  </button>
+  <p>
+    Guarda una copia de la respuesta. Para hacer una solicitud formal o
+    presentar una denuncia ante la Superintendencia de Protección de Datos
+    Personales, consulta <a href="/derechos">tus derechos en Ecuador</a>.
+  </p>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#copiar-modelo")!;
+  const model = document.querySelector("#modelo")!;
+  const label = button.querySelector("span")!;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(model.textContent.trim());
+      label.textContent = "Mensaje copiado";
+    } catch {
+      window.getSelection()?.selectAllChildren(model);
+      label.textContent = "Copia el texto seleccionado";
+    }
+  });
+</script>
+<style>
+  blockquote {
+    white-space: pre-line;
+    margin: 20px 0 14px;
+    padding: 20px 24px;
+    background: var(--light);
+    border-left: 3px solid var(--red);
+    line-height: 1.65;
+    user-select: all;
+  }
+  button[hidden] {
+    display: none;
+  }
+</style>

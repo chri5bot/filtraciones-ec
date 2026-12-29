@@ -1,37 +1,79 @@
 ---
 import Layout from "../../components/Layout.astro";
-import { guides } from "../../../lib/guias.mjs";
-import { meta, schemaGraph } from "../../../lib/seo.mjs";
-import { Crumbs, External, More } from "../../components/ui";
-import { absolute } from "../../../lib/shared.mjs";
+import GuideRequest from "../../components/GuideRequest.astro";
+import { guides, mencionaDatos } from "../../../lib/guias.mjs";
+import { casos } from "../../../lib/store.mjs";
+import { fecha, filtraciones } from "../../../lib/shared.mjs";
+import { meta } from "../../../lib/seo.mjs";
+import { External, More } from "../../components/ui";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import "../../styles/guias.css";
 const g = guides.find((x) => x.id === Astro.params.slug);
 if (!g) return Astro.rewrite("/404");
+const related = (await casos()).filter((c) => mencionaDatos(c, g));
 const metadata = meta(g.title, g.summary, "/guias/" + g.id);
 ---
 
 <Layout {metadata}>
-  <article class="wrap narrow">
-    <Crumbs href="/guias" section="Qué hacer" label={g.name} />
+  <article class="wrap guide">
+    <a class="guide-back" href="/guias">
+      <ArrowLeft size={17} /> Todas las guías
+    </a>
     <h1>{g.title}</h1>
     <p class="lead">{g.summary}</p>
-    <div class="article block">
-      {g.steps.map(([t, p], i) => (
-        <section>
-          <h2>
-            <em>0{i + 1}.</em> {t}
-          </h2>
-          <p>{p}</p>
-        </section>
-      ))}
-      <div class="panel">
-        <h3>Para saber más</h3>
-        {g.links.map(([name, url]) => (
-          <div>
-            <External href={url}>{name}</External>
-          </div>
+    <section>
+      <h2>Qué hacer ahora</h2>
+      <ol class="guide-steps">
+        {g.steps.map(([title, body]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </li>
         ))}
-      </div>
-      <More href="/guias">Ver todas las guías</More>
-    </div>
+      </ol>
+      {g.id === "cedula" && (
+        <More href="/guias/credito-fraudulento">
+          ¿Aparece una deuda que no reconoces?
+        </More>
+      )}
+    </section>
+    <section>
+      <h2>Recursos útiles</h2>
+      {g.links.map(([name, url]) => (
+        <p>
+          {url.startsWith("/") ? (
+            <a href={url}>{name}</a>
+          ) : (
+            <External href={url}>{name}</External>
+          )}
+        </p>
+      ))}
+    </section>
+    <GuideRequest />
+    {related.length > 0 && (
+      <section>
+        <h2>Reportes relacionados</h2>
+        <p>
+          Estos casos mencionan datos de este tipo. Revisa el estado de cada
+          filtración.
+        </p>
+        <ul class="guide-list">
+          {related.map((c) => (
+            <li>
+              <a href={"/casos/" + c.id}>
+                <span>
+                  <strong>{c.nombre}</strong>
+                  <small>
+                    {fecha(c.fecha)} · {filtraciones[c.filtracion]}
+                  </small>
+                </span>
+                <ArrowRight size={19} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <More href="/guias">Ver todas las guías</More>
   </article>
 </Layout>
