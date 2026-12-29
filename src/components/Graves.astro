@@ -1,12 +1,12 @@
 ---
 import { Entity, Risk } from "./ui";
 import { fecha } from "../../lib/shared.mjs";
-const { featured } = Astro.props;
+const { featured, dias } = Astro.props;
 ---
 
 {featured.length > 0 && (
   <section class="graves" aria-labelledby="graves">
-    <h2 id="graves">Últimas filtraciones documentadas</h2>
+    <h2 id="graves">Filtraciones documentadas de los últimos {dias} días</h2>
     <div class="tira">
       {featured.map((c) => (
         <a class="grave" href={"/casos/" + c.id}>

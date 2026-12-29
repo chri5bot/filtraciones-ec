@@ -1,7 +1,7 @@
 ---
 import Observatorio from "../components/Observatorio.astro";
 import Avisos from "../components/Avisos.astro";
-import { abierto, etiqueta } from "../../lib/shared.mjs";
+import { abierto, diasEC, etiqueta } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
@@ -23,8 +23,15 @@ const alertas = investigaciones.filter((c) => c.riesgo === "critico");
 const otrasInvestigaciones = investigaciones.filter(
   (c) => c.riesgo !== "critico",
 );
+const diasDestacados = 90;
+const hoy = diasEC();
+const desde = new Date(Date.parse(hoy) - diasDestacados * 86_400_000)
+  .toISOString()
+  .slice(0, 10);
 const featured = rows
-  .filter((c) => c.filtracion === "documentada")
+  .filter(
+    (c) => c.filtracion === "documentada" && c.fecha >= desde && c.fecha <= hoy,
+  )
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
   .slice(0, 4);
 const entities = new Set(
@@ -93,7 +100,7 @@ const json = schemaGraph([
       </a>
     </section>
     <Observatorio {alertas} />
-    <Graves featured={featured} />
+    <Graves featured={featured} dias={diasDestacados} />
     {otrasInvestigaciones.length > 0 && (
       <section class="pulse">
         <h2>Investigaciones en desarrollo</h2>

@@ -78,7 +78,22 @@ const { chromium } = require("playwright"),
     let search = page.getByRole("searchbox"),
       cases = page.locator(".grid.item");
     assert.equal(await cases.count(), 26);
-    assert.equal(await page.locator(".grave").count(), 4);
+    const all = (await (await get("/api/casos")).json()).casos;
+    const { diasEC } = await import("../lib/shared.mjs");
+    const hoy = Date.parse(diasEC());
+    const recientes = all
+      .filter((c) => {
+        const dias = (hoy - Date.parse(c.fecha)) / 86_400_000;
+        return c.filtracion === "documentada" && dias >= 0 && dias <= 90;
+      })
+      .slice(0, 4)
+      .map((c) => "/casos/" + c.id);
+    assert.deepEqual(
+      await page
+        .locator(".grave")
+        .evaluateAll((cards) => cards.map((card) => card.getAttribute("href"))),
+      recientes,
+    );
     await page.getByRole("button", { name: "Menú", exact: true }).click();
     await page
       .getByRole("dialog")
@@ -184,7 +199,6 @@ const { chromium } = require("playwright"),
       "/api/casos/registro-civil-2026",
     ])
       await get(url);
-    const all = (await (await get("/api/casos")).json()).casos;
     const sitemap = await (await get("/sitemap.xml")).text();
     assert.equal(all.length, 26);
     for (const c of all) {
