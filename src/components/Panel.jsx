@@ -1,3 +1,4 @@
+import Vistas from "./Vistas";
 import { roles } from "../../lib/observatorio.mjs";
 import { useState, useRef } from "react";
 import {
@@ -165,6 +166,7 @@ export default function Panel() {
         </div>
         {error && <p role="alert">{error}</p>}
         {msg && <p role="status">{msg}</p>}
+        <Vistas action={action} casos={state.casos} />
         <section>
           <h2>Monitor de noticias</h2>
           <p>

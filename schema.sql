@@ -10,3 +10,11 @@ CREATE OR REPLACE FUNCTION historial() RETURNS trigger LANGUAGE plpgsql AS $$ BE
 CREATE OR REPLACE TRIGGER cambios BEFORE UPDATE ON casos FOR EACH ROW EXECUTE FUNCTION historial();
 CREATE TABLE IF NOT EXISTS monitor_estado (id smallint PRIMARY KEY CHECK (id=1), resumen jsonb NOT NULL);
 CREATE TABLE IF NOT EXISTS avisos_push (endpoint text PRIMARY KEY, keys jsonb NOT NULL, desde timestamptz NOT NULL DEFAULT now());
+
+CREATE TABLE IF NOT EXISTS vistas_minuto (
+  minuto timestamptz NOT NULL,
+  pagina text NOT NULL CHECK (length(pagina) BETWEEN 1 AND 140),
+  origen text NOT NULL CHECK (length(origen) BETWEEN 1 AND 24),
+  vistas bigint NOT NULL DEFAULT 1 CHECK (vistas > 0),
+  PRIMARY KEY (minuto, pagina, origen)
+);

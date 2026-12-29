@@ -274,3 +274,33 @@ test("Las suscripciones admiten solo destinos de proveedores push", async () => 
   ])
     assert.equal(validSubscription({ endpoint, keys }), false);
 });
+test("El contador solo admite páginas firmadas, categorías conocidas y orígenes propios", async () => {
+  const { sello, validaVista, origenPermitido } =
+    await import("../lib/vistas.mjs");
+  const old = process.env.CRON_SECRET;
+  try {
+    process.env.CRON_SECRET = "test".repeat(12);
+    const data = {
+      pagina: "/casos/ejemplo",
+      sello: sello("/casos/ejemplo"),
+      origen: "directo",
+    };
+    assert.ok(validaVista(data));
+    assert.equal(sello("/editor"), null);
+    assert.equal(sello("/?q=privado"), null);
+    assert.equal(validaVista({ ...data, sello: sello(data.pagina, 0) }), false);
+    assert.equal(validaVista({ ...data, pagina: "/" }), false);
+    assert.equal(validaVista({ ...data, origen: "otro.test" }), false);
+    assert.equal(
+      origenPermitido(
+        new Request("https://filtraciones.ec/api/vista", {
+          headers: { origin: "https://otro.test" },
+        }),
+      ),
+      false,
+    );
+  } finally {
+    if (old === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = old;
+  }
+});

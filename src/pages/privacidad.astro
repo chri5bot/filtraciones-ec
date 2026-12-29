@@ -39,16 +39,39 @@ const metadata = meta(
         usados como fuentes de fichas publicadas.
       </p>
     </section>
+    <section>
+      <h2>Contador de páginas</h2>
+      <p>
+        Para conocer el uso del registro, contamos cada carga visible, incluidas
+        las recargas. En Neon agrupamos las vistas por minuto, página pública y
+        categoría de origen, como Google o navegación interna. Este contador no
+        utiliza cookies ni guarda direcciones IP, identificadores personales,
+        enlaces de procedencia completos o búsquedas. Los totales se depuran dos
+        veces al día al superar 32 días.
+      </p>
+    </section>
     {process.env.GA_MEASUREMENT_ID && (
       <section id="analitica">
-        <h2>Analítica opcional</h2>
+        <h2>Google Analytics y cookies</h2>
         <p>
-          Si aceptas, Google Analytics 4 usa cookies para medir visitas, páginas
-          consultadas, origen del tráfico y acciones como compartir o descargar
-          el registro. Google recibe información técnica del navegador.
-          Excluimos los parámetros de la URL, las búsquedas escritas y el
-          contenido de formularios. Desactivamos las funciones publicitarias.
-          Guardamos tu elección en este navegador.
+          Google Analytics 4 recibe señales de actividad desde la primera
+          visita, incluso si rechazas las cookies. Mientras no aceptes, la
+          etiqueta funciona sin leer ni escribir cookies de analítica. Google
+          recibe información técnica de la conexión y puede usar las señales
+          para estimar el tráfico.
+        </p>
+        <p>
+          Si aceptas, las cookies permiten relacionar páginas vistas y sesiones.
+          Medimos acciones como compartir, filtrar o descargar sin incluir lo
+          que escribes en el buscador o los formularios. Enviamos la dirección
+          canónica sin parámetros. Las funciones publicitarias están
+          desactivadas. Tu elección se guarda en este navegador y puedes
+          modificarla aquí.
+        </p>
+        <p>
+          <a href="https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=es">
+            Cómo funciona el modo de consentimiento de Google
+          </a>
         </p>
         <button id="analytics-settings" class="btn" hidden>
           Cambiar mi elección

@@ -53,6 +53,6 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
       <slot />
     </main>
     <Footer />
-    {!metadata.robots && <Analytics />}
+    {!metadata.robots && <Analytics pagina={new URL(canonical).pathname} />}
   </body>
 </html>

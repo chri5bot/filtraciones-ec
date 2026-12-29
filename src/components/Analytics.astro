@@ -1,7 +1,16 @@
 ---
+import { sello } from "../../lib/vistas.mjs";
+const { pagina } = Astro.props;
+const token =
+  process.env.DATABASE_URL && process.env.VERCEL_ENV === "production"
+    ? sello(pagina)
+    : null;
 const id = process.env.GA_MEASUREMENT_ID?.trim();
 ---
 
+{token && (
+  <span hidden id="vista-publica" data-pagina={pagina} data-sello={token} />
+)}
 {id && /^G-[A-Z0-9]{6,16}$/.test(id) && (
   <aside
     id="analytics-choice"
@@ -10,7 +19,8 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
     hidden
   >
     <p>
-      ¿Nos permites usar cookies de Google Analytics para medir las visitas?{" "}
+      Contamos páginas vistas sin cookies. Google Analytics recibe señales sin
+      cookies. ¿Aceptas cookies para medir también sesiones?{" "}
       <a href="/privacidad#analitica">Más información</a>
     </p>
     <div>
@@ -25,55 +35,88 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
 )}
 <script is:inline>
   (() => {
+    const vista = document.getElementById("vista-publica");
     const panel = document.getElementById("analytics-choice");
+    let host = "";
+    try {
+      host = new URL(document.referrer).hostname;
+    } catch {}
+    const channels = {
+      interno: [location.hostname],
+      google: ["google.com", "google.com.ec", "google.es"],
+      x: ["t.co", "x.com", "twitter.com"],
+      facebook: ["facebook.com", "fb.com"],
+      instagram: ["instagram.com"],
+      whatsapp: ["whatsapp.com", "wa.me"],
+      telegram: ["telegram.org", "t.me"],
+      linkedin: ["linkedin.com", "lnkd.in"],
+    };
+    const origen = host
+      ? (Object.entries(channels).find(([, domains]) =>
+          domains.some((d) => host === d || host.endsWith("." + d)),
+        )?.[0] ?? "otros")
+      : "directo";
+    function contar() {
+      if (document.visibilityState !== "visible") return;
+      document.removeEventListener("visibilitychange", contar);
+      const { pagina, sello } = vista.dataset;
+      fetch("/api/vista", {
+        method: "POST",
+        credentials: "omit",
+        referrerPolicy: "strict-origin",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pagina, origen, sello }),
+      }).catch(() => {});
+    }
+    if (vista) {
+      document.addEventListener("visibilitychange", contar);
+      contar();
+    }
     if (!panel) return;
     const id = panel.dataset.id,
       key = "analitica-v1";
-    let active = false,
-      choice;
+    let choice;
     try {
       choice = localStorage.getItem(key);
     } catch {}
-    function start() {
-      if (active) return;
-      active = true;
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
-      window.addEventListener("push-subscribed", () =>
-        gtag("event", "subscribe_push"),
-      );
-      document.querySelector("#registro")?.addEventListener("change", (e) => {
-        if (e.target.tagName === "SELECT") gtag("event", "registry_filter");
-      });
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "granted",
-      });
-      gtag("js", new Date());
-      let ref = "";
-      try {
-        ref = new URL(document.referrer).origin + "/";
-      } catch {}
-      gtag("config", id, {
-        page_location: document
-          .querySelector('link[rel="canonical"]')
-          .href.split(/[?#]/)[0],
-        page_referrer: ref,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        cookie_domain: location.hostname,
-      });
-      const tag = document.createElement("script");
-      tag.async = true;
-      tag.referrerPolicy = "no-referrer";
-      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-      document.head.append(tag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
     }
+    window.gtag = gtag;
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: choice === "si" ? "granted" : "denied",
+    });
+    gtag("set", "ads_data_redaction", true);
+    const ref = channels[origen]?.[0];
+    // Consent-mode pings also use global page fields before destination config.
+    gtag("set", {
+      page_location: document
+        .querySelector('link[rel="canonical"]')
+        .href.split(/[?#]/)[0],
+      page_referrer: ref ? "https://" + ref + "/" : "",
+    });
+    gtag("js", new Date());
+    gtag("config", id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_domain: location.hostname,
+    });
+    window.addEventListener("push-subscribed", () =>
+      gtag("event", "subscribe_push"),
+    );
+    document.querySelector("#registro")?.addEventListener("change", (e) => {
+      if (e.target.tagName === "SELECT") gtag("event", "registry_filter");
+    });
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.referrerPolicy = "no-referrer";
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.append(tag);
     const settings = document.querySelector("#analytics-settings");
     if (settings) {
       settings.hidden = false;
@@ -89,17 +132,20 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
           localStorage.setItem(key, value);
         } catch {}
         panel.hidden = true;
-        if (value === "si") start();
-        else if (active) {
-          window["ga-disable-" + id] = true;
-          for (const name of ["_ga", "_ga_" + id.slice(2)])
+        if (value !== choice) {
+          gtag("consent", "update", {
+            analytics_storage: value === "si" ? "granted" : "denied",
+          });
+          choice = value;
+        }
+        if (value === "no") {
+          for (const name of ["_ga", "_ga_" + id.slice(2)]) {
             document.cookie =
               name + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
-          location.reload();
+          }
         }
       };
-    if (choice === "si") start();
-    else if (choice !== "no") panel.hidden = false;
+    if (choice !== "no" && choice !== "si") panel.hidden = false;
   })();
 </script>
 <style>
