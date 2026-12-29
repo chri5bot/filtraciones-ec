@@ -1,4 +1,5 @@
 ---
+import SourceLogo from "../components/SourceLogo.astro";
 import Layout from "../components/Layout.astro";
 import { fecha } from "../../lib/shared.mjs";
 import { otros } from "../../lib/revision.mjs";
@@ -179,7 +180,10 @@ const metadata = meta(
           ],
         ].map(([a, b]) => (
           <div>
-            <External href={b}>{a}</External>
+            <External href={b}>
+              <SourceLogo href={b} />
+              {a}
+            </External>
           </div>
         ))}
       </div>

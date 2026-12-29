@@ -1,4 +1,5 @@
 ---
+import SourceLogo from "../../components/SourceLogo.astro";
 import Seguimiento from "../../components/Seguimiento.astro";
 import { cambios } from "../../../lib/store.mjs";
 import { entidadSlug } from "../../../lib/shared.mjs";
@@ -148,6 +149,7 @@ const json = schemaGraph([
                           aria-label={`Fuente ${f.numero}, ${f.medio}. ${f.titulo}`}
                         >
                           <span>{f.numero}</span>
+                          <SourceLogo href={url} medio={f.medio} size={16} />
                           {f.medio}
                           <ArrowUpRight size={14} />
                         </a>
@@ -176,6 +178,11 @@ const json = schemaGraph([
                   <time datetime={h.fecha}>{fecha(h.fecha, true)}</time>
                   <p>{h.hecho}</p>
                   <External href={h.url}>
+                    <SourceLogo
+                      href={h.url}
+                      medio={fuentes.get(h.url)?.medio}
+                      size={16}
+                    />
                     {fuentes.get(h.url)?.medio ?? "Consultar fuente"}
                   </External>
                 </li>
@@ -212,6 +219,7 @@ const json = schemaGraph([
               rel="noopener noreferrer"
             >
               <b>
+                <SourceLogo href={f.url} medio={f.medio} />
                 {i + 1}. {f.medio} <ArrowUpRight size={15} />
               </b>
               <span>{f.titulo}</span>

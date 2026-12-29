@@ -1,0 +1,45 @@
+---
+import { Globe } from "lucide-react";
+
+const logos: Record<string, string> = {
+  "comunicacion.gob.ec": "fuentes/comunicacion.gob.ec.png",
+  "ecuavisa.com": "fuentes/ecuavisa.com.png",
+  "elcomercio.com": "fuentes/elcomercio.com.png",
+  "eltelegrafo.com.ec": "fuentes/eltelegrafo.com.ec.png",
+  "eluniverso.com": "fuentes/eluniverso.com.png",
+  "enfoquec.com": "fuentes/enfoquec.com.png",
+  "eset.com": "fuentes/eset.com.png",
+  "expreso.ec": "fuentes/expreso.ec.png",
+  "extra.ec": "fuentes/extra.ec.png",
+  "fiscalia.gob.ec": "fuentes/fiscalia.gob.ec.png",
+  "gk.city": "fuentes/gk.city.png",
+  "guayaquil.gob.ec": "fuentes/guayaquil.gob.ec.png",
+  "lahora.com.ec": "fuentes/lahora.com.ec.png",
+  "primicias.ec": "fuentes/primicias.ec.png",
+  "radiocentro.com.ec": "fuentes/radiocentro.com.ec.jpg",
+  "radiopichincha.com": "fuentes/radiopichincha.com.png",
+  "spdp.gob.ec": "fuentes/spdp.gob.ec.png",
+  "telecomunicaciones.gob.ec": "fuentes/telecomunicaciones.gob.ec.png",
+  "univie.ac.at": "fuentes/univie.ac.at.png",
+  "vistazo.com": "fuentes/vistazo.com.png",
+  "about.fb.com": "facebook.png",
+  "nestle.com": "nestle.png",
+  "nestle.com.ec": "nestle.png",
+  "registrocivil.gob.ec": "registro.png",
+};
+const { href, medio, size = 20 } = Astro.props;
+const domain = new URL(href).hostname.replace(/^www\./, "");
+const logo = medio === "CACPE Pastaza" ? "cacpe-pastaza.png" : logos[domain];
+---
+
+{logo ? (
+  <img
+    class="orgLogo"
+    src={"/logos/" + logo}
+    width={size}
+    height={size}
+    alt=""
+  />
+) : (
+  <Globe size={size} aria-hidden="true" />
+)}
