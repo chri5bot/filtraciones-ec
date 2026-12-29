@@ -29,6 +29,7 @@ const { chromium } = require("playwright"),
       assert.equal(r.status(), status, path);
       return r;
     };
+    assert.equal((await ctx.request.get("/cronologia")).status(), 404);
     for (let path of [
       "/",
       "/filtraciones",
@@ -49,7 +50,6 @@ const { chromium } = require("playwright"),
       "/privacidad",
       "/derechos",
       "/orientacion",
-      "/cronologia",
       "/instituciones/registro-civil",
       "/guias/biometria",
     ]) {
