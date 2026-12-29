@@ -39,6 +39,22 @@ const metadata = meta(
         usados como fuentes de fichas publicadas.
       </p>
     </section>
+    {process.env.GA_MEASUREMENT_ID && (
+      <section id="analitica">
+        <h2>Analítica opcional</h2>
+        <p>
+          Si aceptas, Google Analytics 4 usa cookies para medir visitas, páginas
+          consultadas, origen del tráfico y acciones como compartir o descargar
+          el registro. Google recibe información técnica del navegador.
+          Excluimos los parámetros de la URL, las búsquedas escritas y el
+          contenido de formularios. Desactivamos las funciones publicitarias.
+          Guardamos tu elección en este navegador.
+        </p>
+        <button id="analytics-settings" class="btn" hidden>
+          Cambiar mi elección
+        </button>
+      </section>
+    )}
     <section>
       <h2>Datos técnicos</h2>
       <p>

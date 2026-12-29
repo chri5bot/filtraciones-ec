@@ -2,6 +2,7 @@
 import "../styles/style.css";
 import "../styles/registro.css";
 import "../styles/observatorio.css";
+import Analytics from "./Analytics.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import { marca, descripcion, absolute } from "../../lib/shared.mjs";
@@ -52,5 +53,6 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
       <slot />
     </main>
     <Footer />
+    {!metadata.robots && <Analytics />}
   </body>
 </html>

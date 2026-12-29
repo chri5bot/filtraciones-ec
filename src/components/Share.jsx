@@ -11,9 +11,11 @@ export default function Share() {
           try {
             if (navigator.share) {
               await navigator.share({ title: document.title, url });
+              window.gtag?.("event", "share", { method: "native" });
               return;
             }
             await navigator.clipboard.writeText(url);
+            window.gtag?.("event", "share", { method: "clipboard" });
             set("ok");
             setTimeout(() => set(""), 2600);
           } catch (e) {

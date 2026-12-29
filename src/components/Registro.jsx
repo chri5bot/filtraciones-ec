@@ -76,7 +76,16 @@ export default function Registro({ rows, entities, guides }) {
   }
   const base = filtrar(rows, { q, riesgo, anio, orden, incidente }),
     list = base.filter((c) => !filtracion || filtracion === c.filtracion);
+  useEffect(() => {
+    if (!q.trim()) return;
+    const timer = setTimeout(
+      () => window.gtag?.("event", "registry_search"),
+      900,
+    );
+    return () => clearTimeout(timer);
+  }, [q]);
   function download() {
+    window.gtag?.("event", "download_csv");
     const a = document.createElement("a");
     a.download = "filtraciones-ec.csv";
     a.href = URL.createObjectURL(

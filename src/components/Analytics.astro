@@ -1,0 +1,142 @@
+---
+const id = process.env.GA_MEASUREMENT_ID?.trim();
+---
+
+{id && /^G-[A-Z0-9]{6,16}$/.test(id) && (
+  <aside
+    id="analytics-choice"
+    data-id={id}
+    aria-label="Preferencias de analítica"
+    hidden
+  >
+    <p>
+      ¿Nos permites usar cookies de Google Analytics para medir las visitas?{" "}
+      <a href="/privacidad#analitica">Más información</a>
+    </p>
+    <div>
+      <button type="button" data-allow="no">
+        Rechazar
+      </button>
+      <button type="button" data-allow="si">
+        Aceptar
+      </button>
+    </div>
+  </aside>
+)}
+<script is:inline>
+  (() => {
+    const panel = document.getElementById("analytics-choice");
+    if (!panel) return;
+    const id = panel.dataset.id,
+      key = "analitica-v1";
+    let active = false,
+      choice;
+    try {
+      choice = localStorage.getItem(key);
+    } catch {}
+    function start() {
+      if (active) return;
+      active = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      window.addEventListener("push-subscribed", () =>
+        gtag("event", "subscribe_push"),
+      );
+      document.querySelector("#registro")?.addEventListener("change", (e) => {
+        if (e.target.tagName === "SELECT") gtag("event", "registry_filter");
+      });
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "granted",
+      });
+      gtag("js", new Date());
+      let ref = "";
+      try {
+        ref = new URL(document.referrer).origin + "/";
+      } catch {}
+      gtag("config", id, {
+        page_location: document
+          .querySelector('link[rel="canonical"]')
+          .href.split(/[?#]/)[0],
+        page_referrer: ref,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_domain: location.hostname,
+      });
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.referrerPolicy = "no-referrer";
+      tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.append(tag);
+    }
+    const settings = document.querySelector("#analytics-settings");
+    if (settings) {
+      settings.hidden = false;
+      settings.onclick = () => {
+        panel.hidden = false;
+        panel.querySelector("button").focus();
+      };
+    }
+    for (const btn of panel.querySelectorAll("button"))
+      btn.onclick = () => {
+        const value = btn.dataset.allow;
+        try {
+          localStorage.setItem(key, value);
+        } catch {}
+        panel.hidden = true;
+        if (value === "si") start();
+        else if (active) {
+          window["ga-disable-" + id] = true;
+          for (const name of ["_ga", "_ga_" + id.slice(2)])
+            document.cookie =
+              name + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
+          location.reload();
+        }
+      };
+    if (choice === "si") start();
+    else if (choice !== "no") panel.hidden = false;
+  })();
+</script>
+<style>
+  #analytics-choice:not([hidden]) {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: var(--light);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 6px 36px #0002;
+    padding: 16px 20px;
+    width: min(740px, 94vw);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  p {
+    flex: 1 1 300px;
+    font-size: 14px;
+    color: inherit;
+  }
+  div {
+    display: flex;
+    gap: 8px;
+  }
+  button {
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    padding: 9px 14px;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--light);
+  }
+</style>
