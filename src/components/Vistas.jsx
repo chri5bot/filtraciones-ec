@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 const labels = {
   directo: "Directo o desconocido",
   interno: "Navegación interna",
@@ -31,7 +31,62 @@ function Serie({ titulo, datos, nombres = {} }) {
     </div>
   );
 }
-function Presencia({ action }) {
+function Tendencia({ horas, dias }) {
+  const [daily, setDaily] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const series = daily ? dias : horas;
+  if (!series?.length) return null;
+  const max = Math.max(1, ...series.map((x) => x.total));
+  const point = series[selected] ?? series.at(-1);
+  return (
+    <div className="vistasSerie">
+      <div className="deskHead">
+        <h3>Evolución de vistas</h3>
+        <div className="deskFilters">
+          {["24 horas", "30 días"].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={daily === !!i}
+              onClick={() => {
+                setDaily(!!i);
+                setSelected(null);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="trendValue">
+        {point.etiqueta} ·{" "}
+        <b>
+          {point.total.toLocaleString("es-EC")}{" "}
+          {point.total === 1 ? "vista" : "vistas"}
+        </b>
+      </p>
+      <div className="trendPlot" onMouseLeave={() => setSelected(null)}>
+        {series.map(({ etiqueta, total }, i) => (
+          <button
+            key={etiqueta}
+            aria-label={etiqueta + ", vistas: " + total}
+            onFocus={() => setSelected(i)}
+            onClick={() => setSelected(i)}
+            onMouseEnter={() => setSelected(i)}
+            aria-pressed={i === (selected ?? series.length - 1)}
+          >
+            <span style={{ height: (100 * total) / max + "%" }} />
+          </button>
+        ))}
+      </div>
+      <div className="trendLabels" aria-hidden="true">
+        <span>{series[0].etiqueta}</span>
+        <span>{series.at(-1).etiqueta}</span>
+      </div>
+    </div>
+  );
+}
+
+export function Presencia({ action }) {
   const [total, setTotal] = useState();
   useEffect(() => {
     let active = true;
@@ -77,7 +132,7 @@ export default function Vistas({ action, casos }) {
       .filter((c) => c.visible)
       .map(({ ficha: c }) => ["/casos/" + c.id, c.nombre + " · " + c.titulo]),
   );
-  async function cargar() {
+  const cargar = useCallback(async () => {
     busy(true);
     warn(false);
     try {
@@ -87,21 +142,19 @@ export default function Vistas({ action, casos }) {
     } finally {
       busy(false);
     }
-  }
+  }, [action]);
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
   return (
     <section id="vistas">
-      <Presencia action={action} />
       <h2>Páginas vistas</h2>
       <p>
         Cada carga visible cuenta una vez. Las recargas suman otra vista. No
         identificamos personas. Hora de Ecuador continental.
       </p>
       <button className="btn" disabled={loading} onClick={cargar}>
-        {loading
-          ? "Consultando…"
-          : data
-            ? "Actualizar vistas"
-            : "Ver estadísticas privadas"}
+        {loading ? "Consultando…" : data ? "Actualizar vistas" : "Reintentar"}
       </button>
       {error && <p role="alert">No se pudieron consultar las vistas.</p>}
       {data && (
@@ -122,6 +175,7 @@ export default function Vistas({ action, casos }) {
               </div>
             ))}
           </div>
+          <Tendencia horas={data.horas} dias={data.dias} />
           <div className="vistasGrid">
             <Serie
               titulo="Casos más vistos · 30 días"

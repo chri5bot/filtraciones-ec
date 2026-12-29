@@ -101,10 +101,10 @@ const { chromium } = require("playwright"),
     await p.getByText("Entrar", { exact: true }).click();
     await p.getByText("Usuarios en línea").waitFor();
     assert.equal(await p.locator(".presencia strong").innerText(), "7");
-    await p.getByText("Ver estadísticas privadas").click();
+    await p.getByRole("button", { name: "Estadísticas", exact: true }).click();
     await p.getByText("Directo o desconocido").waitFor();
     await p.getByText("Ver evolución por hora y día").click();
-    await p.getByText("01/01 12:00").waitFor();
+    await p.locator("details").getByText("01/01 12:00").waitFor();
     assert.equal(
       await p.locator("#vistas").evaluate((el) => el.scrollWidth <= innerWidth),
       true,
