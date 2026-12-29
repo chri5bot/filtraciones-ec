@@ -1,12 +1,6 @@
-<p align="center">
-  <img src="public/icon-192.png" width="88" height="88" alt="">
-</p>
+[![Filtraciones EC · Casos y alertas por año y últimas fichas del registro de Ecuador](.github/portada.png)](https://filtraciones.ec/)
 
 <h1 align="center">Filtraciones EC</h1>
-
-<p align="center">
-  Registro ciudadano independiente de incidentes y filtraciones de datos en Ecuador.
-</p>
 
 <p align="center">
   Diseño basado en <strong><a href="https://github.com/midudev/brechas.es">brechas.es</a></strong>
