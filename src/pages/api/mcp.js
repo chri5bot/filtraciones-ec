@@ -26,6 +26,11 @@ const tool = {
   },
   annotations: { readOnlyHint: true, destructiveHint: false },
 };
+// Streamable HTTP exige 405 si no hay canal SSE ni sesiones. Con 404 el cliente registra un error.
+const soloPost = () =>
+  new Response(null, { status: 405, headers: { Allow: "POST" } });
+export const GET = soloPost;
+export const DELETE = soloPost;
 export async function POST({ request: req }) {
   const origin = req.headers.get("origin");
   if (origin && new URL(req.url).origin !== origin)
