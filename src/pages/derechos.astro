@@ -30,6 +30,7 @@ const base =
         Derecho{" "}
         <select id="tipo">
           <option>Acceso</option>
+          <option>Rectificación</option>
           <option>Eliminación</option>
         </select>
       </label>
@@ -46,12 +47,33 @@ const base =
         Descargar solicitud (.txt)
       </button>
       <p>
+        La ley da a la organización un plazo de 15 días para atender el acceso,
+        la rectificación o la eliminación (artículos 13, 14 y 15). También fija
+        un término de 10 días para contestar los requerimientos de los titulares
+        (artículo 62). La solicitud es gratuita.
+      </p>
+      <p>
         <External href={base + "acceso/"}>Derecho de acceso</External> ·{" "}
+        <External href={base + "rectificacion-y-actualizacion/"}>
+          Derecho de rectificación
+        </External>{" "}
+        ·{" "}
         <External href={base + "eliminacion/"}>Derecho de eliminación</External>
       </p>
     </section>
     <section>
       <h2>Cómo acudir a la SPDP</h2>
+      <p>
+        Las denuncias y solicitudes se presentan por el canal digital de la
+        SPDP. El sistema genera un documento que debes firmar con una firma
+        electrónica válida. Si no tienes, puedes firmarlo a mano, digitalizarlo,
+        subirlo y conservar el original. El trámite queda presentado cuando el
+        sistema lo registra y emite la constancia de recepción, que llega a tu
+        correo.
+      </p>
+      <External href="https://www.spdp.gob.ec/wp-content/uploads/2026/10/SPSP-SPD-2026-0038-R-Reforma-Reglamento-de-Tramites-y-Denuncias-signed.pdf">
+        Resolución SPDP-SPD-2026-0038-R
+      </External>
       <h3>Denunciar un posible incumplimiento</h3>
       <p>
         Describe quién intervino, las fechas y lo sucedido. Reúne evidencias
@@ -65,8 +87,8 @@ const base =
       <h3>Pedir protección de tus derechos</h3>
       <p>
         Si ya ejerciste tu derecho ante el responsable y no recibiste respuesta
-        en el plazo aplicable o te lo negaron, revisa los supuestos del
-        formulario y adjunta tu solicitud previa y las constancias disponibles.
+        en el plazo legal o te lo negaron, revisa los supuestos del formulario y
+        adjunta tu solicitud previa y las constancias disponibles.
       </p>
       <External href="https://servicios.spdp.gob.ec/solicitud">
         Solicitar tutela ante la SPDP
@@ -118,6 +140,11 @@ const base =
   const tipo = document.querySelector<HTMLSelectElement>("#tipo"),
     dest = document.querySelector<HTMLInputElement>("#destino"),
     letter = document.querySelector(".letter");
+  const pedidos = [
+    "Solicito acceso a mis datos y conocer su origen, finalidad, fundamento jurídico, destinatarios y tiempo de conservación.",
+    "Solicito corregir o actualizar [dato inexacto o incompleto] por [dato correcto]. Adjunto [justificativo, si corresponde]. Si comunicaron el dato a otros destinatarios, infórmenles de la rectificación en el mismo plazo.",
+    "Solicito eliminar [datos específicos] por [causa aplicable y hechos que la justifican]. Si deben conservar algún dato, indiquen su fundamento y el plazo de conservación.",
+  ];
   function render() {
     letter.textContent = `[Ciudad y fecha]
 A la atención de ${dest.value.trim() || "[organización]"}
@@ -125,7 +152,7 @@ Asunto · ${tipo.value} de datos personales
 
 Yo, [nombre e identificación], en relación con [servicio o trámite], ejerzo mi derecho de ${tipo.value.toLowerCase()} conforme a la LOPDP.
 
-${tipo.selectedIndex === 0 ? "Solicito acceso a mis datos y conocer su origen, finalidad, fundamento jurídico, destinatarios y tiempo de conservación." : "Solicito eliminar [datos específicos] por [causa aplicable y hechos que la justifican]. Si deben conservar algún dato, indiquen su fundamento y el plazo de conservación."}
+${pedidos[tipo.selectedIndex]}
 
 Solicito una respuesta motivada por [canal de contacto seguro].
 
