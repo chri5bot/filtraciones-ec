@@ -70,6 +70,8 @@ const path = Astro.url.pathname;
       {links.map(([href, label, Icon]) => (
         <a
           href={href}
+          target={href === repository ? "_blank" : undefined}
+          rel={href === repository ? "noopener noreferrer" : undefined}
           aria-current={
             path === href ||
             (href === "/filtraciones"
