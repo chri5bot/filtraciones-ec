@@ -6,18 +6,33 @@ const token =
     ? sello(pagina)
     : null;
 const id = process.env.GA_MEASUREMENT_ID?.trim();
+const enabled = id && /^G-[A-Z0-9]{6,16}$/.test(id);
 ---
 
 {token && (
   <span hidden id="vista-publica" data-pagina={pagina} data-sello={token} />
 )}
-<script
-  is:inline
-  data-ga={id && /^G-[A-Z0-9]{6,16}$/.test(id) ? id : undefined}
->
+{enabled && (
+  <aside id="analytics-choice" aria-label="Cookies de analítica" hidden>
+    <p>
+      Google Analytics recibe señales sin cookies. ¿Aceptas cookies para medir
+      sesiones y visitas recurrentes?{" "}
+      <a href="/criterios#analitica">Más información</a>
+    </p>
+    <div>
+      <button type="button" data-allow="no">
+        Rechazar
+      </button>
+      <button type="button" data-allow="si">
+        Aceptar
+      </button>
+    </div>
+  </aside>
+)}
+<script is:inline data-ga={enabled ? id : undefined} data-page={pagina}>
   (() => {
     const vista = document.getElementById("vista-publica");
-    const id = document.currentScript.dataset.ga;
+    const { ga: id, page } = document.currentScript.dataset;
     let host = "";
     try {
       host = new URL(document.referrer).hostname;
@@ -55,15 +70,20 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
       contar();
     }
     if (!id) return;
-    // Remove the previous opt-in and expire only this site's GA cookies.
+    const panel = document.getElementById("analytics-choice");
+    const key = "analitica-v2";
+    let choice;
     try {
-      localStorage.removeItem("analitica-v1");
+      choice = localStorage.getItem(key);
     } catch {}
-    for (const name of ["_ga", "_ga_" + id.slice(2)]) {
-      const expired = name + "=; Max-Age=0; Path=/";
-      document.cookie = expired;
-      document.cookie = expired + "; Domain=" + location.hostname;
+    function clearCookies() {
+      for (const name of ["_ga", "_ga_" + id.slice(2)]) {
+        const expired = name + "=; Max-Age=0; Path=/";
+        document.cookie = expired;
+        document.cookie = expired + "; Domain=" + location.hostname;
+      }
     }
+    if (choice !== "si") clearCookies();
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
@@ -73,7 +93,7 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
-      analytics_storage: "denied",
+      analytics_storage: choice === "si" ? "granted" : "denied",
     });
     gtag("set", "ads_data_redaction", true);
     const ref = channels[origen]?.[0];
@@ -86,14 +106,96 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
     });
     gtag("js", new Date());
     gtag("config", id, {
+      cookie_domain: location.hostname,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
+    const settings = document.getElementById("analytics-settings");
+    if (settings) {
+      settings.hidden = false;
+      settings.onclick = () => {
+        panel.hidden = false;
+        panel.querySelector("button").focus();
+      };
+    }
+    function renderChoice() {
+      panel.hidden = choice === "si" || choice === "no";
+      if (settings)
+        settings.textContent =
+          choice === "si"
+            ? "Cookies aceptadas · Cambiar"
+            : choice === "no"
+              ? "Cookies rechazadas · Cambiar"
+              : "Configurar cookies";
+    }
+    renderChoice();
+    function apply(value) {
+      choice = value;
+      const allowed = value === "si";
+      gtag("consent", "update", {
+        analytics_storage: allowed ? "granted" : "denied",
+      });
+      if (!allowed) clearCookies();
+      renderChoice();
+    }
+    for (const button of panel.querySelectorAll("button")) {
+      button.onclick = () => {
+        const value = button.dataset.allow;
+        try {
+          localStorage.setItem(key, value);
+        } catch {}
+        apply(value);
+      };
+    }
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) apply(event.newValue);
+    });
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      try {
+        const value = localStorage.getItem(key);
+        if (value !== choice) apply(value);
+      } catch {}
+    });
+
     window.addEventListener("push-subscribed", () =>
       gtag("event", "subscribe_push"),
     );
-    document.querySelector("#registro")?.addEventListener("change", (e) => {
-      if (e.target.tagName === "SELECT") gtag("event", "registry_filter");
+    window.addEventListener("push-unsubscribed", () =>
+      gtag("event", "unsubscribe_push"),
+    );
+    document.addEventListener("copy-success", (e) => {
+      if (page === "/alertas") gtag("event", "copy_rss");
+      if (page === "/conectar")
+        gtag(
+          "event",
+          e.target.closest(".principal") ? "copy_ai_prompt" : "copy_mcp_config",
+        );
+      if (page.startsWith("/guias/") || e.target.id === "copiar-modelo")
+        gtag("event", "copy_guide_template");
+    });
+    document.addEventListener("change", ({ target }) => {
+      if (target.matches("#registro select")) gtag("event", "registry_filter");
+      if (target.matches(".insightFilters select"))
+        gtag("event", "stats_filter");
+    });
+    document.addEventListener("click", ({ target }) => {
+      if (target.closest('a[href^="/guias/"]')) gtag("event", "guide_open");
+      if (target.closest('a[href^="/feed.xml"]')) gtag("event", "rss_open");
+      if (target.closest(".chartSwitch button"))
+        gtag("event", "stats_view_change");
+      if (
+        target.closest(
+          "button.periodColumn, button.stateRow, button.rankRow, .insightFilters button",
+        )
+      )
+        gtag("event", "stats_filter");
+      if (target.closest('a[href^="https://ifttt.com/"]'))
+        gtag("event", "alert_setup_click", {
+          method: target.closest("a").pathname.includes("telegram")
+            ? "telegram"
+            : "email",
+        });
     });
     const tag = document.createElement("script");
     tag.async = true;
@@ -102,3 +204,50 @@ const id = process.env.GA_MEASUREMENT_ID?.trim();
     document.head.append(tag);
   })();
 </script>
+<style>
+  #analytics-choice:not([hidden]) {
+    position: fixed;
+    inset: auto 0 max(14px, env(safe-area-inset-bottom));
+    margin-inline: auto;
+    z-index: 1000;
+    background: var(--light, #fafaf9);
+    color: var(--ink, #19191b);
+    border: 1px solid var(--line, #ddd);
+    border-radius: 14px;
+    box-shadow: 0 6px 36px #0002;
+    padding: 16px 20px;
+    width: min(720px, calc(100% - 24px));
+    max-height: 80dvh;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font: 500 14px/1.5 var(--sans);
+  }
+  p {
+    flex: 1 1 320px;
+    font-weight: 400;
+    color: inherit;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  div {
+    display: flex;
+    flex: 1 0 auto;
+    gap: 8px;
+  }
+  button {
+    flex: 1;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    padding: 9px 14px;
+    min-height: 44px;
+  }
+  button:hover {
+    background: var(--ink, #19191b);
+    color: var(--light, #fafaf9);
+  }
+</style>

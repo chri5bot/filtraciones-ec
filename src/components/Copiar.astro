@@ -23,6 +23,7 @@ const { texto, principal = false } = Astro.props;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(code.textContent!);
+        button.dispatchEvent(new Event("copy-success", { bubbles: true }));
         label.textContent = "Copiado";
       } catch {
         window.getSelection()?.selectAllChildren(code);

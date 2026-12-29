@@ -278,18 +278,28 @@ const groups = [
       </section>
       {analytics && (
         <section id="analitica">
-          <h3>Google Analytics sin cookies</h3>
+          <h3>Google Analytics y cookies</h3>
           <p>
-            Desde la primera visita, Google Analytics 4 recibe señales de
-            actividad sin leer ni guardar cookies de analítica. Google recibe
-            información técnica de la conexión y puede usar las señales para
-            estimar el tráfico. Las funciones publicitarias están desactivadas.
+            Antes de elegir o si rechazas, Google Analytics 4 recibe señales sin
+            cookies e información técnica de la conexión para estimar el
+            tráfico. Si aceptas, Google usa cookies para medir sesiones y
+            reconocer visitas recurrentes en este navegador. La publicidad
+            permanece desactivada.
           </p>
           <p>
-            Enviamos la dirección canónica sin parámetros y medimos acciones
-            como compartir, filtrar o descargar. Excluimos el texto de las
-            búsquedas y el contenido de los formularios.
+            Medimos páginas y acciones como filtrar estadísticas, abrir guías,
+            activar alertas o copiar instrucciones. Enviamos la dirección
+            canónica sin parámetros. Excluimos el texto de búsquedas,
+            formularios y copias.
           </p>
+          <p>
+            Guardamos tu elección en este navegador. Puedes cambiarla aquí en
+            cualquier momento. Al rechazar, eliminamos las cookies de analítica
+            del sitio.
+          </p>
+          <button type="button" id="analytics-settings" hidden>
+            Configurar cookies
+          </button>
           <p>
             <a href="https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=es">
               Cómo funciona el modo de consentimiento de Google
@@ -422,3 +432,12 @@ const groups = [
   markSection();
   document.addEventListener("scroll", markSection, { passive: true });
 </script>
+
+<style>
+  #analytics-settings {
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+</style>
