@@ -1,11 +1,6 @@
-// Adaptado de midudev/brechas.es (MIT, public/brechas-LICENSE.txt)
-// Dibujadas a 18 × 12 píxeles y simplificadas a ese tamaño, por eso no llevan viewBox.
-// Aquí solo están los países que se enlazan en «En otros países».
 export type Trazo = [color: string, d: string];
 const fondo = "M0 0h18v12H0z";
 
-// Cada franja sigue un píxel por debajo de la siguiente para que no quede una línea entre ambas. Si llegara
-// hasta el final, su color asomaría en las esquinas redondeadas.
 const franjas = (
   total: number,
   colores: string[],
