@@ -33,6 +33,16 @@ const sections = [
     ],
   },
 ];
+
+/** Registros hermanos: el original y las ediciones de otros países. */
+const otrosPaises = [
+  ["España", "brechas.es", "https://brechas.es/"],
+  ["México", "Brechas México", "https://brechasmexico.com/"],
+  ["Uruguay", "Brechas Uruguay", "https://brechasuy.com/"],
+  ["Argentina", "brechasar.com", "https://brechasar.com/"],
+  ["Suiza", "Datenlecks Schweiz", "https://datenlecks.ch/"],
+  ["Colombia", "Brechas Colombia", "https://brechas.co/"],
+];
 ---
 
 <footer>
@@ -84,6 +94,18 @@ const sections = [
         </div>
       </nav>
     </div>
+    <nav class="otros-paises" aria-labelledby="otros-paises-titulo">
+      <h2 id="otros-paises-titulo">En otros países</h2>
+      <ul>
+        {otrosPaises.map(([pais, nombre, url]) => (
+          <li>
+            <a href={url}>
+              <span class="pais">{pais}</span> {nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div class="colophon">
       <div>
         Basado en <a href="https://brechas.es/">brechas.es</a> de midudev (
@@ -171,6 +193,39 @@ const sections = [
     color: var(--ink);
     min-width: 40px;
     min-height: 44px;
+  }
+  .otros-paises {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 4px 28px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .otros-paises h2 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .otros-paises ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    width: 100%;
+  }
+  .otros-paises a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    color: var(--muted);
+  }
+  .otros-paises .pais {
+    color: var(--ink);
+    font-weight: 600;
   }
   .colophon {
     display: flex;
