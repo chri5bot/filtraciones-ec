@@ -1,0 +1,16 @@
+---
+import { banderas } from "../../lib/banderas";
+
+interface Props {
+  pais: string;
+}
+const trazos = banderas[Astro.props.pais];
+---
+
+{trazos && (
+  <svg class="bandera" aria-hidden="true">
+    {trazos.map(([color, d]) => (
+      <path fill={color} d={d} />
+    ))}
+  </svg>
+)}

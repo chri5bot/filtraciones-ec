@@ -2,6 +2,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import Huella from "./Huella.astro";
 import Brand from "./Brand.astro";
+import Bandera from "./Bandera.astro";
 
 import { repository } from "../../lib/shared.mjs";
 
@@ -32,6 +33,15 @@ const sections = [
       ["Canal RSS", "/feed.xml"],
     ],
   },
+];
+
+const otrosPaises = [
+  ["España", "brechas.es", "https://brechas.es/"],
+  ["México", "Brechas México", "https://brechasmexico.com/"],
+  ["Uruguay", "Brechas Uruguay", "https://brechasuy.com/"],
+  ["Argentina", "brechasar.com", "https://brechasar.com/"],
+  ["Suiza", "Datenlecks Schweiz", "https://datenlecks.ch/"],
+  ["Colombia", "Brechas Colombia", "https://brechas.co/"],
 ];
 ---
 
@@ -84,6 +94,20 @@ const sections = [
         </div>
       </nav>
     </div>
+    <nav class="otros-paises" aria-labelledby="otros-paises-titulo">
+      <h2 id="otros-paises-titulo">En otros países</h2>
+      <ul>
+        {otrosPaises.map(([pais, nombre, url]) => (
+          <li>
+            <a href={url}>
+              <Bandera {pais} />
+              {nombre}
+              <span class="sr"> ({pais})</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <div class="colophon">
       <div>
         Basado en <a href="https://brechas.es/">brechas.es</a> de midudev (
@@ -171,6 +195,46 @@ const sections = [
     color: var(--ink);
     min-width: 40px;
     min-height: 44px;
+  }
+  .otros-paises {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 4px 28px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .otros-paises h2 {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .otros-paises ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    width: 100%;
+  }
+  .otros-paises a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    color: var(--muted);
+  }
+  .otros-paises :global(.bandera) {
+    flex: none;
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    outline: 1px solid #0002;
+    outline-offset: -1px;
+  }
+  :global(:root[data-theme="oscuro"]) .otros-paises :global(.bandera) {
+    outline-color: #fff3;
   }
   .colophon {
     display: flex;
