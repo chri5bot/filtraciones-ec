@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  Diseño basado en <strong><a href="https://github.com/midudev/brechas.es">brechas.es</a></strong>
+  de <a href="https://github.com/midudev">@midudev</a>.
+</p>
+
+<p align="center">
   <a href="https://filtraciones.ec/filtraciones">Explorar casos</a> ·
   <a href="https://filtraciones.ec/reportar">Aportar una fuente</a> ·
   <a href="https://filtraciones.ec/guias">Guías de protección</a> ·
