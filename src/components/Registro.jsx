@@ -271,7 +271,7 @@ export default function Registro({ rows, entities, guides }) {
             <a href={"/casos/" + c.id} className="grid item" key={c.id}>
               <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
               <div className="who">
-                <Entity id={c.id} />
+                <Entity nombre={c.nombre} />
                 <div>
                   <strong>{c.nombre}</strong>
                   <span className="flagUpdate" data-update={c.id}>

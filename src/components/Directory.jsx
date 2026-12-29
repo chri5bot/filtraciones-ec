@@ -65,7 +65,7 @@ export default function Directory({ groups }) {
         {shown.map((g) => (
           <section key={g.nombre} className="panel">
             <div className="row">
-              <Entity id={g.items[0].id} />
+              <Entity nombre={g.nombre} />
               <button
                 type="button"
                 className="icon"

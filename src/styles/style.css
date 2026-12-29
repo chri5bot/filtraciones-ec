@@ -373,19 +373,24 @@ kbd {
   flex-shrink: 0;
   overflow: hidden;
 }
-.e-registro-civil {
+.e-corporacion-registro-civil-de-guayaquil {
   color: #1558d9;
   background: #e5efff;
 }
-.e-cooperativas {
+.e-proveedor-de-cooperativas {
   color: #087f76;
   background: #dcf6f1;
 }
-.e-ant-2026,
-.e-ant {
+.e-agencia-nacional-de-transito-ant {
   color: #99581a;
   background: #fff0d6;
 }
+.e-ecu-911 {
+  color: #b12636;
+  background: #ffe7eb;
+}
+.e-hospital-general-guasmo-sur,
+.e-ministerio-de-salud-publica-msp,
 .e-lista-colaborativa {
   color: #008356;
   background: #dbf7e6;

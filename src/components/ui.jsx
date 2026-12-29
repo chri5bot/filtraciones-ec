@@ -1,13 +1,13 @@
 import {
   ShieldCheck,
   Info,
-  Video,
-  ShoppingBasket,
-  GraduationCap,
+  Ambulance,
+  CarFront,
+  HeartPulse,
+  Fingerprint,
+  Microscope,
   ShieldQuestion,
-  RadioTower,
   Plane,
-  Briefcase,
   Hospital,
   Landmark,
   Table2,
@@ -22,64 +22,60 @@ import {
   Database,
 } from "lucide-react";
 import {
+  entidadSlug,
   incidentes,
   filtraciones,
   personas,
   gravedad,
 } from "../../lib/shared.mjs";
+// Associate the mark with the organization across all its cases and dates.
 const logos = {
-  "mercado-mayorista-ambato": "mercado-mayorista-ambato.png",
-  "banco-de-machala": "banco-de-machala.png",
-  "universidad-agraria": "universidad-agraria.ico",
-  "ciencias-forenses-santa-elena": "ciencias-forenses-santa-elena.png",
-  "segura-ep": "segura-ep.png",
-  cnt: "cnt.ico",
-  "cacpe-pastaza": "cacpe-pastaza.png",
-
-  "registro-civil": "registro.png",
-  "registro-civil-diciembre": "registro.png",
-  "registro-civil-guayaquil": "registro.png",
-  "nestle-ecuador": "nestle.png",
-  "iess-prestadores": "iess.ico",
-  "ecu-911-octubre": "ecu911.png",
-  "ecu-911-funerarias": "ecu911.png",
-  "cne-padron": "cne.ico",
-  "ministerio-salud": "salud.png",
-  "ministerio-salud-covid": "salud.png",
-  ant: "ant.png",
-  facebook: "facebook.png",
-  whatsapp: "whatsapp.webp",
+  "Mercado Mayorista de Ambato": "mercado-mayorista-ambato.png",
+  "Banco de Machala": "banco-de-machala.png",
+  "Universidad Agraria del Ecuador": "universidad-agraria.ico",
+  "Segura EP": "segura-ep.png",
+  "Corporación Nacional de Telecomunicaciones (CNT)": "cnt.ico",
+  "CACPE Pastaza": "cacpe-pastaza.png",
+  "Registro Civil": "registro.png",
+  "Nestlé Ecuador": "nestle.png",
+  IESS: "iess.ico",
+  "Consejo Nacional Electoral (CNE)": "cne.png",
+  Facebook: "facebook.png",
+  WhatsApp: "whatsapp.webp",
+  Interlab: "interlab.png",
+  Saludsa: "saludsa.png",
+  "Comisión Ecuménica de Derechos Humanos (CEDHU)": "cedhu.png",
 };
-export function Entity({ id }) {
-  const key = id.replace(/-\d{4}$/, "");
-  if (Object.hasOwn(logos, key))
+
+// Avoid attributing a customer's logo to its supplier or reusing the
+// national coat of arms for unrelated agencies with identical favicons.
+const icons = {
+  "Proveedor de cooperativas": Landmark,
+  "Centro de Ciencias Forenses de Santa Elena": Microscope,
+  "Corporación Registro Civil de Guayaquil": Fingerprint,
+  "ECU 911": Ambulance,
+  "Ministerio de Salud Pública (MSP)": HeartPulse,
+  "Agencia Nacional de Tránsito (ANT)": CarFront,
+  "Hospital General Guasmo Sur": Hospital,
+  "Proveedor de Pichincha Miles": Plane,
+  DataBook: Database,
+  "Lista colaborativa": Table2,
+  Novaestrat: Database,
+};
+export function Entity({ nombre }) {
+  if (Object.hasOwn(logos, nombre))
     return (
       <img
         className="orgLogo"
-        src={"/logos/" + logos[key]}
+        src={"/logos/" + logos[nombre]}
         width="24"
         height="24"
         alt=""
       />
     );
-  const icons = {
-    cooperativas: Landmark,
-    "ciencias-forenses-santa-elena": Briefcase,
-    "banco-de-machala": Landmark,
-    "cacpe-pastaza": Landmark,
-    "mercado-mayorista-ambato": ShoppingBasket,
-    "universidad-agraria": GraduationCap,
-    "segura-ep": Video,
-    "hospital-guasmo-sur": Hospital,
-    cnt: RadioTower,
-    "proveedor-pichincha-miles": Plane,
-    databook: Database,
-    "lista-colaborativa": Table2,
-    novaestrat: Database,
-  };
-  const RenderIcon = Object.hasOwn(icons, key) ? icons[key] : Building2;
+  const RenderIcon = Object.hasOwn(icons, nombre) ? icons[nombre] : Building2;
   return (
-    <span aria-hidden="true" className={"entity e-" + key}>
+    <span aria-hidden="true" className={"entity e-" + entidadSlug(nombre)}>
       <RenderIcon size={21} />
     </span>
   );
