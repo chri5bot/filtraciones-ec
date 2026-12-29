@@ -1,11 +1,17 @@
 ---
 import Brand from "./Brand.astro";
 import Navigation from "./Navigation.astro";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 ---
 
 <header class="lateral">
-  <Brand />
+  <div class="headerBrand">
+    <Brand />
+    <button type="button" class="themeSwitch" aria-label="Cambiar a modo oscuro">
+      <Moon size={18} strokeWidth={1.7} aria-hidden="true" />
+      <Sun size={18} strokeWidth={1.7} aria-hidden="true" />
+    </button>
+  </div>
   <Navigation />
   <button
     class="openMenu"
@@ -23,6 +29,30 @@ import { Menu, X } from "lucide-react";
   </dialog>
 </header>
 <script>
+  const toggle = document.querySelector<HTMLButtonElement>(".themeSwitch")!;
+  const root = document.documentElement;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  function syncTheme() {
+    const dark = root.dataset.theme === "oscuro";
+    toggle.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.setAttribute("aria-pressed", String(dark));
+  }
+  syncTheme();
+  system.addEventListener("change", () => {
+    if (root.hasAttribute("data-tema-manual")) return;
+    root.dataset.theme = system.matches ? "oscuro" : "claro";
+    syncTheme();
+  });
+  toggle.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "oscuro" ? "claro" : "oscuro";
+    root.setAttribute("data-tema-manual", "");
+    syncTheme();
+    try {
+      localStorage.setItem("tema", root.dataset.theme);
+    } catch {}
+  });
+
   const menu = document.querySelector<HTMLDialogElement>("#menu")!;
   document
     .querySelector(".openMenu")

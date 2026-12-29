@@ -82,6 +82,42 @@ h3 {
   color: var(--ink);
   white-space: nowrap;
 }
+.headerBrand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-right: 4px;
+}
+.lateral .themeSwitch {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  transition: background .16s var(--ease-out), color .16s var(--ease-out), scale .16s var(--ease-out);
+}
+.lateral .themeSwitch:hover {
+  background: var(--light);
+  color: var(--ink);
+}
+.themeSwitch:active {
+  scale: .94;
+}
+:root:not([data-theme="oscuro"]) .themeSwitch svg:last-child,
+[data-theme="oscuro"] .themeSwitch svg:first-child {
+  display: none;
+}
+@media (max-width: 520px) {
+  .lateral .themeSwitch {
+    width: 32px;
+    height: 32px;
+  }
+}
 .lateral > nav {
   display: none;
 }
@@ -150,8 +186,11 @@ body:has(#menu[open]) {
     border-right: 1px solid var(--line);
     overflow-y: auto;
   }
-  .lateral .brand {
-    margin: 0 10px 28px;
+  .lateral .headerBrand .brand {
+    font-size: 23px;
+  }
+  .lateral .headerBrand {
+    margin: 0 0 26px 10px;
   }
   .lateral > nav {
     display: block;
