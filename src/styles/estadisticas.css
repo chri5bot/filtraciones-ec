@@ -1,0 +1,422 @@
+.insights {
+  --state0: var(--red);
+  --state1: #55728c;
+  --state2: #d79228;
+  --state3: #298776;
+  --paper: white;
+  padding-block: clamp(30px, 5vw, 64px);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="oscuro"] .insights {
+  --paper: #16171a;
+  --state1: #89aac9;
+  --state2: #edbd61;
+  --state3: #55baa6;
+}
+.insightsIntro div {
+  color: var(--red);
+  font: 600 12px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.insightsIntro h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  margin: 9px 0 12px;
+}
+.insightsIntro p {
+  font-size: 16px;
+}
+.insightFilters,
+.insightFilters button,
+.insightMetrics > div > div,
+.insightTitle,
+.chartSwitch,
+.insightsLinks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.insightFilters {
+  flex-wrap: wrap;
+  margin: 24px 0;
+  font-size: 14px;
+}
+.insightFilters select,
+.insightFilters button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0 12px;
+  border-radius: 7px;
+  height: 40px;
+  max-width: 100%;
+}
+.insightFilters button {
+  color: var(--red);
+}
+.insightFilters button:last-child {
+  margin-left: auto;
+  color: var(--muted);
+  border: none;
+}
+.insightFilters select:hover,
+.insightFilters button:enabled:hover {
+  background: var(--light);
+}
+.insightMetrics,
+.insightGrid,
+.insightRanks {
+  display: grid;
+  gap: 16px;
+}
+.insightMetrics {
+  grid-template-columns: 0.82fr 1.12fr 1fr 1.06fr;
+  gap: 0;
+  border-block: 1px solid var(--line);
+  padding-block: 22px;
+  margin-bottom: 24px;
+}
+.insightMetrics > div {
+  padding-inline: 20px 6px;
+  border-left: 1px solid var(--line);
+}
+.insightMetrics > div:first-child {
+  padding-left: 0;
+  border: none;
+}
+.insightMetrics > div > div {
+  font-size: 14px;
+  font-weight: 500;
+}
+.insightMetrics svg,
+.moreRanks,
+.insightsLinks {
+  color: var(--red);
+}
+.insightMetrics strong,
+.ring strong {
+  font: 500 46px/1.1 var(--serif);
+  letter-spacing: -0.045em;
+  display: inline-block;
+  margin: 8px 6px 0 0;
+  color: var(--ink);
+}
+.insightMetrics span,
+.insightBox p,
+.insightNote,
+.stateRow span,
+.rankRow small,
+.caseBreakdown time,
+.caseBreakdown a span:last-of-type {
+  font-size: 13px;
+  color: var(--muted);
+}
+.insightGrid {
+  grid-template-columns: 1.55fr 1fr;
+}
+.insightRanks {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
+.insightBox {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.insightBox h2 {
+  font-size: 25px;
+}
+.insightBox p {
+  margin-top: 6px;
+}
+.insightTitle {
+  justify-content: space-between;
+}
+.chartSwitch {
+  background: var(--light);
+  padding: 3px;
+  border-radius: 7px;
+  gap: 2px;
+}
+.chartSwitch button {
+  width: 34px;
+  height: 30px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.chartSwitch button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--red);
+  box-shadow: 0 1px 4px #0002;
+}
+.periodPlot {
+  margin: 38px 0 28px 26px;
+  height: 238px;
+  display: flex;
+  position: relative;
+}
+.axisLine {
+  position: absolute;
+  width: 100%;
+  border-top: 1px dashed var(--line);
+}
+.axisLine span {
+  position: absolute;
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--muted);
+}
+.periodColumn {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+button.periodColumn:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--red);
+}
+.periodName {
+  position: absolute;
+  top: calc(100% + 10px);
+  font-size: 12px;
+}
+.periodBar {
+  width: min(60%, 46px);
+  flex-shrink: 0;
+}
+.periodColumn b {
+  line-height: 1.6;
+  height: 0;
+  transform: translateY(-24px);
+  font-weight: 600;
+}
+.tableScroll {
+  overflow: auto;
+  margin-top: 18px;
+  max-height: 286px;
+}
+.tableScroll table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+  text-align: center;
+}
+.tableScroll :is(td, th) {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.tableScroll thead {
+  position: sticky;
+  top: 0;
+  background: var(--light);
+}
+.ring,
+.ring div {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  align-content: center;
+}
+.ring {
+  width: 168px;
+  height: 168px;
+  margin: 18px auto;
+}
+.ring div {
+  width: 126px;
+  height: 126px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+}
+.ring strong {
+  margin: 0;
+}
+.stateRow,
+.rankRow {
+  display: grid;
+  grid-template-columns: 10px 1fr auto 65px;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+.stateRow {
+  padding: 5px 0;
+}
+.stateRow i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.stateRow span,
+.rankRow small {
+  text-align: right;
+}
+.insightNote {
+  margin: 14px 0 26px;
+}
+.ranking p {
+  min-height: 46px;
+}
+.rankRow {
+  grid-template-columns: 1fr auto 62px;
+  width: 100%;
+  padding: 10px 0;
+}
+.rankTrack {
+  grid-column: 1/-1;
+  height: 6px;
+  background: var(--light);
+  border-radius: 4px;
+}
+.rankTrack i {
+  display: block;
+  background: var(--state1);
+  height: 100%;
+  border-radius: inherit;
+}
+.rankRow:is(:hover, [aria-pressed="true"]) {
+  color: var(--red);
+}
+.rankRow:is(:hover, [aria-pressed="true"]) i {
+  background: var(--red);
+}
+.moreRanks,
+.insightsLinks {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.moreRanks:hover,
+.insightsLinks a:hover,
+.caseBreakdown a:hover {
+  text-decoration: underline;
+}
+.caseBreakdown {
+  margin: 24px 0;
+  border-block: 1px solid var(--line);
+}
+.caseBreakdown summary {
+  padding: 18px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.caseBreakdown a {
+  display: grid;
+  grid-template-columns: 100px 1fr 180px auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.insightsLinks {
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+@media (max-width: 1100px) {
+  .insightMetrics > div > div {
+    min-height: 42px;
+  }
+  .insightMetrics > div {
+    padding-left: 12px;
+  }
+  .insightGrid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .insightRanks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ranking:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 860px) {
+  .insightGrid {
+    grid-template-columns: 1fr;
+  }
+  .insightMetrics {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+  .insightMetrics > div:nth-child(odd) {
+    padding-left: 0;
+    border: none;
+  }
+  .insightMetrics > div > div {
+    min-height: 0;
+  }
+  .periodPlot {
+    height: 190px;
+  }
+}
+@media (max-width: 620px) {
+  .insightFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+  }
+  .insightFilters select,
+  .insightFilters button {
+    padding: 0 5px;
+  }
+  .insightMetrics > div > div {
+    font-size: 13px;
+    min-height: 40px;
+    gap: 5px;
+  }
+  .insightMetrics strong {
+    font-size: 36px;
+    margin: 4px 2px 0 0;
+  }
+  .insightMetrics span {
+    font-size: 12px;
+  }
+  .insightRanks {
+    grid-template-columns: 1fr;
+  }
+  .ranking p {
+    min-height: 0;
+    margin-bottom: 8px;
+  }
+  .periodPlot {
+    margin-left: 18px;
+    margin-bottom: 42px;
+  }
+  .periodName {
+    transform: rotate(-55deg);
+    top: calc(100% + 14px);
+    font-size: 11px;
+  }
+  .caseBreakdown a {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .caseBreakdown a span:first-of-type {
+    grid-column: 1/-1;
+  }
+  .insightBox h2 {
+    font-size: 22px;
+  }
+  .stateRow {
+    font-size: 13px;
+    grid-template-columns: 10px 1fr auto 54px;
+    gap: 5px;
+  }
+}
+.stateRow {
+  width: 100%;
+}
+.stateRow:hover,
+.stateRow[aria-pressed="true"] {
+  background: var(--light);
+  text-decoration: underline;
+}
+.insightGrid + .insightRanks {
+  margin-top: 16px;
+}

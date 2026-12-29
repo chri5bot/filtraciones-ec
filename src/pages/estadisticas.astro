@@ -1,133 +1,59 @@
 ---
-import Charts from "../components/Charts.astro";
+import Charts from "../components/Charts.jsx";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
 import { meta } from "../../lib/seo.mjs";
-import { doc, infografia, portal, fecha, ultima } from "../../lib/shared.mjs";
-import { Intro, More, External } from "../components/ui";
+import "../styles/estadisticas.css";
+import { infografia, portal, fecha, ultima } from "../../lib/shared.mjs";
+import { External } from "../components/ui";
 const metadata = meta(
   "Estadísticas de filtraciones en Ecuador",
-  "Explora las cifras del registro por año y datos mencionados. Compara su alcance con los informes oficiales de EcuCERT.",
+  "Explora los casos por año, sector, gravedad y tipo de datos. Compara su alcance con los informes oficiales de EcuCERT.",
   "/estadisticas",
 );
-const rows = await casos(),
-  docs = rows.filter(doc),
-  years = [...new Set(rows.map((c) => c.fecha.slice(0, 4)))].sort().reverse();
-const series = years.map((y) => [
-  y,
-  ...[
-    "documentada",
-    "sin_confirmar",
-    "descartada_por_entidad",
-    "en_investigacion",
-  ].map(
-    (b) =>
-      rows.filter((c) => c.filtracion === b && c.fecha.startsWith(y)).length,
-  ),
-]);
-const max = Math.max(1, ...series.map(([, a, b, c, d]) => a + b + c + d));
-const grouped = Object.entries(
-  Object.groupBy(
-    docs.flatMap((c) => c.datos),
-    (v) => v,
-  ),
-).sort((a, b) => b[1].length - a[1].length);
+const rows = await casos();
+const updated = ultima(rows);
+const records = rows.map(
+  ({
+    id,
+    nombre,
+    titulo,
+    fecha,
+    sector,
+    riesgo,
+    datos,
+    filtracion,
+    incidente,
+  }) => ({
+    id,
+    nombre,
+    titulo,
+    fecha,
+    sector,
+    riesgo,
+    datos,
+    filtracion,
+    confirmado: incidente.estado === "confirmado",
+  }),
+);
 ---
 
-<Layout {metadata}>
-  <Intro kicker="Estadísticas" title="El registro en cifras">
-    Estos datos corresponden a nuestra selección de casos con fuentes públicas,
-    revisada al {fecha(ultima(rows), true)}. Una ficha puede mencionar varias
-    categorías de datos.
-  </Intro>
-  <div class="wrap block">
-    <h2>Estado de las filtraciones</h2>
-    <p class="statNote">
-      De {rows.length} fichas,
-      {rows.filter((c) => c.incidente.estado === "confirmado").length}
-      registran un incidente confirmado. En
-      {
-        rows.filter((c) => c.incidente.estado === "confirmado" && !doc(c))
-          .length
-      }
-      de esos casos no se ha acreditado una filtración de datos.
-    </p>
-    <div class="cards stats">
-      {[
-        [docs.length, "Filtraciones documentadas"],
-        [
-          rows.filter((c) => c.filtracion === "en_investigacion").length,
-          "Filtraciones en investigación",
-        ],
-        [
-          rows.filter((c) => c.filtracion === "sin_confirmar").length,
-          "Filtraciones sin confirmar",
-        ],
-        [
-          rows.filter((c) => c.filtracion === "descartada_por_entidad").length,
-          "Descartadas por la entidad",
-        ],
-      ].map(([n, t]) => (
-        <div class="panel">
-          <b>{n}</b>
-          <p>{t}</p>
-        </div>
-      ))}
-    </div>
-    <div class="cards pair">
-      <section class="panel">
-        <h2>Filtraciones y alertas por año</h2>
-        <div class="legend">
-          <span>Documentadas</span>
-          <span>Sin confirmar</span>
-          <span>Descartadas por la entidad</span>
-          <span>En investigación</span>
-        </div>
-        {series.map(([y, a, b, c, d]) => (
-          <div class="plot">
-            <b>{y}</b>
-            <div
-              aria-label={
-                a +
-                " documentadas, " +
-                b +
-                " sin confirmar, " +
-                c +
-                " descartadas por la entidad y " +
-                d +
-                " en investigación"
-              }
-              role="img"
-            >
-              <span style={{ width: (a / max) * 100 + "%" }} />
-              <span style={{ width: (b / max) * 100 + "%" }} />
-              <span style={{ width: (c / max) * 100 + "%" }} />
-              <span style={{ width: (d / max) * 100 + "%" }} />
-            </div>
-            {a + b + c + d}
-          </div>
-        ))}
-        <More href="/datos">Descargar el registro</More>
-        <More href="/metodologia#otros-avisos">Otros reportes revisados</More>
-      </section>
-      <section class="panel">
-        <h2>Datos expuestos</h2>
-        <p>Solo en exposiciones documentadas.</p>
-        {grouped.map(([k, v]) => (
-          <div class="kv">
-            <span>{k}</span>
-            <b>{v.length}</b>
-          </div>
-        ))}
-      </section>
-    </div>
-    <p>
-      Consulta también la{" "}
-      <a class="more" href="/cronologia">
-        cronología interactiva →
-      </a>
-    </p>
-    <Charts {rows} />
+<Layout {metadata} {updated}>
+  <div class="wrap insights">
+    <header class="insightsIntro">
+      <div>Estadísticas · Ecuador</div>
+      <h1>El registro en cifras</h1>
+      <p>
+        Filtraciones y alertas con fuentes públicas, revisadas al{" "}
+        {fecha(updated, true)}. Cada ficha cuenta como un caso.
+      </p>
+    </header>
+    <Charts client:load rows={records} />
+    <nav class="insightsLinks" aria-label="Recursos del registro">
+      <a href="/cronologia">Ver cronología →</a>
+      <a href="/datos">Descargar el registro →</a>
+      <a href="/metodologia#otros-avisos">Otros reportes revisados →</a>
+    </nav>
     <section class="tip block">
       <h2>Estadística nacional de EcuCERT</h2>
       <p>
