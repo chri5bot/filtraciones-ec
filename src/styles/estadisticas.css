@@ -50,6 +50,28 @@
   height: 40px;
   max-width: 100%;
 }
+.insightSelect {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+.insightSelect select {
+  appearance: none;
+  width: 100%;
+  padding-inline: 14px 40px;
+  text-overflow: ellipsis;
+}
+.insightSelect svg {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+}
+.insightSelect:focus-within svg {
+  color: var(--red);
+}
 .insightFilters button {
   color: var(--red);
 }
@@ -358,12 +380,11 @@ button.periodColumn:hover {
 @media (max-width: 620px) {
   .insightFilters {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    font-size: 13px;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .insightFilters select,
-  .insightFilters button {
-    padding: 0 5px;
+  .insightSelect select {
+    height: 44px;
+    font-size: 16px;
   }
   .insightMetrics > div > div {
     font-size: 13px;

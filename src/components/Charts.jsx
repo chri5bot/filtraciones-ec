@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ChartColumn,
+  ChevronDown,
   Table2,
   RotateCcw,
   Files,
@@ -29,6 +30,15 @@ const breakdown = (rows) =>
   states.map((key) => rows.filter((c) => c.filtracion === key).length);
 const unique = (values) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, "es"));
+
+function FilterSelect(props) {
+  return (
+    <span className="insightSelect">
+      <select {...props} />
+      <ChevronDown size={16} aria-hidden="true" />
+    </span>
+  );
+}
 
 function Timeline({ rows, year, years, setYear }) {
   const [table, setTable] = useState(false);
@@ -275,7 +285,7 @@ export default function Charts({ rows }) {
   return (
     <>
       <div className="insightFilters">
-        <select
+        <FilterSelect
           aria-label="Año"
           value={year}
           onChange={(e) => setYear(e.target.value)}
@@ -284,8 +294,8 @@ export default function Charts({ rows }) {
           {years.map((y) => (
             <option key={y}>{y}</option>
           ))}
-        </select>
-        <select
+        </FilterSelect>
+        <FilterSelect
           aria-label="Sector"
           value={sector}
           onChange={(e) => setSector(e.target.value)}
@@ -294,8 +304,8 @@ export default function Charts({ rows }) {
           {sectors.map((s) => (
             <option key={s}>{s}</option>
           ))}
-        </select>
-        <select
+        </FilterSelect>
+        <FilterSelect
           aria-label="Estado de la filtración"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
@@ -306,7 +316,7 @@ export default function Charts({ rows }) {
               {filtraciones[k]}
             </option>
           ))}
-        </select>
+        </FilterSelect>
         {risk && (
           <button onClick={() => setRisk("")}>
             Gravedad {risk.toLowerCase()} ×
