@@ -11,10 +11,15 @@ import {
   Rss,
   BookOpen,
   ShieldCheck,
-  Send,
+  Mail,
+  Download,
+  Moon,
+  Sun,
   CodeXml,
 } from "lucide-react";
 
+import { fecha, repository } from "../../lib/shared.mjs";
+const { updated } = Astro.props;
 const groups = [
   [
     "Registro",
@@ -43,7 +48,13 @@ const groups = [
       ["/datos", "API y datos", CodeXml],
     ],
   ],
-  ["Colabora", [["/reportar", "Avisar de una filtración", Send]]],
+  [
+    "Colabora",
+    [
+      ["/reportar", "Avisar de una brecha", Mail],
+      [repository, "Código fuente", CodeXml],
+    ],
+  ],
 ];
 const path = Astro.url.pathname;
 ---
@@ -70,4 +81,99 @@ const path = Astro.url.pathname;
       ))}
     </div>
   ))}
+  <button type="button" class="installApp">
+    <Download size={18} strokeWidth={1.6} />
+    Instalar la app
+  </button>
+  <p class="installHelp" role="status" hidden>
+    En Chrome o Edge, busca «Instalar» en el menú del navegador. En Safari, usa
+    Compartir y elige «Agregar a inicio» o «Añadir al Dock».
+  </p>
+  <section class="themePicker" aria-label="Tema">
+    <button
+      type="button"
+      data-mode="claro"
+      aria-label="Modo claro"
+      title="Modo claro"
+    >
+      <Sun size={15} strokeWidth={1.6} />
+    </button>
+    <button
+      type="button"
+      data-mode="oscuro"
+      aria-label="Modo oscuro"
+      title="Modo oscuro"
+    >
+      <Moon size={15} strokeWidth={1.6} />
+    </button>
+  </section>
+  {updated && (
+    <p class="updated">
+      Actualizado el <time datetime={updated}>{fecha(updated)}</time>
+    </p>
+  )}
 </nav>
+
+<script>
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const modes = document.querySelectorAll<HTMLButtonElement>(
+    ".themePicker button",
+  );
+  function syncTheme() {
+    for (const button of modes) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.mode === root.dataset.theme),
+      );
+    }
+  }
+  syncTheme();
+  system.addEventListener("change", () => {
+    if (root.hasAttribute("data-tema-manual")) return;
+    root.dataset.theme = system.matches ? "oscuro" : "claro";
+    syncTheme();
+  });
+  for (const button of modes) {
+    button.addEventListener("click", () => {
+      root.dataset.theme = button.dataset.mode!;
+      root.setAttribute("data-tema-manual", "");
+      syncTheme();
+      try {
+        localStorage.setItem("tema", root.dataset.theme);
+      } catch {}
+    });
+  }
+
+  type InstallEvent = Event & { prompt(): Promise<unknown> };
+  let pending: InstallEvent | undefined;
+  const installs = document.querySelectorAll<HTMLButtonElement>(".installApp");
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    pending = event as InstallEvent;
+  });
+  window.addEventListener("appinstalled", () => {
+    pending = undefined;
+    for (const button of installs) {
+      button.hidden = true;
+      button.nextElementSibling?.setAttribute("hidden", "");
+    }
+  });
+  for (const button of installs) {
+    const help = button.nextElementSibling as HTMLElement;
+    button.addEventListener("click", async () => {
+      if (!pending) {
+        help.hidden = !help.hidden;
+        return;
+      }
+      const event = pending;
+      pending = undefined;
+      help.hidden = true;
+      try {
+        await event.prompt();
+      } catch {
+        help.hidden = false;
+      }
+    });
+  }
+</script>

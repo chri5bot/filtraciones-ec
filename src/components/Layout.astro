@@ -37,6 +37,8 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" href="/icon.svg" />
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
     {metadata.robots && <meta name="robots" content="noindex,nofollow" />}
@@ -59,7 +61,7 @@ const canonical = absolute(metadata.canonical || Astro.url.pathname);
     <a href="#principal" class="skip">
       Saltar al contenido
     </a>
-    <Header />
+    <Header updated={Astro.props.updated} />
     <main id="principal">
       <slot />
     </main>

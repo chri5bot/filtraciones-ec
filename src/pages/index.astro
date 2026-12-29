@@ -82,7 +82,7 @@ const json = schemaGraph([
 ]);
 ---
 
-<Layout {metadata}>
+<Layout {metadata} updated={ultima(rows)}>
   <script type="application/ld+json" set:html={json}></script>
   <div class="wrap home">
     <section class="portada">

@@ -1,18 +1,16 @@
 ---
 import Brand from "./Brand.astro";
 import Navigation from "./Navigation.astro";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { ultimaRevision } from "../../lib/store.mjs";
+const updated = Astro.props.updated ?? (await ultimaRevision());
 ---
 
 <header class="lateral">
   <div class="headerBrand">
     <Brand />
-    <button type="button" class="themeSwitch" aria-label="Cambiar a modo oscuro">
-      <Moon size={18} strokeWidth={1.7} aria-hidden="true" />
-      <Sun size={18} strokeWidth={1.7} aria-hidden="true" />
-    </button>
   </div>
-  <Navigation />
+  <Navigation {updated} />
   <button
     class="openMenu"
     aria-label="Menú"
@@ -22,37 +20,13 @@ import { Menu, Moon, Sun, X } from "lucide-react";
     <Menu />
   </button>
   <dialog id="menu" aria-label="Menú">
-    <button aria-label="Cerrar menú">
+    <button class="closeMenu" aria-label="Cerrar menú">
       <X />
     </button>
-    <Navigation />
+    <Navigation {updated} />
   </dialog>
 </header>
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".themeSwitch")!;
-  const root = document.documentElement;
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
-  function syncTheme() {
-    const dark = root.dataset.theme === "oscuro";
-    toggle.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
-    toggle.setAttribute("aria-label", toggle.title);
-    toggle.setAttribute("aria-pressed", String(dark));
-  }
-  syncTheme();
-  system.addEventListener("change", () => {
-    if (root.hasAttribute("data-tema-manual")) return;
-    root.dataset.theme = system.matches ? "oscuro" : "claro";
-    syncTheme();
-  });
-  toggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "oscuro" ? "claro" : "oscuro";
-    root.setAttribute("data-tema-manual", "");
-    syncTheme();
-    try {
-      localStorage.setItem("tema", root.dataset.theme);
-    } catch {}
-  });
-
   const menu = document.querySelector<HTMLDialogElement>("#menu")!;
   document
     .querySelector(".openMenu")
@@ -60,7 +34,7 @@ import { Menu, Moon, Sun, X } from "lucide-react";
   menu.addEventListener("click", (e) => {
     if (
       e.target instanceof Element &&
-      (e.target.closest("button,a") ||
+      (e.target.closest(".closeMenu,a") ||
         e.clientX < menu.getBoundingClientRect().left)
     )
       menu.close();
