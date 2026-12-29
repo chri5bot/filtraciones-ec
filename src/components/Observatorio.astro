@@ -90,20 +90,6 @@ recientes.sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha));
       box.querySelector("summary").textContent =
         "Cambios desde tu última visita (" + fresh.length + ")";
     box.append(...chosen);
-    const seen = new Set();
-    for (const a of links) {
-      if (seen.has(a.dataset.case)) continue;
-      seen.add(a.dataset.case);
-      const el = document.querySelector(
-        '[data-update="' + CSS.escape(a.dataset.case) + '"]',
-      );
-      if (
-        el &&
-        !el.textContent &&
-        Date.now() - Number(a.dataset.time) < 604800000
-      )
-        el.textContent = "Actualizado";
-    }
   }
   loadUpdates();
 </script>

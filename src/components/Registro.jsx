@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { filtrar, fecha, csv, gravedad, etiqueta } from "../../lib/shared.mjs";
+import { filtrar, fecha, csv, gravedad } from "../../lib/shared.mjs";
 import {
   Search,
   ArrowUpDown,
@@ -266,7 +266,7 @@ export default function Registro({ rows, entities, guides }) {
                 <div>
                   <strong>{c.nombre}</strong>
                   <span className="flagUpdate" data-update={c.id}>
-                    {etiqueta(c)}
+                    {c.distintivo}
                   </span>
                   <small>{names.get(c.nombre) > 1 ? c.titulo : c.sector}</small>
                 </div>

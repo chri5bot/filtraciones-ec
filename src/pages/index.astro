@@ -1,7 +1,7 @@
 ---
 import Observatorio from "../components/Observatorio.astro";
 import Avisos from "../components/Avisos.astro";
-import { abierto } from "../../lib/shared.mjs";
+import { abierto, etiqueta } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
@@ -17,7 +17,7 @@ import { Help } from "../components/ui";
 import { guides } from "../../lib/guias.mjs";
 import Registro from "../components/Registro";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
-const rows = await casos();
+const rows = await casos(true);
 const featured = rows
   .filter((c) => c.filtracion === "documentada")
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
@@ -28,7 +28,24 @@ const entities = new Set(
     .map((c) => c.nombre.toLowerCase()),
 );
 const data = rows.map(
-  ({ analisis, cronologia, alcance, accion, fuentes, revision, ...c }) => c,
+  ({
+    analisis,
+    cronologia,
+    alcance,
+    accion,
+    fuentes,
+    revision,
+    publicacion,
+    version,
+    ...c
+  }) => ({
+    ...c,
+    distintivo:
+      etiqueta(c) ||
+      (version > 1 && Date.now() - Date.parse(publicacion) < 604800000
+        ? "Actualizado"
+        : ""),
+  }),
 );
 import Huella from "../components/Huella.astro";
 import Graves from "../components/Graves.astro";
