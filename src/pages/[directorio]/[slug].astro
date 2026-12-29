@@ -1,4 +1,5 @@
 ---
+import { directorio, historial } from "../../../lib/directorios.mjs";
 import Layout from "../../components/Layout.astro";
 import { casos } from "../../../lib/store.mjs";
 import {
@@ -10,12 +11,16 @@ import {
 } from "../../../lib/shared.mjs";
 import { meta } from "../../../lib/seo.mjs";
 import { Entity, More } from "../../components/ui";
+const tipo = Astro.params.directorio;
+if (tipo !== "instituciones" && tipo !== "empresas")
+  return Astro.rewrite("/404");
 const rows = (await casos()).filter(
   (c) =>
     c.sector !== "Comunidad" && entidadSlug(c.nombre) === Astro.params.slug,
 );
 if (!rows.length) return Astro.rewrite("/404");
 const c = rows[0];
+if (directorio(c) !== tipo) return Astro.redirect(historial(c), 301);
 ---
 
 <Layout
@@ -44,6 +49,6 @@ const c = rows[0];
         <More href={"/casos/" + r.id}>Ver caso y fuentes</More>
       </section>
     ))}
-    <More href="/instituciones">Todas las entidades</More>
+    <More href={"/" + tipo}>Todas las {tipo}</More>
   </article>
 </Layout>

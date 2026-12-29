@@ -31,10 +31,13 @@ const { chromium } = require("playwright"),
     };
     for (let path of [
       "/",
+      "/filtraciones",
       "/casos/registro-civil-2026",
       "/casos/registro-civil-diciembre-2026",
       "/casos/nestle-ecuador-2026",
       "/casos/registro-civil-guayaquil-2026",
+      "/empresas",
+      "/empresas/nestle-ecuador",
       "/instituciones",
       "/estadisticas",
       "/guias",
@@ -78,7 +81,7 @@ const { chromium } = require("playwright"),
     await go("/");
     let search = page.getByRole("searchbox"),
       cases = page.locator(".grid.item");
-    assert.equal(await cases.count(), 26);
+    assert.equal(await cases.count(), 10);
     const all = (await (await get("/api/casos")).json()).casos;
     const { diasEC } = await import("../lib/shared.mjs");
     const hoy = Date.parse(diasEC());
@@ -98,9 +101,15 @@ const { chromium } = require("playwright"),
     await page.getByRole("button", { name: "Menú", exact: true }).click();
     await page
       .getByRole("dialog")
-      .getByRole("link", { name: "Entidades" })
+      .getByRole("link", { name: "Instituciones" })
       .waitFor();
     await page.keyboard.press("Escape");
+    await page
+      .getByRole("link", { name: "Ver todas las filtraciones" })
+      .click();
+    await page.waitForURL("**/filtraciones");
+    assert.equal(await cases.count(), all.length);
+    assert.equal(await page.locator(".portada").count(), 0);
     await cases.last().scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Filtros", exact: true }).click();
     await page.waitForFunction(
@@ -116,7 +125,8 @@ const { chromium } = require("playwright"),
       .getByRole("button", { name: /Documentadas/ })
       .first()
       .click();
-    assert.equal(await cases.count(), 8);
+    const documented = all.filter((c) => c.filtracion === "documentada").length;
+    assert.equal(await cases.count(), documented);
     await page.getByRole("button", { name: /Aclaraciones/ }).click();
     assert.equal(await cases.count(), 4);
     await page.getByRole("button", { name: /Sin confirmar/ }).click();
@@ -169,14 +179,26 @@ const { chromium } = require("playwright"),
     await page.locator("input[type=url]").fill("https://example.org/invalid");
     await page.locator("form button").click();
     await page.locator("form .notice").waitFor();
-    await go("/instituciones");
+    await go("/filtraciones");
+    const tabs = page.getByRole("navigation", { name: "Explorar" });
+    await tabs.getByText("Empresas").click();
+    await page.waitForURL("**/empresas");
+    await page.getByRole("searchbox").fill("nestle");
+    await page.locator(".orgRow a").click();
+    await page.waitForURL("**/empresas/nestle-ecuador");
+    await page
+      .getByText("Todas las empresas", { exact: false })
+      .first()
+      .click();
+    await tabs.getByText("Instituciones").click();
+    await page.waitForURL("**/instituciones");
     await page.getByLabel("Guardar Registro Civil").first().click();
     await page.reload();
     await page.getByText("Guardadas (1)").click();
-    assert.equal(await page.locator(".cards section").count(), 1);
+    assert.equal(await page.locator(".orgRow").count(), 1);
     assert.equal(
       (await (await get("/api/casos?estado=documentada")).json()).total,
-      8,
+      documented,
     );
     assert.equal((await ctx.request.get("/api/cron")).status(), 401);
     await post("/api/editor", { accion: "leer" }, 401);
@@ -191,7 +213,10 @@ const { chromium } = require("playwright"),
       },
       200,
     );
-    assert.equal(JSON.parse((await m.json()).result.content[0].text).length, 8);
+    assert.equal(
+      JSON.parse((await m.json()).result.content[0].text).length,
+      documented,
+    );
     for (let url of [
       "/sitemap.xml",
       "/robots.txt",
@@ -201,6 +226,7 @@ const { chromium } = require("playwright"),
     ])
       await get(url);
     const sitemap = await (await get("/sitemap.xml")).text();
+    assert.ok(sitemap.includes("/filtraciones</loc>"));
     assert.equal(all.length, 26);
     for (const c of all) {
       const path = "/casos/" + c.id;

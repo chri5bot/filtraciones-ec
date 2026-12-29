@@ -1,13 +1,19 @@
 import { useState, useEffect } from "react";
-import { Search, Bookmark, BookmarkCheck, ChevronRight } from "lucide-react";
 import {
-  entidadSlug,
-  clean,
-  fecha,
-  resumenEstados,
-} from "../../lib/shared.mjs";
-import { Entity, Status } from "./ui";
-export default function Directory({ groups }) {
+  Search,
+  Bookmark,
+  BookmarkCheck,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+} from "lucide-react";
+import { clean, fecha } from "../../lib/shared.mjs";
+import { Entity } from "./ui";
+import Explore from "./Explore";
+export default function Directory({ groups, counts, tipo }) {
+  const [sort, setSort] = useState("fecha");
+  const [asc, setAsc] = useState(false);
+
   const [fav, set] = useState([]),
     [only, toggle] = useState(false),
     [q, change] = useState(""),
@@ -29,102 +35,110 @@ export default function Directory({ groups }) {
       warn(true);
     }
   }
-  const shown = groups.filter(
-    (g) =>
-      (!only || fav.includes(g.nombre)) &&
-      clean(g.nombre + " " + g.sector).includes(clean(q)),
-  );
+  const saved = groups.filter((g) => fav.includes(g.nombre)).length;
+  const placeholder =
+    tipo === "empresas"
+      ? "Buscar empresa o sector"
+      : "Buscar institución o sector";
+  const shown = groups
+    .filter(
+      (g) =>
+        (!only || fav.includes(g.nombre)) &&
+        clean(g.nombre + " " + g.sector).includes(clean(q)),
+    )
+    .sort((a, b) => {
+      const cmp =
+        sort === "total"
+          ? a.total - b.total
+          : a[sort].localeCompare(b[sort], "es");
+      return (asc ? cmp : -cmp) || a.nombre.localeCompare(b.nombre, "es");
+    });
   return (
-    <div className="wrap block">
-      <div className="filters">
-        <label className="search">
-          <Search size={19} />
-          <input
-            type="search"
-            placeholder="Buscar institución o sector"
-            aria-label="Buscar institución o sector"
-            value={q}
-            onChange={(e) => change(e.target.value)}
-          />
-        </label>
-        <button
-          className={"btn " + (only ? "primary" : "")}
-          aria-pressed={only}
-          onClick={() => toggle(!only)}
-        >
-          <Bookmark size={16} />
-          Guardadas ({fav.length})
-        </button>
+    <section className="registry orgList" aria-label={"Directorio de " + tipo}>
+      <div className="toolbar">
+        <Explore active={tipo} counts={counts} />
+        <div className="tools">
+          <label className="search">
+            <Search size={19} />
+            <input
+              type="search"
+              placeholder={placeholder}
+              aria-label={placeholder}
+              value={q}
+              onChange={(e) => change(e.target.value)}
+            />
+          </label>
+          <button
+            className="filterButton"
+            aria-pressed={only}
+            onClick={() => toggle(!only)}
+          >
+            <Bookmark size={16} /> Guardadas ({saved})
+          </button>
+        </div>
       </div>
       {error && (
         <p role="alert">
           Tu navegador no permite guardar los cambios al cerrar la página.
         </p>
       )}
-      <div className="cards">
-        {shown.map((g) => (
-          <section key={g.nombre} className="panel">
-            <div className="row">
-              <Entity nombre={g.nombre} />
-              <button
-                type="button"
-                className="icon"
-                aria-pressed={fav.includes(g.nombre)}
-                aria-label={"Guardar " + g.nombre}
-                onClick={() => save(g.nombre)}
-              >
-                {fav.includes(g.nombre) ? (
-                  <BookmarkCheck color="#1657ed" />
-                ) : (
-                  <Bookmark />
-                )}
-              </button>
-            </div>
-            <h2>
-              <a href={"/instituciones/" + entidadSlug(g.nombre)}>
-                {g.nombre} →
-              </a>
-            </h2>
-            <p>{g.sector}</p>
-            {g.items.map((c) => (
-              <a
-                className="row result"
-                key={c.id}
-                aria-label={
-                  g.nombre +
-                  " · " +
-                  c.titulo +
-                  " · " +
-                  resumenEstados(c) +
-                  " · " +
-                  fecha(c.fecha)
-                }
-                href={"/casos/" + c.id}
-              >
-                <div className="miniRecord">
-                  <div>
-                    <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
-                    <ChevronRight size={16} />
-                  </div>
-                  <div>
-                    {c.incidente.tipo}
-                    <Status c={c} tipo="incidente" />
-                  </div>
-                  <div>
-                    Filtración de datos
-                    <Status c={c} />
-                  </div>
-                </div>
-              </a>
-            ))}
-          </section>
-        ))}
+      <div className="grid head">
+        {Object.entries({
+          nombre: "Nombre",
+          total: "Casos",
+          fecha: "Último aviso",
+        }).map(([key, label]) => {
+          const Icon = sort !== key ? ArrowUpDown : asc ? ArrowUp : ArrowDown;
+          return (
+            <button
+              key={key}
+              onClick={() => {
+                setSort(key);
+                setAsc(key === sort ? !asc : key === "nombre");
+              }}
+            >
+              {label} <Icon size={14} />
+            </button>
+          );
+        })}
       </div>
+      {shown.map((g) => (
+        <div key={g.url} className="orgRow">
+          <a className="grid item" href={g.url}>
+            <div className="who">
+              <Entity nombre={g.nombre} />
+              <div>
+                <strong>{g.nombre}</strong>
+                <small>{g.sector}</small>
+              </div>
+            </div>
+            <span>
+              {g.total}
+              <span className="orgUnit">
+                {g.total === 1 ? " caso" : " casos"}
+              </span>
+            </span>
+            <time dateTime={g.fecha}>{fecha(g.fecha)}</time>
+          </a>
+          <button
+            className="icon"
+            aria-pressed={fav.includes(g.nombre)}
+            aria-label={"Guardar " + g.nombre}
+            onClick={() => save(g.nombre)}
+          >
+            {fav.includes(g.nombre) ? (
+              <BookmarkCheck size={19} />
+            ) : (
+              <Bookmark size={19} />
+            )}
+          </button>
+        </div>
+      ))}
       {!shown.length && (
         <div className="empty">
           <h2>
-            {only && !fav.length
-              ? "Aún no has guardado instituciones"
+            {only && !saved
+              ? "Aún no has guardado " + tipo
               : "No hay coincidencias"}
           </h2>
           <button
@@ -134,10 +148,10 @@ export default function Directory({ groups }) {
               toggle(false);
             }}
           >
-            Ver todas las instituciones
+            Ver todas las {tipo}
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }

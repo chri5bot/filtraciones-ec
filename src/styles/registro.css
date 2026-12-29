@@ -571,12 +571,18 @@ body:has(#menu[open]) {
   object-fit: contain;
   border-radius: 5px;
 }
-.home .entity {
+.allCases {
+  margin: 24px 0;
+  text-align: center;
+}
+.home .entity,
+.registry .entity {
   width: 24px;
   height: 24px;
   border-radius: 5px;
 }
-.home .entity svg {
+.home .entity svg,
+.registry .entity svg {
   width: 17px;
 }
 
@@ -1002,5 +1008,75 @@ footer {
     order: -1;
     color: var(--ink);
     font-weight: 400;
+  }
+}
+
+.orgList .grid {
+  grid-template-columns: minmax(0, 1fr) 16% 20%;
+  padding-right: 52px;
+}
+.orgRow {
+  position: relative;
+}
+.orgRow .icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.orgUnit {
+  display: none;
+}
+.orgList button[aria-pressed="true"] {
+  color: var(--red);
+}
+@media (min-width: 761px) {
+  .registry .toolbar {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+.registry .tools {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .registry .toolbar .tools {
+    width: 100%;
+  }
+  .registry .toolbar .search {
+    flex: 1 1 0;
+  }
+}
+.registry .tools, .registry .search, .registry .search input {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .orgList .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+  .orgList .who {
+    grid-column: 1/-1;
+  }
+  .orgList .item time, .orgList .item > span {
+    grid-row: 2;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .orgList .item > span {
+    margin-left: 34px;
+  }
+  .orgUnit {
+    display: inline;
+  }
+}
+@media (max-width: 420px) {
+  .registry .toolbar a {
+    flex-direction: column;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+  .registry .toolbar nav {
+    justify-content: space-around;
   }
 }

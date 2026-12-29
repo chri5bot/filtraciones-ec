@@ -1,7 +1,7 @@
 ---
 import Observatorio from "../components/Observatorio.astro";
 import Avisos from "../components/Avisos.astro";
-import { abierto, diasEC, etiqueta } from "../../lib/shared.mjs";
+import { abierto, diasEC } from "../../lib/shared.mjs";
 import Layout from "../components/Layout.astro";
 import { casos } from "../../lib/store.mjs";
 import { meta, schemaGraph } from "../../lib/seo.mjs";
@@ -14,8 +14,7 @@ import {
 } from "../../lib/shared.mjs";
 import { ArrowRight } from "lucide-react";
 import { Help } from "../components/ui";
-import { guides } from "../../lib/guias.mjs";
-import Registro from "../components/Registro";
+import Listado from "../components/Listado.astro";
 const metadata = meta("Filtraciones de datos en Ecuador", descripcion, "/");
 const rows = await casos(true);
 const investigaciones = rows.filter(abierto);
@@ -34,31 +33,6 @@ const featured = rows
   )
   .sort((a, b) => b.fecha.localeCompare(a.fecha))
   .slice(0, 4);
-const entities = new Set(
-  rows
-    .filter((c) => c.sector !== "Comunidad")
-    .map((c) => c.nombre.toLowerCase()),
-);
-const data = rows.map(
-  ({
-    analisis,
-    cronologia,
-    alcance,
-    accion,
-    fuentes,
-    revision,
-    publicacion,
-    version,
-    ...c
-  }) => ({
-    ...c,
-    distintivo:
-      etiqueta(c) ||
-      (version > 1 && Date.now() - Date.parse(publicacion) < 604800000
-        ? "Actualizado"
-        : ""),
-  }),
-);
 import Huella from "../components/Huella.astro";
 import Graves from "../components/Graves.astro";
 const json = schemaGraph([
@@ -68,16 +42,6 @@ const json = schemaGraph([
     name: marca,
     inLanguage: "es-EC",
     description: descripcion,
-  },
-  {
-    "@type": "ItemList",
-    name: "Registro de filtraciones y alertas en Ecuador",
-    itemListElement: rows.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: absolute("/casos/" + c.id),
-      name: c.nombre,
-    })),
   },
 ]);
 ---
@@ -111,12 +75,7 @@ const json = schemaGraph([
         ))}
       </section>
     )}
-    <Registro
-      client:load
-      rows={data}
-      entities={entities.size}
-      guides={guides.length}
-    />
+    <Listado rows={rows} preview />
     <p class="updated">
       Actualizado el {fecha(ultima(rows))} ·
       <a href="/metodologia">Cómo verificamos</a>

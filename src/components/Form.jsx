@@ -37,7 +37,7 @@ export default function Form({ rows }) {
         Gracias. Los enlaces repetidos se agrupan y solo se publica información
         revisada.
       </p>
-      <a className="btn" href="/">
+      <a className="btn" href="/filtraciones">
         Volver al registro
       </a>
     </div>

@@ -1,7 +1,9 @@
+import Explore from "./Explore";
 import { useEffect, useState, useRef } from "react";
 import { filtrar, fecha, csv, gravedad } from "../../lib/shared.mjs";
 import {
   Search,
+  ArrowRight,
   ArrowUpDown,
   ArrowDown,
   ArrowUp,
@@ -36,7 +38,7 @@ function Select({ label, value, set, options, icon: Icon }) {
     </label>
   );
 }
-export default function Registro({ rows, entities, guides }) {
+export default function Registro({ rows, counts, preview }) {
   const [expanded, toggle] = useState(false);
   const [q, setQ] = useState(""),
     [filtracion, setStatus] = useState(""),
@@ -97,6 +99,10 @@ export default function Registro({ rows, entities, guides }) {
   const activeCount = [anio, incidente, riesgo, filtracion].filter(
     Boolean,
   ).length;
+  const visible =
+    preview && !q.trim() && !activeCount && orden === "reciente"
+      ? list.slice(0, 10)
+      : list;
   const yr = [...new Set(rows.map((c) => c.fecha.slice(0, 4)))]
     .sort()
     .reverse();
@@ -123,24 +129,14 @@ export default function Registro({ rows, entities, guides }) {
       aria-label="Registro de casos"
     >
       <div className="toolbar">
-        <nav aria-label="Explorar">
-          <a href="#registro" aria-current="true">
-            Casos <span>{rows.length}</span>
-          </a>
-          <a href="/instituciones">
-            Entidades <span>{entities}</span>
-          </a>
-          <a href="/guias">
-            Guías <span>{guides}</span>
-          </a>
-        </nav>
+        <Explore active="filtraciones" counts={counts} preview={preview} />
         <div className="tools">
           <label className="search">
             <Search size={20} />
             <input
               ref={search}
               type="search"
-              aria-label="Buscar institución o dato"
+              aria-label="Buscar entidad o dato"
               placeholder="Buscar entidad o dato…"
               maxLength={100}
               value={q}
@@ -267,7 +263,7 @@ export default function Registro({ rows, entities, guides }) {
             <span>Datos mencionados</span>
             <span>Gravedad potencial</span>
           </div>
-          {list.map((c) => (
+          {visible.map((c) => (
             <a href={"/casos/" + c.id} className="grid item" key={c.id}>
               <time dateTime={c.fecha}>{fecha(c.fecha)}</time>
               <div className="who">
@@ -300,6 +296,13 @@ export default function Registro({ rows, entities, guides }) {
           <button className="btn" onClick={clear}>
             Limpiar filtros
           </button>
+        </div>
+      )}
+      {preview && (
+        <div className="allCases">
+          <a className="btn primary" href="/filtraciones">
+            Ver todas las filtraciones <ArrowRight size={17} />
+          </a>
         </div>
       )}
       <div className="under">

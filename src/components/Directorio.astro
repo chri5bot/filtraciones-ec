@@ -1,0 +1,44 @@
+---
+import Layout from "./Layout.astro";
+import { casos } from "../../lib/store.mjs";
+import { directorios } from "../../lib/directorios.mjs";
+import { ultima } from "../../lib/shared.mjs";
+import { meta } from "../../lib/seo.mjs";
+import { Crumbs } from "./ui";
+import Directory from "./Directory";
+const { tipo } = Astro.props;
+const label = tipo === "empresas" ? "Empresas" : "Instituciones";
+const title = label + " con reportes de filtraciones";
+const metadata = meta(
+  title,
+  "Consulta los avisos por organización, revisa sus fuentes y guarda las " +
+    tipo +
+    " que te interesan en este dispositivo.",
+  "/" + tipo,
+);
+const rows = await casos();
+const groups = directorios(rows);
+---
+
+<Layout {metadata} updated={ultima(rows)}>
+  <div class="wrap">
+    <Crumbs href="/" section="Inicio" label={label} />
+    <h1>{title}</h1>
+    <Directory
+      client:load
+      {tipo}
+      groups={groups[tipo]}
+      counts={groups.counts}
+    />
+    <p class="under">
+      Una mención en el registro no implica responsabilidad. Abre el historial
+      para consultar el estado de cada caso y sus fuentes.
+    </p>
+  </div>
+</Layout>
+<style>
+  h1 {
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+</style>

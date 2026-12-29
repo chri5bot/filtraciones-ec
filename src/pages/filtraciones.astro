@@ -1,0 +1,43 @@
+---
+import Layout from "../components/Layout.astro";
+import Listado from "../components/Listado.astro";
+import { Crumbs } from "../components/ui";
+import { casos } from "../../lib/store.mjs";
+import { absolute, ultima } from "../../lib/shared.mjs";
+import { meta, schemaGraph } from "../../lib/seo.mjs";
+
+const metadata = meta(
+  "Todas las filtraciones y alertas en Ecuador",
+  "Busca por entidad o tipo de dato y filtra los casos por año, gravedad y estado de verificación. Consulta las fuentes de cada reporte.",
+  "/filtraciones",
+);
+const rows = await casos(true);
+const json = schemaGraph([
+  {
+    "@type": "ItemList",
+    name: "Registro de filtraciones y alertas en Ecuador",
+    itemListElement: rows.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absolute("/casos/" + c.id),
+      name: c.nombre,
+    })),
+  },
+]);
+---
+
+<Layout {metadata} updated={ultima(rows)}>
+  <script type="application/ld+json" set:html={json}></script>
+  <div class="wrap">
+    <Crumbs href="/" section="Inicio" label="Filtraciones" />
+    <h1>Todas las filtraciones y alertas</h1>
+    <Listado rows={rows} />
+  </div>
+</Layout>
+
+<style>
+  h1 {
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+</style>

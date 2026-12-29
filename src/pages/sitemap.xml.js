@@ -1,10 +1,17 @@
 import { casos } from "../../lib/store.mjs";
-import { absolute, ultima, entidadSlug } from "../../lib/shared.mjs";
+import { historial } from "../../lib/directorios.mjs";
+import { absolute, ultima } from "../../lib/shared.mjs";
 import { guides } from "../../lib/guias.mjs";
 async function sitemap() {
   const data = await casos();
   return [
-    ...["/", "/estadisticas", "/instituciones"].map((p) => ({
+    ...[
+      "/",
+      "/filtraciones",
+      "/estadisticas",
+      "/empresas",
+      "/instituciones",
+    ].map((p) => ({
       url: absolute(p),
       lastModified: ultima(data),
     })),
@@ -13,11 +20,7 @@ async function sitemap() {
       "/derechos",
       "/orientacion",
       "/cronologia",
-      ...new Set(
-        data
-          .filter((c) => c.sector !== "Comunidad")
-          .map((c) => "/instituciones/" + entidadSlug(c.nombre)),
-      ),
+      ...new Set(data.filter((c) => c.sector !== "Comunidad").map(historial)),
       "/guias",
       "/conectar",
       "/datos",

@@ -6,6 +6,7 @@ import {
   UserRound,
   LockOpen,
   Building2,
+  Landmark,
   ChartPie,
   LifeBuoy,
   MessageSquareText,
@@ -25,8 +26,9 @@ const groups = [
   [
     "Registro",
     [
-      ["/", "Filtraciones", LockOpen],
-      ["/instituciones", "Entidades", Building2],
+      ["/filtraciones", "Filtraciones", LockOpen],
+      ["/empresas", "Empresas", Building2],
+      ["/instituciones", "Instituciones", Landmark],
       ["/cronologia", "Cronología", CalendarDays],
       ["/estadisticas", "Estadísticas", ChartPie],
     ],
@@ -70,7 +72,7 @@ const path = Astro.url.pathname;
           href={href}
           aria-current={
             path === href ||
-            (href === "/"
+            (href === "/filtraciones"
               ? path.startsWith("/casos/")
               : path.startsWith(href + "/"))
               ? "page"
