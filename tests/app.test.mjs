@@ -304,3 +304,11 @@ test("El contador solo admite páginas firmadas, categorías conocidas y orígen
     else process.env.CRON_SECRET = old;
   }
 });
+test("El MCP responde 405 a GET y DELETE porque no ofrece SSE ni sesiones", async () => {
+  const { GET, DELETE } = await import("../src/pages/api/mcp.js");
+  for (const metodo of [GET, DELETE]) {
+    const r = metodo();
+    assert.equal(r.status, 405);
+    assert.equal(r.headers.get("allow"), "POST");
+  }
+});
